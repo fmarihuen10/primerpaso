@@ -1,0 +1,142 @@
+/* PrimerPaso · tokens de diseño (ver docs/DISENO_ONBOARDING.md)
+ * Enlazar ANTES de la hoja propia de cada página:
+ *   <link rel="stylesheet" href="tokens.css"> <link rel="stylesheet" href="estilos.css">
+ * Solo variables + base mínima. Nada de componentes aquí. */
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap");
+
+:root {
+  /* ------------------------------------------------------------ color: base (día) */
+  --c-papel: #F4F6F9;          /* fondo de pantallas claras (revisión, CV, pasaporte) */
+  --c-superficie: #FFFFFF;     /* hoja del CV, inputs, paneles */
+  --c-tinta: #14213D;          /* texto principal (13.9:1 sobre papel) */
+  --c-tinta-2: #4F5B70;        /* texto secundario (6.3:1 sobre papel) */
+  --c-tinta-3: #6B7588;        /* placeholders, metadatos: solo sobre blanco (4.6:1) */
+  --c-linea: #DCE2EA;          /* divisores, bordes de inputs en reposo */
+  --c-linea-2: #C3CBD7;        /* bordes con más presencia (botón secundario) */
+
+  /* ------------------------------------------------------------ color: noche (escenario) */
+  --c-noche: #12214A;          /* escenario de conversación con Paso */
+  --c-noche-2: #1B2D5E;        /* superficies dentro del escenario (input, transcripción) */
+  --c-noche-ent: #0E2A2C;      /* escenario de la entrevista (la entrevistadora es verde) */
+  --c-noche-ent-2: #163B3C;
+  --c-en-noche: #EEF2FA;       /* texto sobre noche (14.6:1) */
+  --c-en-noche-2: #AEB9D3;     /* texto secundario sobre noche (8.0:1) */
+  --c-en-noche-linea: rgba(238, 242, 250, .16);
+
+  /* ------------------------------------------------------------ color: marca y estados */
+  --c-cobalto: #2F5FE0;        /* Paso, acción primaria (5.4:1 sobre blanco) */
+  --c-cobalto-hover: #244CC0;
+  --c-cobalto-suave: #E6ECFC;  /* fondo de chip técnica */
+  --c-cobalto-luz: #8FAEFF;    /* cobalto legible sobre noche (7.3:1) */
+  --c-verde: #087A54;          /* evidencia, verificado, entrevista (5.3:1 sobre blanco) */
+  --c-verde-hover: #066646;
+  --c-verde-suave: #E1F2EA;
+  --c-verde-luz: #5FD9A8;      /* verde legible sobre noche */
+  --c-ambar: #F2C14E;          /* SOLO señal de habilidad nueva y foco sobre noche */
+  --c-error: #B42318;          /* errores (6.2:1 sobre blanco) */
+  --c-error-suave: #FDECEA;
+
+  /* calce por área */
+  --c-calce-alto: var(--c-verde);
+  --c-calce-medio: var(--c-cobalto);
+  --c-calce-bajo: #9AA3B2;
+
+  /* ------------------------------------------------------------ tipografía */
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;  /* títulos, subtítulos en vivo, botones */
+  --f-texto: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* cuerpo, inputs, CV */
+  --f-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;          /* solo link del pasaporte y zona MRZ */
+
+  /* escala 1.25 sobre 17px */
+  --t-xs: 0.8125rem;   /* 13px  notas legales, metadatos */
+  --t-s: 0.9375rem;    /* 15px  chips, labels */
+  --t-m: 1.0625rem;    /* 17px  cuerpo */
+  --t-l: 1.3125rem;    /* 21px  títulos de sección */
+  --t-xl: 1.625rem;    /* 26px  títulos de pantalla en móvil */
+  --t-2xl: 2.0625rem;  /* 33px  títulos de pantalla */
+  --t-3xl: 2.5625rem;  /* 41px  título de cierre */
+  --t-subtitulo: clamp(1.375rem, 1rem + 1.6vw, 2.125rem); /* lo que dice el bot, en vivo */
+  --t-subtitulo-usuario: clamp(1.0625rem, .95rem + .5vw, 1.25rem);
+
+  --lh-ajustado: 1.15;  /* display */
+  --lh-subtitulo: 1.3;
+  --lh-texto: 1.6;      /* Atkinson necesita aire */
+  --tracking-display: -0.02em;
+  --medida: 64ch;       /* largo máximo de línea */
+
+  /* ------------------------------------------------------------ espacio (base 4) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-margen: clamp(16px, 4vw, 56px);   /* margen lateral de pantalla */
+  --s-ancho: 1120px;                    /* ancho máximo de contenido claro */
+  --s-ancho-escenario: 720px;           /* columna de subtítulos y controles */
+
+  /* ------------------------------------------------------------ radios (jerarquía, no uno para todo) */
+  --r-0: 0;            /* escenario a pantalla completa */
+  --r-xs: 4px;         /* hoja del CV */
+  --r-s: 8px;          /* inputs pequeños, QR */
+  --r-m: 12px;         /* botones, inputs */
+  --r-l: 20px;         /* paneles, credencial del pasaporte */
+  --r-pill: 999px;     /* chips, barras, progreso, botón de micrófono */
+
+  /* ------------------------------------------------------------ sombras (solo dos: la hoja y lo flotante) */
+  --sh-hoja: 0 1px 0 var(--c-linea), 0 24px 48px -28px rgba(20, 33, 61, .35);
+  --sh-flotante: 0 16px 40px -16px rgba(20, 33, 61, .45);   /* toasts, barra de acciones fija */
+  --sh-foco: 0 0 0 3px rgba(47, 95, 224, .28);
+
+  /* ------------------------------------------------------------ movimiento */
+  --m-rapido: 150ms;    /* hover, press */
+  --m-medio: 280ms;     /* aparecer subtítulo, abrir panel */
+  --m-lento: 520ms;     /* telón: noche a día (el único momento orquestado) */
+  --m-barra: 900ms;     /* relleno de barras de calce */
+  --m-escalon: 60ms;    /* retraso entre chips en la revelación */
+  --e-salida: cubic-bezier(.2, .8, .2, 1);
+  --e-entrada: cubic-bezier(.4, 0, 1, 1);
+  --e-rebote: cubic-bezier(.2, 1.4, .4, 1);   /* solo chip nuevo */
+
+  /* ------------------------------------------------------------ capas */
+  --z-barra: 20;
+  --z-toast: 50;
+}
+
+/* ================================================================ base mínima */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--c-papel); }
+body {
+  margin: 0;
+  min-height: 100vh; min-height: 100dvh;
+  font-family: var(--f-texto);
+  font-size: var(--t-m);
+  line-height: var(--lh-texto);
+  color: var(--c-tinta);
+  background: var(--c-papel);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+h1, h2, h3 { font-family: var(--f-display); line-height: var(--lh-ajustado); letter-spacing: var(--tracking-display); text-wrap: balance; }
+p { text-wrap: pretty; }
+button, input, select, textarea { font: inherit; color: inherit; }
+img, svg, canvas { display: block; max-width: 100%; }
+
+:focus-visible {
+  outline: 3px solid var(--c-cobalto);
+  outline-offset: 3px;
+  border-radius: var(--r-s);
+}
+/* sobre fondos de noche, el foco es ámbar para que se vea */
+[data-tema="noche"] :focus-visible { outline-color: var(--c-ambar); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

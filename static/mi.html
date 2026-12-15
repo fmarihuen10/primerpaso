@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12214A">
+<title>Mi panel · PrimerPaso</title>
+<meta name="description" content="Tu avance en PrimerPaso: habilidades, pasaporte, CV, entrevista y las pymes interesadas en ti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/mi.css">
+</head>
+<body>
+<header class="top" data-tema="noche">
+  <a class="marca" href="/" aria-label="PrimerPaso, inicio">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="14" rx="1.5"/><rect x="16" y="2" width="6" height="20" rx="1.5"/></svg>
+    PrimerPaso <span class="donde">Mi panel</span>
+  </a>
+  <nav aria-label="Principal"><a href="/#s1">Seguir conversando</a></nav>
+</header>
+
+<main id="main">
+  <p class="cargando-pag" id="cargando" role="status">Cargando tu panel…</p>
+
+  <!-- sin sesión -->
+  <section class="estado-vacio" id="vacio" hidden aria-labelledby="t-vacio">
+    <h1 id="t-vacio" tabindex="-1">Tu panel todavía está vacío</h1>
+    <p>Conversa un rato con Paso. Lo que descubras aparecerá aquí: tus habilidades, tu CV, tu pasaporte y las pymes que quieran conocerte.</p>
+    <a class="btn" href="/">Conversar con Paso</a>
+  </section>
+
+  <!-- con sesión -->
+  <div id="panel" hidden>
+    <section class="franja" data-tema="noche" aria-labelledby="t-hola">
+      <div class="franja-in">
+        <h1 id="t-hola" tabindex="-1">Hola de nuevo.</h1>
+        <p class="bajada" id="bajada"></p>
+        <dl class="cifras" id="cifras"></dl>
+        <ol class="camino" id="camino" aria-label="Tu camino en PrimerPaso"></ol>
+      </div>
+    </section>
+
+    <div class="cuerpo">
+      <div class="col">
+        <section class="bloque" id="b-pymes" aria-labelledby="t-pymes">
+          <h2 id="t-pymes">Pymes interesadas</h2>
+          <p class="nota">Cuando una pyme ve tu pasaporte y quiere conversar, aparece aquí. Tú decides. No enviamos correos: la pyme ve tu respuesta en su panel.</p>
+          <ul class="solicitudes" id="solicitudes" aria-live="polite"></ul>
+        </section>
+
+        <section class="bloque" id="b-habs" aria-labelledby="t-habs">
+          <h2 id="t-habs">Mis habilidades</h2>
+          <p class="nota">Toca una habilidad para ver lo que contaste que la respalda.</p>
+          <div id="habilidades"></div>
+        </section>
+
+        <section class="bloque" id="b-areas" aria-labelledby="t-areas">
+          <h2 id="t-areas">Dónde encajo</h2>
+          <p class="nota">Cuánto de lo que piden los avisos de cada área ya cubres (avisos de ejemplo).</p>
+          <div id="areas"></div>
+          <div id="siguientes"></div>
+        </section>
+      </div>
+
+      <aside class="col col-lateral" aria-label="Tus documentos">
+        <section class="bloque" id="b-pas" aria-labelledby="t-pas">
+          <h2 id="t-pas">Mi pasaporte</h2>
+          <div id="pasaporte"></div>
+        </section>
+        <section class="bloque" id="b-cv" aria-labelledby="t-cv">
+          <h2 id="t-cv">Mi CV</h2>
+          <div id="cv"></div>
+        </section>
+        <section class="bloque" id="b-ent" aria-labelledby="t-ent">
+          <h2 id="t-ent">Mi entrevista</h2>
+          <div id="entrevista"></div>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="pie">
+      <p><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Solo guardamos tu conversación anonimizada. Nunca tu nombre ni tu contacto.</p>
+      <button class="enlace" id="btn-reiniciar" type="button">Empezar de nuevo</button>
+    </footer>
+  </div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const CLAVE_SESION = "primerpaso.sesion";
+let SESION = null, PANEL = null, ESTADO = null, PAS = null;
+
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const inl = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\s)_(\S(?:.*?\S)?)_(?=$|[\s.,;:])/g, "$1<i>$2</i>");
+const reducido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+const ICO = {
+  copiar: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  abrir: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+  ok: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+};
+
+function toast(msg, tipo) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const t = document.createElement("div"); t.className = "toast" + (tipo ? " " + tipo : ""); t.textContent = msg;
+  t.setAttribute("role", "status");
+  document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+}
+async function api(ruta, cuerpo) {
+  const r = await fetch(ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo || {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || `Error ${r.status}`);
+  return d;
+}
+function md(s) {  // mismo formato simple que index.html (Markdown del CV)
+  const out = []; let lista = false;
+  for (const linea of String(s || "").split("\n")) {
+    const l = linea.trimEnd();
+    if (l.startsWith("- ")) { if (!lista) { out.push("<ul>"); lista = true; } out.push(`<li>${inl(l.slice(2))}</li>`); continue; }
+    if (lista) { out.push("</ul>"); lista = false; }
+    const fila = (t) => { const i = t.lastIndexOf(" | "); return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)]; };
+    const der = (d) => (d.trim() ? `<span class="der">${inl(d.trim())}</span>` : "");
+    const cursiva = /^(?:_(.+)_|\*([^*].*)\*)$/.exec(fila(l)[0].trim());
+    if (l.startsWith("### ")) { const [a, b] = fila(l.slice(4)); out.push(`<h4 class="fila"><span>${inl(a)}</span>${der(b)}</h4>`); }
+    else if (cursiva) out.push(`<p class="fila cargo"><i>${inl(cursiva[1] || cursiva[2])}</i>${der(fila(l)[1])}</p>`);
+    else if (l.startsWith("## ")) out.push(`<h3>${inl(l.slice(3))}</h3>`);
+    else if (l.startsWith("# ")) out.push(`<h3>${inl(l.slice(2))}</h3>`);
+    else if (l) out.push(`<p>${inl(l)}</p>`);
+  }
+  if (lista) out.push("</ul>");
+  return out.join("");
+}
+const enlace = (url, texto) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(texto)}</a>` : esc(texto);
+
+// ================================================================ resumen y camino
+function areasOrdenadas() { return [...(PANEL.areas || [])].sort((a, b) => (b.calce || 0) - (a.calce || 0)); }
+
+function pintarResumen(pendientes) {
+  const habs = PANEL.habilidades || [];
+  const ev = habs.reduce((n, h) => n + (h.evidencias || []).length, 0);
+  const mejor = areasOrdenadas()[0];
+  const pasos = calcularPasos();
+  const hechos = pasos.filter((p) => p.hecho).length;
+  $("#bajada").textContent = hechos === 5
+    ? "Completaste los cinco pasos. Ahora toca que te encuentren."
+    : `Llevas ${hechos} de 5 pasos. Esto es lo que ya sabemos de ti y lo que falta.`;
+  const mejorHtml = mejor && mejor.calce
+    ? `<div><dt>Tu mejor área: ${esc(mejor.area)}</dt><dd>${mejor.calce}<small>% de calce</small></dd></div>` : "";
+  $("#cifras").innerHTML = `
+    <div><dt>Habilidades descubiertas</dt><dd>${habs.length}</dd></div>
+    <div><dt>Frases tuyas que las respaldan</dt><dd>${ev}</dd></div>
+    ${mejorHtml}
+    <div class="${pendientes ? "pend" : ""}"><dt><a href="#b-pymes">${pendientes === 1 ? "Pyme esperando tu respuesta" : "Pymes esperando tu respuesta"}</a></dt><dd>${pendientes ?? "–"}</dd></div>`;
+  pintarCamino(pasos);
+}
+
+function calcularPasos() {
+  const t = ESTADO.transcripcion || [];
+  const habs = (PANEL.habilidades || []).length;
+  const fb = ESTADO.feedback_entrevista;
+  return [
+    { nombre: "Conversación", hecho: t.some((m) => m.role === "user"),
+      si: `${plural(t.filter((m) => m.role === "user").length, "mensaje tuyo", "mensajes tuyos")}`, no: `<a href="/#s1">Cuéntale a Paso</a>` },
+    { nombre: "Habilidades", hecho: habs > 0, si: plural(habs, "habilidad", "habilidades"), no: `<a href="/#s1">Sigue conversando</a>` },
+    { nombre: "CV", hecho: !!ESTADO.cv, si: esc(ESTADO.area || "Listo"), no: `<a href="/#s3">Arma tu CV</a>` },
+    { nombre: "Entrevista", hecho: !!fb, si: fb ? `${fb.puntaje} de 5 estrellas` : "", no: `<a href="/#s4">Practícala</a>` },
+    { nombre: "Pasaporte", hecho: !!ESTADO.pasaporte, si: "Listo para compartir", no: `<a href="#b-pas">Créalo</a>` },
+  ];
+}
+function pintarCamino(pasos) {
+  const sig = pasos.findIndex((p) => !p.hecho);
+  let ultimo = -1; pasos.forEach((p, i) => { if (p.hecho) ultimo = i; });
+  $("#camino").innerHTML = `<span class="avance" aria-hidden="true"></span>` + pasos.map((p, i) => `
+    <li class="${p.hecho ? "hecho" : i === sig ? "siguiente" : ""}"${i === sig ? ` aria-current="step"` : ""}>
+      <span class="huella" aria-hidden="true"></span>
+      <div><span class="nombre">${p.nombre}<span class="sr-only">${p.hecho ? ", hecho" : ", pendiente"}</span></span>
+      <span class="det">${p.hecho ? p.si : p.no}</span></div>
+    </li>`).join("");
+  // la línea de avance llega hasta el último paso hecho (el único movimiento de la página)
+  const ancho = ultimo <= 0 ? 0 : (ultimo / 4) * 80;
+  const barra = $("#camino .avance");
+  requestAnimationFrame(() => requestAnimationFrame(() => (barra.style.width = ancho + "%")));
+}
+
+// ================================================================ habilidades
+function pintarHabilidades() {
+  const habs = PANEL.habilidades || [];
+  if (!habs.length) {
+    $("#habilidades").innerHTML = `<p class="nota">Todavía no descubrimos habilidades. <a href="/#s1">Conversa con Paso</a> sobre lo que haces en tu día a día.</p>`;
+    return;
+  }
+  const grupos = [["Técnicas", habs.filter((h) => h.tipo === "Técnica"), "Tecnica"], ["Transversales", habs.filter((h) => h.tipo !== "Técnica"), "Transversal"]];
+  $("#habilidades").innerHTML = grupos.filter(([, xs]) => xs.length).map(([tit, xs, clase], g) => {
+    return `<div class="grupo"><p class="grupo-tit">${tit}</p><div class="chips">` + xs.map((h, i) => {
+      const f = Math.max(1, Math.min(h.fuerza || 1, 3));
+      return `<button type="button" class="chip ${clase}" aria-expanded="false" aria-controls="ev-${g}" data-g="${g}" data-i="${i}">${esc(h.nombre)}<span class="fuerza" aria-label="Fuerza ${f} de 3">${"<i></i>".repeat(f)}</span></button>`;
+    }).join("") + `</div><blockquote class="evidencia" id="ev-${g}" hidden></blockquote></div>`;
+  }).join("");
+  $("#habilidades").onclick = (e) => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    const g = +b.dataset.g, h = grupos.filter(([, xs]) => xs.length)[g][1][+b.dataset.i];
+    const caja = $(`#ev-${g}`), abierto = b.getAttribute("aria-expanded") === "true";
+    b.closest(".chips").querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-expanded", "false"));
+    if (abierto) { caja.hidden = true; return; }
+    b.setAttribute("aria-expanded", "true");
+    const evs = (h.evidencias || []).slice(0, 3);
+    caja.innerHTML = `<b>${esc(h.nombre)}</b>` + (evs.length ? evs.map((x) => `<p>“${esc(x)}”</p>`).join("") : `<p>Sin frase guardada.</p>`);
+    caja.hidden = false;
+  };
+}
+
+// ================================================================ dónde encajo + siguientes pasos
+function pintarAreas() {
+  const areas = areasOrdenadas().filter((a) => a.calce > 0).slice(0, 4);
+  $("#areas").innerHTML = areas.length ? areas.map((a) => {
+    const nivel = a.calce >= 50 ? "alto" : a.calce >= 25 ? "medio" : "bajo";
+    return `<div class="area"><div class="tit"><b>${esc(a.area)}</b><span>${a.calce}%</span></div>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.calce}" aria-label="Calce con ${esc(a.area)}"><div class="${nivel}" data-w="${a.calce}"></div></div>
+      ${a.faltan?.length ? `<p class="nota">Te falta: ${esc(a.faltan.join(", "))}</p>` : ""}</div>`;
+  }).join("") : `<p class="nota">Cuando descubramos tus habilidades, verás aquí hacia dónde apuntar.</p>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll("#areas .barra > div").forEach((d) => (d.style.width = d.dataset.w + "%"))));
+
+  const perfiles = PANEL.chilevalora || [], cursos = PANEL.cursos || [];
+  if (!perfiles.length && !cursos.length) { $("#siguientes").innerHTML = ""; return; }
+  $("#siguientes").innerHTML = `<h3>Tus siguientes pasos</h3>` +
+    (perfiles.length ? `<p class="nota">Perfiles oficiales de ChileValora que más se parecen a lo que contaste. Puedes certificarlos.</p>
+      <ul class="lista-pasos">${perfiles.map((p) => `<li><div class="paso-tit">${enlace(p.url, p.nombre)}<span class="pct">${p.cercania}% cerca</span></div>
+      ${p.faltan?.length ? `<p class="nota">Te falta: ${esc(p.faltan.join(", "))}</p>` : ""}</li>`).join("")}</ul>` : "") +
+    (cursos.length ? `<h3>Cursos gratuitos para lo que te falta</h3>
+      <ul class="lista-pasos">${cursos.map((c) => `<li><div class="paso-tit">${esc(c.competencia)} <span class="nota">para ${esc(c.area)}</span></div>
+      ${(c.cursos || []).map((k) => `<p class="curso">${enlace(k.url, k.titulo)} <span class="nota">(${esc(k.proveedor)})</span></p>`).join("")}</li>`).join("")}</ul>` : "");
+}
+
+// ================================================================ pasaporte
+async function pintarPasaporte() {
+  const caja = $("#pasaporte");
+  const pid = ESTADO.pasaporte;
+  if (!pid) {
+    const puede = (PANEL.habilidades || []).length > 0;
+    caja.innerHTML = `<p class="nota">Un link y un QR con tus habilidades y sus pruebas, sin tu nombre. Lo compartes con las pymes que tú quieras.</p>
+      <div class="acciones"><button class="btn verde" id="btn-crear-pas" ${puede ? "" : "disabled"}>Crear mi pasaporte</button></div>
+      ${puede ? "" : `<p class="nota" style="margin-top:8px">Primero <a href="/#s1">conversa con Paso</a> para descubrir tus habilidades.</p>`}`;
+    $("#btn-crear-pas").onclick = crearPasaporte;
+    return;
+  }
+  const url = `${location.origin}/p/${encodeURIComponent(pid)}`;
+  const wa = `https://wa.me/?text=${encodeURIComponent("Este es mi Pasaporte de habilidades de PrimerPaso: " + url)}`;
+  caja.innerHTML = `<div class="credencial" data-tema="noche">
+      <div class="cred-cab">
+        <img src="/api/pasaporte/${encodeURIComponent(pid)}/qr.svg" alt="Código QR de tu Pasaporte de habilidades" width="112" height="112">
+        <div><b id="pas-alias">Tu pasaporte</b><p class="nota">Anónimo: sin nombre ni contacto.</p></div>
+      </div>
+      <div class="link-pas"><code id="pas-url">${esc(url.replace(/^https?:\/\//, ""))}</code></div>
+      <div class="cred-acciones">
+        <button class="btn sec chico" id="btn-copiar">${ICO.copiar}Copiar link</button>
+        <a class="btn sec chico" href="${esc(wa)}" target="_blank" rel="noopener">Compartir por WhatsApp</a>
+        <a class="btn chico" href="/p/${esc(pid)}" target="_blank" rel="noopener">Ver mi pasaporte${ICO.abrir}</a>
+      </div>
+    </div>
+    <div id="pas-extra"></div>`;
+  $("#btn-copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(url); toast("Copiaste el link.", "ok"); }
+    catch { toast("No pudimos copiar. Mantén presionado el link para copiarlo."); }
+  };
+  try {
+    const r = await fetch(`/api/pasaporte/${encodeURIComponent(pid)}`);
+    if (!r.ok) throw new Error(r.status);
+    PAS = await r.json();
+  } catch { $("#pas-extra").innerHTML = `<p class="nota" style="margin-top:12px">No pudimos cargar los detalles del pasaporte. Recarga la página para intentar de nuevo.</p>`; return; }
+  if (PAS.alias) $("#pas-alias").textContent = PAS.alias;
+  const avisos = PAS.avisos_compatibles || [];
+  const sol = PAS.interes?.solicitudes || 0;
+  const nPas = (PAS.competencias || []).length, nAhora = (PANEL.habilidades || []).length;
+  $("#pas-extra").innerHTML =
+    `<p class="nota" style="margin-top:16px">${sol ? `${plural(sol, "pyme pidió", "pymes pidieron")} contactarte desde este pasaporte.` : "Todavía ninguna pyme pidió contactarte desde este pasaporte."}</p>` +
+    (avisos.length ? `<h3>Avisos que calzan contigo</h3>
+      <ul class="avisos">${avisos.map((a) => { const d = a.detalle || {}; const m = [d.comuna, d.jornada, d.modalidad].filter(Boolean).map(esc).join(" · "); return `<li><span>${esc(a.cargo)}, ${esc(a.empresa)}${m ? `<small class="aviso-meta">${m}</small>` : ""}</span><span>${a.calce}%</span></li>`; }).join("")}</ul>
+      <p class="nota" style="margin-top:6px;font-size:var(--t-xs)">Avisos de ejemplo (ficticios) para la demo, no ofertas reales.</p>` : "") +
+    (nAhora > nPas ? `<div class="desactualizado"><p>Tu pasaporte muestra ${nPas} habilidades y ahora tienes ${nAhora}. Crea uno nuevo para incluirlas; el link cambiará.</p>
+      <button class="btn sec chico" id="btn-actualizar-pas">Crear pasaporte actualizado</button></div>` : "");
+  const act = $("#btn-actualizar-pas"); if (act) act.onclick = crearPasaporte;
+}
+async function crearPasaporte(ev) {
+  const b = ev?.currentTarget; if (b) b.disabled = true;
+  try {
+    const r = await api("/api/pasaporte", { sesion: SESION });
+    ESTADO.pasaporte = r.id;
+    toast("Tu Pasaporte de habilidades está listo.", "ok");
+    await pintarPasaporte(); pintarResumen(PENDIENTES);
+  } catch (e) { toast(e.message); if (b) b.disabled = false; }
+}
+
+// ================================================================ CV y entrevista
+function pintarCV() {
+  if (!ESTADO.cv) {
+    $("#cv").innerHTML = `<p class="nota">Paso arma tu CV con lo que contaste, orientado al área que elijas.</p>
+      <div class="acciones"><a class="btn" href="/#s3">Armar mi CV</a></div>`;
+    return;
+  }
+  $("#cv").innerHTML = `${ESTADO.area ? `<p class="nota">Orientado a <b>${esc(ESTADO.area)}</b></p>` : ""}
+    <div class="hoja-mini" style="margin-top:12px" aria-label="Vista previa de tu CV">${md(ESTADO.cv)}</div>
+    <div class="acciones"><a class="btn sec" href="/#s3">Editar o descargar mi CV</a></div>
+    <p class="nota" style="margin-top:8px;font-size:var(--t-xs)">Tu nombre y contacto se agregan al descargar el PDF. No los guardamos.</p>`;
+}
+function pintarEntrevista() {
+  const fb = ESTADO.feedback_entrevista;
+  if (!fb) {
+    $("#entrevista").innerHTML = `<p class="nota">Una entrevistadora te hace preguntas según tu CV y después te da consejos concretos.</p>
+      <div class="acciones"><a class="btn sec" href="/#s4">Practicar entrevista</a></div>`;
+    return;
+  }
+  const p = Math.max(1, Math.min(5, +fb.puntaje || 3));
+  $("#entrevista").innerHTML = `<div class="estrellas" role="img" aria-label="${p} de 5 estrellas">${"★".repeat(p)}${"☆".repeat(5 - p)}<span class="nota">${p} de 5</span></div>
+    ${fb.resumen ? `<p class="resumen-ent">${inl(fb.resumen)}</p>` : ""}
+    ${fb.mejoras?.length ? `<p class="nota" style="margin-top:8px"><b>Para la próxima:</b> ${esc(fb.mejoras[0])}</p>` : ""}
+    <div class="acciones"><a class="btn sec" href="/#s4">Practicar otra vez</a></div>`;
+}
+
+// ================================================================ solicitudes de pymes
+let PENDIENTES = null;
+const fechaCorta = (f) => { const d = new Date(f); return isNaN(d) ? "" : d.toLocaleDateString("es-CL", { day: "numeric", month: "long" }); };
+const ESTADOS = { aceptado: "Aceptaste. La pyme lo ve en su panel.", rechazado: "Dijiste que ahora no." };
+function pintarSolicitudes(d) {
+  const lista = d.solicitudes || [];
+  const nuevo = d.pendientes || 0;
+  if (nuevo !== PENDIENTES) { PENDIENTES = nuevo; pintarResumen(PENDIENTES); }
+  if (!lista.length) {
+    $("#solicitudes").innerHTML = `<li class="vacio-sol"><p>Todavía ninguna pyme te ha pedido contacto.</p>${ESTADO.pasaporte
+      ? `<p class="nota">Comparte tu pasaporte para que te encuentren más rápido.</p>`
+      : `<p class="nota">Las pymes te encuentran a través de tu pasaporte. <a href="#b-pas">Créalo aquí</a>.</p>`}</li>`;
+    return;
+  }
+  $("#solicitudes").innerHTML = lista.map((s) => {
+    const a = s.aviso || {}, d = a.detalle || {};
+    const datos = [
+      d.rubro && ["Rubro", d.rubro], d.tamano && ["Tamaño", d.tamano], d.comuna && ["Comuna", d.comuna],
+      (d.jornada || d.horario) && ["Jornada", [d.jornada, d.horario].filter(Boolean).join(", ")],
+      d.modalidad && ["Modalidad", d.modalidad],
+    ].filter(Boolean);
+    const resumen = [d.comuna, d.jornada, d.modalidad].filter(Boolean).map(esc).join(" · ");
+    const quien = [d.rubro, d.tamano].filter(Boolean).map(esc).join(" · ");
+    const mas = (datos.length || d.descripcion || (d.ofrece || []).length || d.valora || (a.requisitos || []).length)
+      ? `<details class="sol-mas"><summary>Ver más de la pyme</summary>
+          ${datos.length ? `<dl class="sol-datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+          ${d.descripcion ? `<p>${esc(d.descripcion)}</p>` : ""}
+          ${(d.ofrece || []).length ? `<p class="sol-sub">Ofrece</p><ul>${d.ofrece.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          ${d.valora ? `<p>${esc(d.valora)}</p>` : ""}
+          ${(a.requisitos || []).length ? `<p><b>Pide:</b> ${esc(a.requisitos.join(", "))}</p>` : ""}
+          ${d.sin_experiencia ? `<p class="nota">No pide experiencia previa.</p>` : ""}
+        </details>` : "";
+    return `<li class="solicitud ${esc(s.estado)}">
+      <div class="sol-cab">
+        <div class="sol-info">
+          <b>${esc(a.empresa || "Una pyme")}</b>
+          ${quien ? `<span class="nota">${quien}</span>` : ""}
+          <span>${esc(a.cargo)}${a.area ? `, ${esc(a.area)}` : ""}</span>
+          ${resumen ? `<span class="sol-resumen">${resumen}</span>` : ""}
+          <span class="nota">${esc(fechaCorta(s.fecha))}</span>
+        </div>
+        ${s.estado === "pendiente"
+          ? `<div class="sol-acciones"><button class="btn chico" data-responder="${esc(s.id)}" data-acepta="1">Aceptar</button><button class="btn sec chico" data-responder="${esc(s.id)}" data-acepta="0">Ahora no</button></div>`
+          : `<p class="sol-estado">${s.estado === "aceptado" ? ICO.ok : ""}${ESTADOS[s.estado] || ""}</p>`}
+      </div>
+      ${s.mensaje ? `<blockquote class="sol-msg"><span>Te escribió:</span> “${esc(s.mensaje)}”</blockquote>` : ""}
+      ${mas}
+      <p class="sol-ficticio">Aviso de ejemplo (ficticio)</p>
+    </li>`;
+  }).join("");
+}
+async function revisarSolicitudes() {
+  if (!SESION || document.hidden) return;
+  try {
+    const r = await fetch(`/api/contactos?sesion=${encodeURIComponent(SESION)}`);
+    if (r.ok) pintarSolicitudes(await r.json());
+  } catch {}
+}
+$("#solicitudes").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("[data-responder]"); if (!b) return;
+  const acepta = b.dataset.acepta === "1";
+  const botones = b.closest(".sol-acciones").querySelectorAll("button");
+  botones.forEach((x) => (x.disabled = true));
+  try {
+    await api(`/api/contactos/${encodeURIComponent(b.dataset.responder)}/responder`, { sesion: SESION, acepta });
+    toast(acepta ? "Aceptaste. La pyme lo verá en su panel." : "Listo. La pyme verá que por ahora no.", "ok");
+    await revisarSolicitudes();
+    $("#t-pymes").setAttribute("tabindex", "-1"); $("#t-pymes").focus({ preventScroll: true });
+  } catch (e) { toast(e.message); botones.forEach((x) => (x.disabled = false)); }
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) revisarSolicitudes(); });
+
+// ================================================================ inicio
+function mostrarVacio() {
+  $("#cargando").hidden = true; $("#vacio").hidden = false; $("#panel").hidden = true;
+  $("#t-vacio").focus({ preventScroll: true });
+}
+async function iniciar() {
+  let guardada = null;
+  try { guardada = localStorage.getItem(CLAVE_SESION); } catch {}
+  if (!guardada) return mostrarVacio();
+  let d;
+  try {
+    const r = await fetch(`/api/sesion/${encodeURIComponent(guardada)}`);
+    if (r.status === 404) return mostrarVacio();
+    if (!r.ok) throw new Error(`Error ${r.status}`);
+    d = await r.json();
+  } catch (e) {
+    $("#cargando").textContent = "No pudimos conectar con el servidor. Revisa tu conexión y recarga la página.";
+    return;
+  }
+  SESION = d.sesion; PANEL = d.panel || {}; ESTADO = d.estado || {};
+  const habladas = (ESTADO.transcripcion || []).some((m) => m.role === "user");
+  if (!habladas && !(PANEL.habilidades || []).length) return mostrarVacio();
+  $("#cargando").hidden = true; $("#vacio").hidden = true; $("#panel").hidden = false;
+  pintarResumen(PENDIENTES);
+  pintarHabilidades(); pintarAreas(); pintarCV(); pintarEntrevista();
+  pintarPasaporte();
+  await revisarSolicitudes();
+  setInterval(revisarSolicitudes, 10000);
+}
+$("#btn-reiniciar").onclick = () => {
+  if (!confirm("¿Empezar de nuevo? Se borrará tu avance en este navegador.")) return;
+  try { localStorage.removeItem(CLAVE_SESION); } catch {}
+  location.href = "/";
+};
+iniciar();
+</script>
+</body>
+</html>

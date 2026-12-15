@@ -1,0 +1,370 @@
+{
+ "0": {
+  "rubro": "Retail y ventas",
+  "tamano": "Pyme de 8 personas",
+  "comuna": "Providencia",
+  "jornada": "Part-time, 20 horas semanales",
+  "horario": "Turnos rotativos de tarde y fin de semana alternado",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una tienda de ropa de barrio, cercana y con buen ambiente de equipo. Buscamos a alguien con ganas de aprender a atender clientes, ordenar la sala de ventas y apoyar en caja.",
+  "ofrece": [
+   "Capacitación en atención al cliente",
+   "Uniforme de trabajo",
+   "Descuentos internos en productos"
+  ],
+  "valora": "Valora mucho la buena disposición, la amabilidad y las ganas de aprender desde cero.",
+  "sin_experiencia": true
+ },
+ "1": {
+  "rubro": "Retail y ventas",
+  "tamano": "Pyme de 12 personas",
+  "comuna": "Ñuñoa",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Turnos rotativos de mañana y tarde, con apoyo en fines de semana",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un supermercado de barrio con foco en un servicio rápido y cordial. El puesto consiste en atender caja, apoyar la cuadratura al cierre y mantener una atención respetuosa con las personas que compran.",
+  "ofrece": [
+   "Capacitación en caja",
+   "Colación en turnos extensos",
+   "Uniforme de trabajo"
+  ],
+  "valora": "Valora a alguien responsable, atento/a y con ganas de aprender a trabajar con orden.",
+  "sin_experiencia": true
+ },
+ "2": {
+  "rubro": "Retail y ventas",
+  "tamano": "Pyme de 10 personas",
+  "comuna": "Macul",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a sábado, con turnos de mañana y tarde",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una cadena de farmacias de tamaño pequeño, enfocada en la cercanía con la comunidad. Buscamos apoyo en reposición de góndolas, orden de sala y revisión de fechas de productos.",
+  "ofrece": [
+   "Capacitación en reposición y orden de sala",
+   "Uniforme de trabajo",
+   "Aprendizaje de procedimientos de inventario"
+  ],
+  "valora": "Valora que la persona sea ordenada, puntual y tenga ganas de colaborar en equipo.",
+  "sin_experiencia": true
+ },
+ "3": {
+  "rubro": "Retail y ventas",
+  "tamano": "Pyme de 7 personas",
+  "comuna": "Santiago",
+  "jornada": "Part-time, 30 horas semanales",
+  "horario": "Turnos de tarde y fines de semana según campaña",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una marca de bebidas que trabaja en puntos de venta y activaciones dentro de la Región Metropolitana. El puesto busca a alguien que pueda conversar con clientes, apoyar la promoción y mantener una actitud entusiasta.",
+  "ofrece": [
+   "Capacitación en producto y venta",
+   "Material de apoyo para activaciones",
+   "Uniforme para terreno"
+  ],
+  "valora": "Valora la energía, la seguridad al hablar y la iniciativa para acercarse a las personas.",
+  "sin_experiencia": true
+ },
+ "4": {
+  "rubro": "Logística y reparto",
+  "tamano": "Pyme de 9 personas",
+  "comuna": "La Florida",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a sábado, salida en ruta durante el día",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una empresa de despacho que trabaja con entregas dentro de Santiago. El puesto consiste en realizar repartos, seguir rutas de entrega y mantener una atención amable al momento de entregar pedidos.",
+  "ofrece": [
+   "Capacitación en rutas y entrega",
+   "Elementos de seguridad para reparto",
+   "Apoyo en planificación de recorridos"
+  ],
+  "valora": "Valora a alguien puntual, responsable y con buena orientación para aprender rutas nuevas.",
+  "sin_experiencia": true
+ },
+ "5": {
+  "rubro": "Logística y reparto",
+  "tamano": "Pyme de 14 personas",
+  "comuna": "Pudahuel",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Turnos rotativos de mañana y tarde",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un centro de distribución pequeño, con un equipo práctico y colaborador. El cargo apoya la carga, descarga, preparación de pedidos y orden básico de bodega.",
+  "ofrece": [
+   "Capacitación en bodega y seguridad",
+   "Elementos de protección personal",
+   "Trabajo en equipo constante"
+  ],
+  "valora": "Valora la disposición para aprender, la fuerza para tareas operativas y el compromiso con el orden.",
+  "sin_experiencia": true
+ },
+ "6": {
+  "rubro": "Logística y reparto",
+  "tamano": "Pyme de 6 personas",
+  "comuna": "San Miguel",
+  "jornada": "Part-time, 25 horas semanales",
+  "horario": "Lunes a viernes, principalmente en horario de mañana",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una tienda online que prepara pedidos con atención al detalle y mucho orden. Buscamos apoyo en registro de envíos, coordinación con transportes y seguimiento de despachos.",
+  "ofrece": [
+   "Capacitación en planillas y despacho",
+   "Aprendizaje de proceso logístico",
+   "Ambiente de trabajo cercano"
+  ],
+  "valora": "Valora que la persona sea organizada, atenta y capaz de seguir instrucciones con calma.",
+  "sin_experiencia": true
+ },
+ "7": {
+  "rubro": "Atención al cliente",
+  "tamano": "Pyme de 11 personas",
+  "comuna": "Estación Central",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Turnos rotativos de lunes a domingo con descansos programados",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una empresa de telecomunicaciones de atención local, con foco en resolver consultas de manera clara y respetuosa. El puesto consiste en atender llamados, orientar a clientes y registrar gestiones simples en sistema.",
+  "ofrece": [
+   "Capacitación en atención telefónica",
+   "Guías de respuesta y protocolos",
+   "Acompañamiento inicial de supervisor/a"
+  ],
+  "valora": "Valora la comunicación clara, la paciencia y la disposición para aprender procesos de atención.",
+  "sin_experiencia": true
+ },
+ "8": {
+  "rubro": "Atención al cliente",
+  "tamano": "Pyme de 5 personas",
+  "comuna": "Las Condes",
+  "jornada": "Part-time, 20 horas semanales",
+  "horario": "Turnos de tarde, con apoyo ocasional en sábados",
+  "modalidad": "Híbrida",
+  "descripcion": "Somos una tienda online pequeña que responde consultas por chat y mensajería durante el día. El puesto requiere escribir con buena redacción, responder dudas y derivar casos simples al equipo interno.",
+  "ofrece": [
+   "Capacitación en atención digital",
+   "Plantillas de respuesta y apoyo del equipo",
+   "Flexibilidad para combinar con estudios"
+  ],
+  "valora": "Valora la buena redacción, la empatía y la rapidez para aprender herramientas digitales.",
+  "sin_experiencia": true
+ },
+ "9": {
+  "rubro": "Atención al cliente",
+  "tamano": "Pyme de 9 personas",
+  "comuna": "La Reina",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a viernes y sábado por medio",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un centro médico pequeño con atención cercana a pacientes y familias. Buscamos apoyo en recepción, agendamiento de horas, ingreso de datos y orientación amable en sala de espera.",
+  "ofrece": [
+   "Capacitación en agenda y atención de público",
+   "Uniforme de trabajo",
+   "Ambiente respetuoso y ordenado"
+  ],
+  "valora": "Valora el trato cordial, la confidencialidad y el gusto por el trabajo organizado con personas.",
+  "sin_experiencia": true
+ },
+ "10": {
+  "rubro": "Administración",
+  "tamano": "Pyme de 8 personas",
+  "comuna": "Peñalolén",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a viernes, horario administrativo",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una pyme de servicios que necesita apoyo en tareas administrativas simples y orden documental. El puesto incluye archivo, digitación, coordinación básica por correo y apoyo en planillas.",
+  "ofrece": [
+   "Capacitación en herramientas de oficina",
+   "Acompañamiento en tareas administrativas",
+   "Ambiente de aprendizaje"
+  ],
+  "valora": "Valora la organización, la responsabilidad y las ganas de aprender tareas de oficina sin experiencia previa.",
+  "sin_experiencia": true
+ },
+ "11": {
+  "rubro": "Administración",
+  "tamano": "Pyme de 7 personas",
+  "comuna": "Santiago",
+  "jornada": "Part-time, 30 horas semanales",
+  "horario": "Lunes a viernes, preferentemente en la mañana",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una empresa de encuestas que trabaja con información ordenada y actualizada. El puesto consiste en digitar datos con precisión, revisar planillas y apoyar el cumplimiento de plazos del equipo.",
+  "ofrece": [
+   "Capacitación en digitación y control de datos",
+   "Ambiente tranquilo de oficina",
+   "Acompañamiento en el ingreso"
+  ],
+  "valora": "Valora la prolijidad, la rapidez con cuidado y la atención al detalle.",
+  "sin_experiencia": true
+ },
+ "12": {
+  "rubro": "Administración",
+  "tamano": "Pyme de 15 personas",
+  "comuna": "Providencia",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a viernes, horario de oficina",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una empresa de retail con un equipo pequeño de apoyo en oficina. Buscamos a alguien para asistir en documentos, coordinación interna y apoyo básico al área de personas.",
+  "ofrece": [
+   "Capacitación en gestión documental",
+   "Aprendizaje de procesos de RR.HH.",
+   "Buen clima laboral"
+  ],
+  "valora": "Valora la discreción, la buena comunicación y el interés por aprender con responsabilidad.",
+  "sin_experiencia": true
+ },
+ "13": {
+  "rubro": "Soporte TI y datos",
+  "tamano": "Pyme de 10 personas",
+  "comuna": "Huechuraba",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a viernes, con turnos de apoyo ocasionales",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una empresa de tecnología pequeña que entrega soporte a usuarios y equipos internos. El cargo apoya instalación básica, configuración y resolución de problemas técnicos sencillos.",
+  "ofrece": [
+   "Capacitación en soporte técnico",
+   "Herramientas de trabajo entregadas por la empresa",
+   "Aprendizaje continuo con el equipo"
+  ],
+  "valora": "Valora las ganas de aprender, la paciencia para ayudar y la capacidad de seguir instrucciones técnicas.",
+  "sin_experiencia": true
+ },
+ "14": {
+  "rubro": "Soporte TI y datos",
+  "tamano": "Pyme de 6 personas",
+  "comuna": "Maipú",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a sábado, con turnos de taller",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un servicio técnico de barrio con atención directa a clientes. El puesto consiste en apoyar diagnóstico, reparación básica de celulares y cuidado de equipos ingresados.",
+  "ofrece": [
+   "Capacitación en diagnóstico y reparación",
+   "Herramientas de trabajo en el taller",
+   "Aprendizaje práctico en servicio técnico"
+  ],
+  "valora": "Valora la responsabilidad, la prolijidad y la disposición para aprender con equipos delicados.",
+  "sin_experiencia": true
+ },
+ "15": {
+  "rubro": "Soporte TI y datos",
+  "tamano": "Startup de 12 personas",
+  "comuna": "Vitacura",
+  "jornada": "Part-time, 30 horas semanales",
+  "horario": "Lunes a viernes, horario flexible coordinado con el equipo",
+  "modalidad": "Híbrida",
+  "descripcion": "Somos una startup pequeña que trabaja con datos y mejora de procesos. Buscamos a alguien junior para apoyar análisis, revisión de planillas y preparación de reportes simples.",
+  "ofrece": [
+   "Mentoría con el equipo",
+   "Capacitación en herramientas de análisis",
+   "Flexibilidad para compatibilizar estudios"
+  ],
+  "valora": "Valora la curiosidad, la autodisciplina y las ganas de aprender a partir de datos reales.",
+  "sin_experiencia": true
+ },
+ "16": {
+  "rubro": "Soporte TI y datos",
+  "tamano": "Pyme de 9 personas",
+  "comuna": "Ñuñoa",
+  "jornada": "Part-time, 20 horas semanales",
+  "horario": "Lunes a viernes, principalmente en horario de tarde",
+  "modalidad": "Híbrida",
+  "descripcion": "Somos una agencia digital pequeña que gestiona redes sociales para distintos proyectos. El cargo apoya creación de contenidos, programación de publicaciones y seguimiento de mensajes simples.",
+  "ofrece": [
+   "Capacitación en redes sociales",
+   "Trabajo colaborativo con diseñador/a y equipo creativo",
+   "Posibilidad de aprender herramientas digitales"
+  ],
+  "valora": "Valora la creatividad, la constancia y las ganas de aprender sobre comunicación digital.",
+  "sin_experiencia": true
+ },
+ "17": {
+  "rubro": "Gastronomía",
+  "tamano": "Pyme de 13 personas",
+  "comuna": "Santiago",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Turnos de cocina de mañana y tarde, con fin de semana alternado",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un restaurante de barrio con cocina dinámica y equipo bien unido. Buscamos apoyo en preparación de alimentos, orden de estación y cumplimiento de normas de higiene.",
+  "ofrece": [
+   "Capacitación en manipulación de alimentos",
+   "Uniforme de cocina",
+   "Colación durante el turno"
+  ],
+  "valora": "Valora la rapidez para aprender, el trabajo en equipo y el respeto por los procesos de cocina.",
+  "sin_experiencia": true
+ },
+ "18": {
+  "rubro": "Gastronomía",
+  "tamano": "Pyme de 8 personas",
+  "comuna": "Providencia",
+  "jornada": "Part-time, 25 horas semanales",
+  "horario": "Turnos de mañana, tarde y sábado por medio",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una cafetería pequeña con atención cercana y ambiente tranquilo. El puesto apoya la atención en mesas, entrega de pedidos, cobro y orden básico del salón.",
+  "ofrece": [
+   "Capacitación en atención de mesas",
+   "Uniforme de trabajo",
+   "Aprendizaje de servicio al cliente"
+  ],
+  "valora": "Valora la amabilidad, la rapidez y la buena actitud frente al público.",
+  "sin_experiencia": true
+ },
+ "19": {
+  "rubro": "Gastronomía",
+  "tamano": "Pyme de 10 personas",
+  "comuna": "San Joaquín",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Turnos rotativos de lunes a domingo con descansos programados",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un local de comida rápida de barrio que necesita apoyo en caja y atención de clientes. El cargo también ayuda a mantener el orden del punto de venta y la higiene del espacio.",
+  "ofrece": [
+   "Capacitación en caja y servicio",
+   "Uniforme de trabajo",
+   "Colación en turno"
+  ],
+  "valora": "Valora la energía, la puntualidad y la disposición para trabajar con ritmo rápido.",
+  "sin_experiencia": true
+ },
+ "20": {
+  "rubro": "Cuidado de personas",
+  "tamano": "Pyme de 9 personas",
+  "comuna": "La Cisterna",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Lunes a viernes, con apoyo ocasional en actividades especiales",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un jardín infantil de ambiente cálido y cercano, enfocado en el cuidado y acompañamiento de niños y niñas. Buscamos apoyo en rutinas diarias, juegos guiados y colaboración con el equipo educativo.",
+  "ofrece": [
+   "Capacitación en cuidado infantil",
+   "Uniforme o delantal de trabajo",
+   "Acompañamiento del equipo educativo"
+  ],
+  "valora": "Valora la paciencia, la empatía y las ganas de aportar en un entorno de cuidado.",
+  "sin_experiencia": true
+ },
+ "21": {
+  "rubro": "Cuidado de personas",
+  "tamano": "Pyme de 11 personas",
+  "comuna": "San Bernardo",
+  "jornada": "Completa, 42 horas semanales",
+  "horario": "Turnos rotativos de día y tarde, con descansos programados",
+  "modalidad": "Presencial",
+  "descripcion": "Somos una residencia pequeña con atención cercana a personas mayores. El puesto apoya acompañamiento diario, orden de rutinas y apoyo básico al bienestar de los residentes.",
+  "ofrece": [
+   "Capacitación en trato y cuidado de personas mayores",
+   "Acompañamiento por personal experimentado",
+   "Ambiente de trabajo respetuoso"
+  ],
+  "valora": "Valora la confianza, la paciencia y la disposición para cuidar con respeto y calidez.",
+  "sin_experiencia": true
+ },
+ "22": {
+  "rubro": "Cuidado de personas",
+  "tamano": "Pyme de 7 personas",
+  "comuna": "Recoleta",
+  "jornada": "Part-time, 20 horas semanales",
+  "horario": "Sábados y tardes entre semana según programación",
+  "modalidad": "Presencial",
+  "descripcion": "Somos un centro comunitario que realiza talleres y actividades recreativas para distintas edades. Buscamos apoyo en coordinación, animación de grupos y organización de dinámicas sencillas.",
+  "ofrece": [
+   "Capacitación en coordinación de actividades",
+   "Materiales de apoyo para talleres",
+   "Ambiente comunitario y colaborativo"
+  ],
+  "valora": "Valora la creatividad, la energía positiva y la capacidad de explicar con paciencia.",
+  "sin_experiencia": true
+ }
+}

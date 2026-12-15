@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F6F9">
+<title>Candidatos por habilidades | PrimerPaso para pymes</title>
+<meta name="description" content="Encuentra jóvenes por lo que saben hacer. Candidatos anónimos ordenados por calce con tu aviso, con evidencia de cada habilidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="estilos.css">
+<style>
+.estado-contacto { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: .875rem; font-weight: 600; background: #FDF3DC; color: #7A5A12; }
+.estado-contacto.aceptado { background: #E3F5EC; color: #087A54; }
+.estado-contacto.rechazado { background: #F2F4F8; color: #5B6475; }
+.estado-contacto svg { width: 16px; height: 16px; flex: none; }
+.perfil-pyme { margin: 0 0 var(--s-4); font-size: var(--t-s); max-width: var(--medida); }
+.perfil-pyme .desc { margin: 0 0 var(--s-3); color: var(--c-tinta); }
+.perfil-datos { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0 0 var(--s-3); }
+.perfil-datos dt { font-size: var(--t-xs); color: var(--c-tinta-2); }
+.perfil-datos dd { margin: 0; }
+.perfil-pyme ul { margin: 2px 0 var(--s-2); padding-left: 1.2em; }
+.perfil-pyme p { margin: 0 0 var(--s-2); }
+.ficticio-nota { font-size: var(--t-xs); color: var(--c-tinta-2); }
+.form-contacto { grid-column: 1 / -1; display: grid; gap: var(--s-2); max-width: 640px; margin-left: calc(120px + var(--s-6)); padding: var(--s-4); background: #fff; border: 1px solid var(--c-linea); border-radius: 12px; }
+.form-contacto label { font-weight: 700; font-size: var(--t-s); }
+.form-contacto textarea { width: 100%; box-sizing: border-box; min-height: 96px; padding: 10px 12px; font: inherit; font-size: var(--t-s); border: 1.5px solid var(--c-linea-2); border-radius: 8px; resize: vertical; }
+.form-contacto textarea:focus-visible { outline: 3px solid var(--c-cobalto); outline-offset: 1px; }
+.form-contacto .fila { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; justify-content: space-between; }
+.form-contacto .botones { display: flex; gap: var(--s-2); }
+@media (max-width: 860px) { .form-contacto { margin-left: 0; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/" aria-label="PrimerPaso, inicio">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="14" rx="1.5"/><rect x="16" y="2" width="6" height="20" rx="1.5"/></svg>
+    PrimerPaso <small>para pymes</small>
+  </a>
+  <div class="top-der">
+    <a class="enlace-top" href="/"><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>Soy joven</a>
+  </div>
+</header>
+
+<main>
+  <div class="intro">
+    <h1>Contrata por lo que saben hacer, no por su CV</h1>
+    <p>Elige tu aviso y verás jóvenes ordenados por calce. Cada habilidad viene con la frase que la persona dijo y que la respalda.</p>
+    <p class="privado"><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Sin nombres ni fotos en el primer filtro. El contacto se pide a través de PrimerPaso.</p>
+  </div>
+
+  <section class="filtro" aria-label="Aviso">
+    <div>
+      <label for="aviso">Tu aviso</label>
+      <select id="aviso"><option value="">Cargando avisos…</option></select>
+      <p class="nota">El calce es el porcentaje de requisitos del aviso que cada joven demostró en su conversación.</p>
+    </div>
+    <div class="aviso-info" id="aviso-info" aria-live="polite"></div>
+  </section>
+
+  <p id="resumen" class="resumen-res" aria-live="polite"></p>
+  <ol class="candidatos" id="candidatos" aria-label="Candidatos ordenados por calce"></ol>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ICO = {
+  check: `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+  ext: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+};
+let AVISOS = [], AVISO_ACTUAL = null;
+
+function toast(msg, tipo) {
+  const t = document.createElement("div"); t.className = "toast" + (tipo ? " " + tipo : ""); t.textContent = msg; t.setAttribute("role", "status");
+  document.body.appendChild(t); setTimeout(() => t.remove(), 5000);
+}
+async function obtener(ruta) {
+  const r = await fetch(ruta);
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || `Error ${r.status}`);
+  return d;
+}
+async function enviar(ruta, cuerpo) {
+  const r = await fetch(ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo || {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || `Error ${r.status}`);
+  return d;
+}
+
+function htmlAviso(a) {
+  const req = a.requisitos || [], d = a.detalle || {};
+  const datos = [
+    d.rubro && ["Rubro", d.rubro], d.tamano && ["Tamaño", d.tamano], d.comuna && ["Comuna", d.comuna],
+    d.jornada && ["Jornada", d.jornada], d.horario && ["Horario", d.horario], d.modalidad && ["Modalidad", d.modalidad],
+  ].filter(Boolean);
+  const perfil = (datos.length || d.descripcion) ? `<div class="perfil-pyme">
+      ${d.descripcion ? `<p class="desc">${esc(d.descripcion)}</p>` : ""}
+      ${datos.length ? `<dl class="perfil-datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
+      ${(d.ofrece || []).length ? `<div class="grupo-tit">Ofrece</div><ul>${d.ofrece.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+      ${d.valora ? `<p>${esc(d.valora)}</p>` : ""}
+      ${d.sin_experiencia ? `<p>No pide experiencia previa.</p>` : ""}
+    </div>` : "";
+  return `<h2>${esc(a.cargo)}</h2>
+    <p class="aviso-meta">${esc(a.empresa)}, ${esc(a.area)} <span class="ficticio-nota">· Aviso de ejemplo (ficticio)</span></p>
+    ${perfil}
+    <div class="grupo-tit">Requisitos <span class="cuenta">(${req.length})</span></div>
+    <div>${req.map((r) => `<span class="chip req">${esc(r)}</span>`).join("")}</div>`;
+}
+function htmlCandidato(c) {
+  const nivel = c.calce >= 50 ? "alto" : c.calce >= 25 ? "medio" : "bajo";
+  const grupos = [
+    (c.cumple || []).length ? `<div><div class="grupo-tit">Cumple</div>${c.cumple.map((x) => `<span class="chip ok">${ICO.check}${esc(x)}</span>`).join("")}</div>` : "",
+    (c.faltan || []).length ? `<div><div class="grupo-tit">Le falta</div>${c.faltan.map((x) => `<span class="chip no">${esc(x)}</span>`).join("")}</div>` : "",
+  ].join("");
+  return `<li class="cand" data-id="${esc(c.id)}">
+    <div class="cand-calce">
+      <span class="calce-num ${nivel}">${c.calce}%</span>
+      <span class="nota">de calce</span>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${c.calce}" aria-label="Calce de ${esc(c.alias)}"><div class="${nivel}" data-w="${c.calce}"></div></div>
+    </div>
+    <div class="cand-cuerpo">
+      <div class="cand-cab">
+        <h3>${esc(c.alias)}</h3>
+        ${c.ficticio ? `<span class="etiqueta-demo">Perfil de demostración (ficticio)</span>` : `<span class="verificado">${ICO.check}Perfil real</span>`}
+      </div>
+      ${grupos ? `<div class="cand-grupos">${grupos}</div>` : ""}
+      ${c.evidencia ? `<blockquote class="cita">“${esc(c.evidencia)}”<small>Lo que contó en su conversación</small></blockquote>` : ""}
+    </div>
+    <div class="acciones">
+      ${c.estado_contacto ? htmlEstadoContacto(c.estado_contacto) : `<button class="btn chico" data-contacto="${esc(c.id)}" aria-expanded="false">Solicitar contacto</button>`}
+      <a class="btn sec chico" href="${esc(c.url || "/p/" + encodeURIComponent(c.id))}" target="_blank" rel="noopener">Ver pasaporte ${ICO.ext}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+    </div>
+  </li>`;
+}
+
+const ESTADO_CONTACTO = {
+  pendiente: "Solicitud enviada, esperando respuesta",
+  aceptado: "Aceptó que lo contactes",
+  rechazado: "Por ahora prefirió no",
+};
+function htmlEstadoContacto(estado) {
+  return `<span class="estado-contacto ${esc(estado)}" role="status">${estado === "aceptado" ? ICO.check : ""}${esc(ESTADO_CONTACTO[estado] || estado)}</span>`;
+}
+async function cargarCandidatos(id) {
+  const lista = $("#candidatos");
+  AVISO_ACTUAL = AVISOS.find((a) => String(a.id) === String(id)) || null;
+  $("#aviso-info").innerHTML = AVISO_ACTUAL ? htmlAviso(AVISO_ACTUAL) : "";
+  if (!id) { lista.innerHTML = ""; $("#resumen").textContent = ""; return; }
+  $("#resumen").textContent = "Buscando candidatos…";
+  lista.innerHTML = "";
+  try {
+    const d = await obtener(`/api/pyme/candidatos?aviso=${encodeURIComponent(id)}`);
+    if (d.aviso) { AVISO_ACTUAL = d.aviso; $("#aviso-info").innerHTML = htmlAviso(d.aviso); }
+    const cs = d.candidatos || [];
+    if (!cs.length) { $("#resumen").textContent = ""; lista.innerHTML = `<li class="vacio">Aún no hay candidatos para este aviso. Prueba con otro aviso de la lista.</li>`; return; }
+    const buenos = cs.filter((c) => c.calce >= 50).length;
+    $("#resumen").innerHTML = `<b>${cs.length}</b> candidato${cs.length === 1 ? "" : "s"} anónimo${cs.length === 1 ? "" : "s"}, ordenados por calce. <b>${buenos}</b> con 50% o más.`;
+    lista.innerHTML = cs.map(htmlCandidato).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() =>
+      lista.querySelectorAll(".barra > div[data-w]").forEach((x) => (x.style.width = x.dataset.w + "%"))));
+  } catch (e) { $("#resumen").textContent = ""; toast("No pude cargar candidatos: " + e.message); }
+}
+
+const sugerencia = () => `Hola, vimos tu pasaporte y nos gustaría conversar contigo sobre el puesto de ${AVISO_ACTUAL?.cargo || "nuestro aviso"}.`;
+document.addEventListener("click", async (ev) => {
+  const abrir = ev.target.closest("[data-contacto]");
+  if (abrir) {  // abre el mensaje opcional bajo el candidato
+    const li = abrir.closest(".cand"); if (li.querySelector(".form-contacto")) { li.querySelector("textarea").focus(); return; }
+    const id = abrir.dataset.contacto, fid = "msg-" + id.replace(/[^\w-]/g, "");
+    li.insertAdjacentHTML("beforeend", `<form class="form-contacto" data-pas="${esc(id)}">
+      <label for="${fid}">Mensaje para la persona (opcional)</label>
+      <textarea id="${fid}" maxlength="500" rows="3">${esc(sugerencia())}</textarea>
+      <div class="fila"><span class="nota" aria-live="polite"><span class="cuenta-msg">0</span> de 500 caracteres</span>
+        <div class="botones"><button type="button" class="btn sec chico" data-cancelar>Cancelar</button><button type="submit" class="btn chico">Enviar solicitud</button></div></div>
+    </form>`);
+    const ta = li.querySelector("textarea"), cuenta = li.querySelector(".cuenta-msg");
+    const contar = () => (cuenta.textContent = ta.value.length); contar(); ta.oninput = contar;
+    abrir.setAttribute("aria-expanded", "true");
+    ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length);
+    return;
+  }
+  const cancelar = ev.target.closest("[data-cancelar]");
+  if (cancelar) { const li = cancelar.closest(".cand"); cancelar.closest("form").remove(); li.querySelector("[data-contacto]")?.focus(); }
+});
+document.addEventListener("submit", async (ev) => {
+  const f = ev.target.closest(".form-contacto"); if (!f) return;
+  ev.preventDefault();
+  const li = f.closest(".cand"), b = li.querySelector("[data-contacto]"), enviarBtn = f.querySelector("[type=submit]");
+  enviarBtn.disabled = true; enviarBtn.classList.add("cargando");
+  const mensaje = f.querySelector("textarea").value.trim().slice(0, 500);
+  try {
+    const cuerpo = { pasaporte: f.dataset.pas, aviso: Number(AVISO_ACTUAL?.id ?? $("#aviso").value) };
+    if (mensaje) cuerpo.mensaje = mensaje;
+    const r = await enviar("/api/pyme/contacto", cuerpo);
+    toast(r.mensaje || "Solicitud enviada.", "ok");
+    f.remove();
+    if (b) b.outerHTML = htmlEstadoContacto(r.estado || "pendiente");
+  } catch (e) { toast(e.message); enviarBtn.disabled = false; enviarBtn.classList.remove("cargando"); }
+});
+$("#aviso").onchange = (e) => cargarCandidatos(e.target.value);
+setInterval(async () => {  // la respuesta del joven aparece sola
+  const id = AVISO_ACTUAL?.id; if (id == null || document.hidden) return;
+  try {
+    const d = await obtener(`/api/pyme/candidatos?aviso=${encodeURIComponent(id)}`);
+    for (const c of d.candidatos || []) {
+      if (!c.estado_contacto) continue;
+      const li = [...document.querySelectorAll("#candidatos .cand")].find((x) => x.dataset.id === c.id);
+      const actual = li?.querySelector(".estado-contacto");
+      if (actual && !actual.classList.contains(c.estado_contacto)) actual.outerHTML = htmlEstadoContacto(c.estado_contacto);
+    }
+  } catch {}
+}, 10000);
+
+(async () => {
+  try {
+    AVISOS = await obtener("/api/pyme/avisos");
+    if (!AVISOS.length) { $("#aviso").innerHTML = `<option value="">No hay avisos disponibles</option>`; return; }
+    $("#aviso").innerHTML = AVISOS.map((a) => `<option value="${esc(a.id)}">${esc(a.cargo)}, ${esc(a.empresa)}</option>`).join("");
+    const previo = new URLSearchParams(location.search).get("aviso");
+    if (previo && AVISOS.some((a) => String(a.id) === previo)) $("#aviso").value = previo;
+    cargarCandidatos($("#aviso").value);
+  } catch (e) {
+    $("#aviso").innerHTML = `<option value="">No pude cargar los avisos</option>`;
+    toast("No pude conectar con el servidor: " + e.message);
+  }
+})();
+</script>
+</body>
+</html>

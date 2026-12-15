@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mascota - demo</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: radial-gradient(circle at 50% 0%, #17203a, #070a14 70%); color: #e5e9f5; }
+  h1 { font-size: 20px; font-weight: 600; text-align: center; margin: 28px 0 4px; }
+  p.sub { text-align: center; color: #8b93ad; margin: 0 0 24px; }
+  .fila { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; padding: 0 16px 32px; }
+  .tarjeta { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 20px;
+             padding: 20px; width: 320px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .tarjeta h2 { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .02em; }
+  .botones { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  button { background: rgba(255,255,255,.07); color: inherit; border: 1px solid rgba(255,255,255,.12);
+           border-radius: 999px; padding: 6px 12px; font: inherit; font-size: 13px; cursor: pointer; }
+  button:hover { background: rgba(255,255,255,.14); }
+  button.activo { background: #e5e9f5; color: #0b1020; }
+  label { display: grid; grid-template-columns: 90px 1fr 36px; align-items: center; gap: 8px; width: 100%; font-size: 13px; color: #b5bcd3; }
+  input[type=range] { width: 100%; }
+  .estado { font-size: 12px; color: #8b93ad; }
+</style>
+</head>
+<body>
+<h1>Mascota PrimerPaso</h1>
+<p class="sub">Prueba manual de estados y niveles de voz. Mueve el mouse para que te siga con la mirada.</p>
+<div class="fila" id="fila"></div>
+
+<script src="/mascota.js"></script>
+<script>
+  const ESTADOS = ["inactivo", "escuchando", "pensando", "hablando", "celebrando"];
+  const fila = document.getElementById("fila");
+
+  function crearTarjeta(variante, titulo) {
+    const t = document.createElement("div");
+    t.className = "tarjeta";
+    t.innerHTML = `<h2>${titulo}</h2><div class="lienzo"></div>
+      <div class="botones"></div>
+      <label>agente <input type="range" min="0" max="1" step="0.01" value="0" data-k="agente"><span>0.00</span></label>
+      <label>usuario <input type="range" min="0" max="1" step="0.01" value="0" data-k="usuario"><span>0.00</span></label>
+      <label>simulado <input type="checkbox" data-k="simulado" style="justify-self:start"><span></span></label>
+      <label>auto voz <input type="checkbox" data-k="auto" style="justify-self:start"><span></span></label>
+      <div class="estado">estado: inactivo</div>`;
+    fila.appendChild(t);
+    const m = new Mascota(t.querySelector(".lienzo"), { variante, tamano: 220 });
+    const caja = t.querySelector(".botones"), info = t.querySelector(".estado");
+    ESTADOS.forEach((e) => {
+      const b = document.createElement("button");
+      b.textContent = e;
+      b.onclick = () => {
+        m.estado(e);
+        if (e !== "celebrando") caja.querySelectorAll("button").forEach((x) => x.classList.toggle("activo", x === b));
+        info.textContent = "estado: " + e;
+      };
+      if (e === "inactivo") b.classList.add("activo");
+      caja.appendChild(b);
+    });
+    let auto = false;
+    t.querySelectorAll("input").forEach((inp) => {
+      inp.oninput = () => {
+        const k = inp.dataset.k;
+        if (k === "simulado") m.simulado = inp.checked;
+        else if (k === "auto") auto = inp.checked;
+        else { m[k] = +inp.value; inp.nextElementSibling.textContent = (+inp.value).toFixed(2); }
+      };
+    });
+    // "auto voz": genera niveles pseudo-aleatorios para agente o usuario según el estado.
+    const sAg = t.querySelector('[data-k="agente"]'), sUs = t.querySelector('[data-k="usuario"]');
+    (function tick(ts) {
+      if (auto) {
+        const v = Math.max(0, Math.min(1, 0.35 + 0.35 * Math.sin(ts / 90) * Math.sin(ts / 230) + 0.15 * Math.sin(ts / 37)));
+        const fase = Math.floor(ts / 4000) % 2;
+        m.agente = fase ? v : 0; m.usuario = fase ? 0 : v;
+        sAg.value = m.agente; sUs.value = m.usuario;
+        sAg.nextElementSibling.textContent = m.agente.toFixed(2);
+        sUs.nextElementSibling.textContent = m.usuario.toFixed(2);
+      }
+      requestAnimationFrame(tick);
+    })(0);
+    return m;
+  }
+
+  window.mascotas = [crearTarjeta("paso", "Paso"), crearTarjeta("entrevista", "Entrevistadora")];
+</script>
+</body>
+</html>

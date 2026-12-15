@@ -1,0 +1,284 @@
+{
+  "T01": [
+    {
+      "titulo": "Cajero de tienda de autoservicio",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/63",
+      "gratis": true,
+      "nota": "Curso gratuito en línea y a tu ritmo; incluye atención al cliente junto con manejo de caja. Requiere cuenta gratuita.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Mesero",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/56",
+      "gratis": true,
+      "nota": "Curso gratuito en línea; servicio y atención a clientes en restaurantes. Requiere cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C01": [
+    {
+      "titulo": "Vendedor de piso",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/48",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Protocolos de venta",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/301",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C02": [
+    {
+      "titulo": "Cajero de tienda de autoservicio",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/63",
+      "gratis": true,
+      "nota": "Curso gratuito en línea: manejo de caja registradora, cobro y cortes de caja. Requiere cuenta gratuita.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Cajero de restaurante",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/14",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C03": [
+    {
+      "titulo": "Almacenista-montacarguista",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/21",
+      "gratis": true,
+      "nota": "Curso gratuito en línea sobre almacén e inventario. No reemplaza la licencia/certificación de operador de grúa horquilla.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C04": [
+    {
+      "titulo": "Ayuda y formación de Excel",
+      "proveedor": "Microsoft Support",
+      "url": "https://support.microsoft.com/es-es/excel",
+      "gratis": true,
+      "nota": "Tutoriales oficiales gratuitos en español (primeros pasos, fórmulas y funciones, formato de datos). Sin registro.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C05": [
+    {
+      "titulo": "Cómputo básico",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/213",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C06": [
+    {
+      "titulo": "Agente de ventas digital",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/51",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Comercio digital",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/170",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C07": [
+    {
+      "titulo": "Desarrollador de contenido digital",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/42",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C09": [
+    {
+      "titulo": "Repartidor a domicilio",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/100310",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C11": [
+    {
+      "titulo": "Almacenista-montacarguista",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/21",
+      "gratis": true,
+      "nota": "Curso gratuito en línea sobre trabajo en almacén y montacargas. No reemplaza la licencia/certificación de operador de grúa horquilla.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C12": [
+    {
+      "titulo": "Reparador de celulares y tabletas",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/315",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Conceptos básicos de hardware informático",
+      "proveedor": "Cisco Networking Academy (Habilidades para todos)",
+      "url": "https://www.netacad.com/es/courses/computer-hardware-basics",
+      "gratis": true,
+      "nota": "Curso en línea en español a tu ritmo; requiere cuenta gratuita en NetAcad.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C13": [
+    {
+      "titulo": "Aspectos básicos de la asistencia técnica",
+      "proveedor": "Google en Coursera",
+      "url": "https://www.coursera.org/learn/asistencia-tecnica",
+      "gratis": true,
+      "nota": "Nivel principiante, primer curso del certificado de Soporte de TI de Google. Contenido gratis en modo oyente (sin certificado); el certificado es pagado o con ayuda económica.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Conceptos básicos de hardware informático",
+      "proveedor": "Cisco Networking Academy (Habilidades para todos)",
+      "url": "https://www.netacad.com/es/courses/computer-hardware-basics",
+      "gratis": true,
+      "nota": "Curso en línea en español a tu ritmo; requiere cuenta gratuita en NetAcad.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C14": [
+    {
+      "titulo": "Programación para todos (Introducción a Python)",
+      "proveedor": "Universidad de Michigan en Coursera",
+      "url": "https://www.coursera.org/learn/python-es",
+      "gratis": true,
+      "nota": "En español, unas 19 horas. Gratis en modo oyente (sin certificado); hay ayuda económica para el certificado.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Fundamentos de Python 1",
+      "proveedor": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/es/courses/python-essentials-1",
+      "gratis": true,
+      "nota": "Curso en línea a tu ritmo; requiere cuenta gratuita en NetAcad.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C15": [
+    {
+      "titulo": "Visualizador de datos",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/196",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C16": [
+    {
+      "titulo": "Electricista",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/367",
+      "gratis": true,
+      "nota": "Curso gratuito en línea (teoría). No habilita como instalador eléctrico autorizado SEC.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Plomeros, fontaneros e instaladores de tubería",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/12",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C17": [
+    {
+      "titulo": "Cuidador de niños",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/25",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C18": [
+    {
+      "titulo": "Cuidador de adultos mayores",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/15",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C19": [
+    {
+      "titulo": "Manual para Manipuladores de Alimentos",
+      "proveedor": "OPS/OMS – Campus Virtual de Salud Pública",
+      "url": "https://campus.paho.org/es/curso/manipuladores-alimentos",
+      "gratis": true,
+      "nota": "Autoaprendizaje en español, unas 5 horas, con examen final; cursos y certificados gratuitos.",
+      "verificado": "2026-12-15"
+    },
+    {
+      "titulo": "Manejo higiénico de los alimentos",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/120",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C20": [
+    {
+      "titulo": "Seguridad e Higiene en ambiente laboral",
+      "proveedor": "Capacítate para el empleo (Fundación Carlos Slim)",
+      "url": "https://capacitateparaelempleo.org/cursos/view/271",
+      "gratis": true,
+      "nota": "Curso en línea gratuito, en español y a tu ritmo; requiere crear una cuenta gratuita.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C24": [
+    {
+      "titulo": "Primeros Auxilios y RCP",
+      "proveedor": "Great Learning Academy",
+      "url": "https://www.mygreatlearning.com/academy/learn-for-free/courses/primeros-auxilios-y-rcp",
+      "gratis": true,
+      "nota": "Curso introductorio gratis en español, para principiantes, de pocas horas. Requiere registro; el certificado podría tener costo. No reemplaza un curso presencial acreditado.",
+      "verificado": "2026-12-15"
+    }
+  ],
+  "C25": [
+    {
+      "titulo": "Aprender inglés",
+      "proveedor": "Duolingo",
+      "url": "https://es.duolingo.com/course/en/es/Aprender-ingl%C3%A9s",
+      "gratis": true,
+      "nota": "App/web gratuita para hispanohablantes, en lecciones cortas; la versión de pago es opcional.",
+      "verificado": "2026-12-15"
+    }
+  ]
+}

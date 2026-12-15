@@ -1,0 +1,145 @@
+[
+  {
+    "id": "DL7Q2M",
+    "ficticio": true,
+    "edad": 20,
+    "experiencias": ["Repartidor/a en bicicleta (delivery por app)"],
+    "competencias": [
+      {"id": "C09", "evidencias": ["Hacía como 15 pedidos por noche en bici y me armaba la ruta para no dar vueltas de más", "Los fines de semana repartía en el centro y siempre llegaba dentro del horario"]},
+      {"id": "C10", "evidencias": ["Me manejo caleta con Google Maps y Waze, cachaba altiro los atajos"]},
+      {"id": "C08", "evidencias": ["Andaba en bici todos los días con casco y luces, nunca tuve un choque"]},
+      {"id": "T04", "evidencias": ["Me conectaba siempre a la misma hora, aunque estuviera lloviendo"]},
+      {"id": "T05", "evidencias": ["Cuando la dirección estaba mala, llamaba al cliente por la app y lo solucionaba sin cancelar el pedido"]},
+      {"id": "T14", "evidencias": ["Los viernes en la noche llegaban pedidos uno tras otro y igual mantenía la calma"]}
+    ]
+  },
+  {
+    "id": "CU4B8R",
+    "ficticio": true,
+    "edad": 22,
+    "experiencias": ["Cuidador/a de su abuela", "Cuidado de hermanos menores"],
+    "competencias": [
+      {"id": "C18", "evidencias": ["Cuidé a mi abuela por dos años: le daba los remedios a la hora y la acompañaba al consultorio", "La ayudaba a bañarse y a caminar por la casa con paciencia"]},
+      {"id": "C17", "evidencias": ["Iba a buscar a mis hermanos chicos al colegio y los ayudaba con las tareas"]},
+      {"id": "T11", "evidencias": ["Mi abuela a veces se frustraba y yo le hablaba tranquila hasta que se calmaba"]},
+      {"id": "T07", "evidencias": ["Tenía una agenda con los horarios de remedios, controles y las cosas del colegio de mis hermanos"]},
+      {"id": "C24", "evidencias": ["Una vez mi abuela se cayó y supe qué hacer mientras llegaba la ambulancia"]},
+      {"id": "T04", "evidencias": ["Nunca falté a un control médico de mi abuela"]}
+    ]
+  },
+  {
+    "id": "IG3V9K",
+    "ficticio": true,
+    "edad": 19,
+    "experiencias": ["Emprendimiento de accesorios por Instagram"],
+    "competencias": [
+      {"id": "C06", "evidencias": ["Vendía aros y pinches por Instagram y llegué a como 1.200 seguidores", "Hacía sorteos y promos en historias para que la gente compartiera la cuenta"]},
+      {"id": "C07", "evidencias": ["Yo misma sacaba las fotos con el celu y editaba los reels en CapCut"]},
+      {"id": "C01", "evidencias": ["Por DM le recomendaba a la gente qué combinar y casi siempre terminaban comprando"]},
+      {"id": "C22", "evidencias": ["Respondía todos los mensajes de WhatsApp e Insta el mismo día"]},
+      {"id": "C02", "evidencias": ["Cobraba por transferencia y anotaba cada pago para que me cuadrara"]},
+      {"id": "T12", "evidencias": ["Partí el emprendimiento sola, nadie me dijo cómo hacerlo"]},
+      {"id": "T15", "evidencias": ["Inventaba packs temáticos para fechas como el Día de la Madre"]}
+    ]
+  },
+  {
+    "id": "AL5H1T",
+    "ficticio": true,
+    "edad": 18,
+    "experiencias": ["Ayudante en el almacén familiar"],
+    "competencias": [
+      {"id": "C02", "evidencias": ["Atendía la caja del almacén de mi familia, daba vuelto y al final del día cuadraba la plata", "Recibía pagos con tarjeta y transferencia y los anotaba en el cuaderno"]},
+      {"id": "T01", "evidencias": ["Atendía a los vecinos del barrio, ya me conocían todos y me pedían recomendaciones"]},
+      {"id": "C03", "evidencias": ["Revisaba qué productos faltaban y le avisaba a mi papá antes de que pasara el proveedor"]},
+      {"id": "C26", "evidencias": ["Ordenaba las repisas y ponía adelante lo que estaba más cerca de vencer"]},
+      {"id": "T16", "evidencias": ["Me dejaban solo con la caja y las llaves del local"]},
+      {"id": "T04", "evidencias": ["Abría el almacén a las 8 los sábados sin falta"]}
+    ]
+  },
+  {
+    "id": "DP8F6S",
+    "ficticio": true,
+    "edad": 21,
+    "experiencias": ["Capitán/a de equipo de básquetbol", "Voluntario/a en campeonatos de la junta de vecinos"],
+    "competencias": [
+      {"id": "T09", "evidencias": ["Soy capitana del equipo de básquetbol del club y motivo al grupo antes de los partidos"]},
+      {"id": "T03", "evidencias": ["Entrenamos tres veces a la semana y cada una tiene su rol en la cancha"]},
+      {"id": "C21", "evidencias": ["Ayudé a organizar un campeonato de barrio con ocho equipos", "Armé el fixture y coordiné a los voluntarios de la junta de vecinos"]},
+      {"id": "T18", "evidencias": ["Les enseño a las niñas más chicas del club a hacer bandejas y tiros libres"]},
+      {"id": "T17", "evidencias": ["Nos pusimos la meta de subir de división y lo logramos"]},
+      {"id": "T02", "evidencias": ["Hablaba con los apoderados para explicarles los horarios del campeonato"]}
+    ]
+  },
+  {
+    "id": "RC2N7P",
+    "ficticio": true,
+    "edad": 23,
+    "experiencias": ["Reparación de celulares a amigos y vecinos"],
+    "competencias": [
+      {"id": "C12", "evidencias": ["Cambio pantallas y baterías de celulares a amigos y vecinos", "Diagnostico si la falla es del pin de carga o de la placa antes de cobrar"]},
+      {"id": "C13", "evidencias": ["Le formateo el computador a la gente y le instalo los programas que necesita"]},
+      {"id": "T13", "evidencias": ["Aprendí todo con tutoriales de YouTube y practicando con celulares en desuso"]},
+      {"id": "T19", "evidencias": ["Guardo cada tornillo en una cajita ordenada para no perder ninguno"]},
+      {"id": "T01", "evidencias": ["Le explico al cliente qué tenía el equipo y cuánto le va a salir antes de arreglarlo"]},
+      {"id": "T16", "evidencias": ["La gente me deja sus celulares con todas sus cosas adentro y nunca he tenido problemas"]}
+    ]
+  },
+  {
+    "id": "CM9X4D",
+    "ficticio": true,
+    "edad": 24,
+    "experiencias": ["Community manager de una pyme de su barrio"],
+    "competencias": [
+      {"id": "C06", "evidencias": ["Llevo el Instagram y el TikTok de una pastelería del barrio", "Programo las publicaciones de la semana y respondo los comentarios"]},
+      {"id": "C07", "evidencias": ["Diseño las publicaciones en Canva y grabo videos cortos de los pasteles"]},
+      {"id": "C15", "evidencias": ["Reviso las estadísticas de Instagram para ver qué publicaciones funcionan mejor"]},
+      {"id": "C04", "evidencias": ["Llevo una planilla en Google Sheets con los pedidos que llegan por redes"]},
+      {"id": "T02", "evidencias": ["Escribo los textos de las publicaciones con un tono cercano para los clientes"]},
+      {"id": "T15", "evidencias": ["Propuse hacer un concurso de fotos con los clientes y nos llegaron hartos seguidores"]},
+      {"id": "C22", "evidencias": ["Atiendo los pedidos que llegan por WhatsApp y por mensaje directo"]}
+    ]
+  },
+  {
+    "id": "CO6J3W",
+    "ficticio": true,
+    "edad": 20,
+    "experiencias": ["Ayudante de cocina en eventos familiares", "Venta de empanadas los fines de semana"],
+    "competencias": [
+      {"id": "C19", "evidencias": ["Ayudo a mi tía a cocinar para matrimonios y cumpleaños de 80 personas", "Hacía empanadas para vender los domingos y cuidaba que todo estuviera limpio"]},
+      {"id": "C20", "evidencias": ["Siempre uso cofia y me lavo las manos, y separo lo crudo de lo cocido"]},
+      {"id": "T14", "evidencias": ["En los eventos la comida tenía que salir toda al mismo tiempo y no me hacía bolsa"]},
+      {"id": "T03", "evidencias": ["En la cocina nos repartíamos las tareas con mis primos para salir a tiempo"]},
+      {"id": "C01", "evidencias": ["Vendía las empanadas a los vecinos y por el grupo de WhatsApp de la villa"]},
+      {"id": "T08", "evidencias": ["Me organizaba para tener todo listo antes de la hora de almuerzo"]}
+    ]
+  },
+  {
+    "id": "BD1K5Y",
+    "ficticio": true,
+    "edad": 22,
+    "experiencias": ["Ayudante de bodega en feria libre", "Mudanzas con un amigo"],
+    "competencias": [
+      {"id": "C11", "evidencias": ["Descargaba los cajones del camión en la feria todos los sábados en la mañana", "Ayudaba a un amigo con mudanzas: cargaba muebles y ordenaba todo en el camión"]},
+      {"id": "C03", "evidencias": ["Contaba los cajones que llegaban y avisaba si faltaba algo"]},
+      {"id": "C20", "evidencias": ["Aprendí a levantar peso doblando las rodillas para no lesionarme"]},
+      {"id": "T03", "evidencias": ["En las mudanzas coordinábamos quién tomaba cada lado del mueble"]},
+      {"id": "T04", "evidencias": ["Llegaba a las 6 de la mañana a la feria sin falta"]},
+      {"id": "C16", "evidencias": ["Armo y desarmo muebles y he pintado piezas en la casa"]}
+    ]
+  },
+  {
+    "id": "AD2E8L",
+    "ficticio": true,
+    "edad": 19,
+    "experiencias": ["Secretario/a del centro de estudiantes", "Clases particulares a compañeros"],
+    "competencias": [
+      {"id": "C23", "evidencias": ["Como secretaria del centro de estudiantes llevaba las actas y archivaba los documentos"]},
+      {"id": "C04", "evidencias": ["Hice una planilla en Excel con las cuotas de cada curso y usaba fórmulas para sacar los totales"]},
+      {"id": "C05", "evidencias": ["Mandaba correos a los profes y armaba documentos en Google Docs"]},
+      {"id": "T18", "evidencias": ["Le hago clases de matemáticas a compañeros y les explico paso a paso", "Ayudo a mi primo chico con la lectura y ya lee solo"]},
+      {"id": "T07", "evidencias": ["Organizaba las reuniones del centro de estudiantes con tabla y horario"]},
+      {"id": "C25", "evidencias": ["Entiendo inglés básico porque veo series y tutoriales en inglés"]},
+      {"id": "T19", "evidencias": ["Revisaba dos veces las actas para que no quedara ningún error"]}
+    ]
+  }
+]

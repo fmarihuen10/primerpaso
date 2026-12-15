@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F6F9">
+<title>Pasaporte de habilidades | PrimerPaso</title>
+<meta name="description" content="Pasaporte de habilidades anónimo: competencias verificadas con la evidencia que las respalda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  // Servido en /p/<id>: los recursos viven en la raíz. Abierto como archivo: viven al lado.
+  (function () {
+    var raiz = location.pathname.indexOf("/p/") === 0 ? "/" : "";
+    document.write('<link rel="stylesheet" href="' + raiz + 'tokens.css">');
+    document.write('<link rel="stylesheet" href="' + raiz + 'estilos.css">');
+    document.write('<link rel="stylesheet" href="' + raiz + 'pasaporte.css">');
+  })();
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="marca" href="/" aria-label="PrimerPaso, inicio">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="14" rx="1.5"/><rect x="16" y="2" width="6" height="20" rx="1.5"/></svg>
+    PrimerPaso
+  </a>
+  <div class="top-der">
+    <a class="enlace-top" href="/pyme">Soy pyme</a>
+  </div>
+</header>
+
+<main class="pp-main">
+  <div id="contenido" aria-live="polite">
+    <div class="cred"><div class="vacio">Cargando pasaporte…</div></div>
+  </div>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ICO = {
+  check: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`,
+  lock: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+  copy: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`,
+  print: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>`,
+  wa: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3L3 21z"/></svg>`,
+  ext: `<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`,
+  logo: `<svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="14" rx="1.5"/><rect x="16" y="2" width="6" height="20" rx="1.5"/></svg>`,
+  selloReal: `<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="currentColor" opacity=".18"/><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M8.5 13.2l3 3 6-6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  selloDemo: `<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/><path d="M13 8v6M13 17.5v.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+};
+const EXTERNA = `<span class="sr-only"> (se abre en una pestaña nueva)</span>`;
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast ok"; t.textContent = msg; t.setAttribute("role", "status");
+  document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+}
+function fecha(f) {
+  const d = new Date(f + "T12:00:00");
+  return isNaN(d) ? esc(f) : d.toLocaleDateString("es-CL", { day: "numeric", month: "long", year: "numeric" });
+}
+const nivel = (c) => (c >= 50 ? "alto" : c >= 25 ? "medio" : "bajo");
+const plural = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+// Los nombres oficiales de ChileValora vienen en mayúsculas: se muestran en tipo oración.
+const oracion = (s) => { const t = String(s || "").toLocaleLowerCase("es-CL"); return t.charAt(0).toLocaleUpperCase("es-CL") + t.slice(1); };
+const arr = (x) => (Array.isArray(x) ? x : []);
+
+// Línea legible por máquina, al estilo de un pasaporte: decorativa, pero con los datos reales del documento.
+function mrz(p, n) {
+  const limpio = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]+/g, "<");
+  const pad = (s) => (s + "<".repeat(44)).slice(0, 44);
+  const f = String(p.creado || "").replace(/-/g, "");
+  return pad(`P<CHL<${limpio(p.alias)}<<HABILIDADES`) + "\n" + pad(`${limpio(p.id)}<<${f}<<${String(n).padStart(2, "0")}<PRIMERPASO`);
+}
+
+// ---------------------------------------------------------------- constelación de habilidades
+function partir(txt, max) {
+  const pal = String(txt).split(/\s+/), lineas = [""];
+  for (const w of pal) {
+    const ult = lineas[lineas.length - 1];
+    if (ult && (ult + " " + w).length > max) lineas.push(w); else lineas[lineas.length - 1] = ult ? ult + " " + w : w;
+  }
+  if (lineas.length > 3) { lineas.length = 3; lineas[2] = lineas[2] + "…"; }
+  return lineas;
+}
+function constelacion(p, comps) {
+  const n = comps.length;
+  if (!n) return "";
+  const corto = (String(p.alias || "").split("#")[1] || p.id || "").trim();
+  const W = 255, H = 200;
+  const max = Math.max(...comps.map((c) => c.fuerza || 1));
+  const conCuenta = n <= 10;
+  const estrellas = comps.map((c, i) => {
+    const ang = -Math.PI / 2 + (i / n) * Math.PI * 2 + (n % 2 ? 0 : Math.PI / n);
+    const R = n > 6 ? (i % 2 ? 132 : 104) : 120;
+    const x = Math.cos(ang) * R, y = Math.sin(ang) * R * 0.92;
+    const f = Math.max(1, c.fuerza || (c.evidencias || []).length || 1);
+    const pr = 4.5 + 3 * Math.min(f, 4);
+    const halos = Array.from({ length: Math.min(f, 4) }, (_, k) => `<circle class="halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pr + 5 + k * 5}" style="opacity:${(0.5 - k * 0.11).toFixed(2)}"/>`).join("");
+    const cos = Math.cos(ang);
+    const anchor = cos > 0.35 ? "start" : cos < -0.35 ? "end" : "middle";
+    const lineas = partir(c.nombre, anchor === "middle" ? 24 : 16);
+    if (conCuenta) lineas.push(null);
+    const lh = 16.5, sep = pr + 7;
+    let tx = x, ty;
+    if (anchor === "start") tx = x + sep; else if (anchor === "end") tx = x - sep;
+    if (anchor === "middle") ty = y < 0 ? y - sep - (lineas.length - 1) * lh : y + sep + 10;
+    else ty = y - ((lineas.length - 1) * lh) / 2 + 4;
+    const tsp = lineas.map((l, k) => l === null
+      ? `<tspan class="n" x="${tx.toFixed(1)}" dy="${k ? lh : 0}">${plural(f, "evidencia", "evidencias")}</tspan>`
+      : `<tspan x="${tx.toFixed(1)}" dy="${k ? lh : 0}">${esc(l)}</tspan>`).join("");
+    const tipo = c.tipo === "Técnica" ? "tec" : "tra";
+    return {
+      rayo: `<line class="rayo" style="--i:${i}" x1="0" y1="0" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`,
+      g: `<a class="estrella ${tipo}" style="--i:${i}" href="#hab-${esc(c.id || i)}" aria-label="${esc(c.nombre)}, ${esc(c.tipo || "")}, ${plural(f, "evidencia", "evidencias")}">
+        ${halos}<circle class="punto" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${pr}"/>
+        <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}">${tsp}</text></a>`,
+    };
+  });
+  return `<figure class="pp-const">
+    <svg viewBox="${-W} ${-H} ${W * 2} ${H * 2}" role="group" aria-label="Constelación de ${n} habilidades: el tamaño de cada estrella indica cuántas veces apareció en la conversación">
+      <ellipse class="orbita" cx="0" cy="0" rx="104" ry="${104 * 0.92}"/>
+      <ellipse class="orbita" cx="0" cy="0" rx="132" ry="${132 * 0.92}"/>
+      ${estrellas.map((e) => e.rayo).join("")}
+      <circle class="nucleo" cx="0" cy="0" r="30"/>
+      <text class="nucleo-txt" x="0" y="5">#${esc(corto)}</text>
+      ${estrellas.map((e) => e.g).join("")}
+    </svg>
+    <figcaption><span><i class="ley tec"></i>Técnica (${comps.filter((c) => c.tipo === "Técnica").length})</span><span><i class="ley tra"></i>Transversal (${comps.filter((c) => c.tipo !== "Técnica").length})</span><span>Más grande, más veces lo demostró</span></figcaption>
+  </figure>`;
+}
+
+// ---------------------------------------------------------------- secciones
+function htmlHab(c, max) {
+  const f = Math.max(1, c.fuerza || (c.evidencias || []).length || 1);
+  const tope = Math.max(3, max);
+  const tipo = c.tipo === "Técnica" ? "tec" : "tra";
+  const ev = arr(c.evidencias);
+  return `<li class="hab" id="hab-${esc(c.id)}">
+    <div>
+      <h3>${esc(c.nombre)}</h3>
+      <span class="hab-tipo"><i class="ley ${tipo}"></i>${esc(c.tipo || "Transversal")}</span>
+      <div class="medidor"><span class="seg" aria-hidden="true">${Array.from({ length: tope }, (_, k) => `<i class="${k < f ? "on" : ""}"></i>`).join("")}</span>${plural(f, "vez en la conversación", "veces en la conversación")}</div>
+    </div>
+    <div>${ev.length ? `<p class="lodijo">Lo dijo así:</p><ul class="citas">${ev.slice(0, 3).map((e) => `<li>“${esc(e)}”</li>`).join("")}</ul>` : `<p class="lodijo">Detectada en la conversación, sin cita guardada.</p>`}</div>
+  </li>`;
+}
+function chips(lista, clase, rotulo) {
+  return arr(lista).length ? `<div class="chips-fila"><small>${rotulo}</small>${lista.map((x) => `<span class="chip ${clase}">${clase === "ok" ? ICO.check : ""}${esc(x)}</span>`).join("")}</div>` : "";
+}
+function htmlEncaja(p) {
+  let areas = arr(p.areas_detalle);
+  if (!areas.length) areas = arr(p.areas).filter((a) => a.calce > 0).sort((a, b) => b.calce - a.calce).slice(0, 3);
+  const avisos = arr(p.avisos_compatibles);
+  if (!areas.length && !avisos.length) return "";
+  const colAreas = areas.map((a) => `<div class="area-d">
+      <div class="tit"><b>${esc(a.area)}</b><span class="${nivel(a.calce)}">${a.calce}%</span></div>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.calce}" aria-label="Calce con ${esc(a.area)}"><div class="${nivel(a.calce)}" data-w="${a.calce}"></div></div>
+      ${chips(a.tienes, "ok", "Ya tiene")}${chips(a.faltan, "no", "Le falta")}
+    </div>`).join("");
+  const colAvisos = avisos.length ? `<aside class="avisos" aria-labelledby="t-avisos">
+      <h3 id="t-avisos">Avisos donde más calza</h3>
+      <p>Avisos de ejemplo (ficticios) de la demostración.</p>
+      <ol>${avisos.map((a) => `<li class="aviso">
+        <span class="pct ${nivel(a.calce)}">${a.calce}%</span>
+        <b>${esc(a.cargo)}</b>
+        <span class="emp">${esc(a.empresa)}${a.area ? `, ${esc(a.area)}` : ""}</span>
+        ${(() => { const d = a.detalle || {}; const m = [d.comuna, d.jornada, d.modalidad].filter(Boolean).map(esc).join(" · "); return m ? `<span class="meta">${m}</span>` : ""; })()}
+        <div class="accion"><button class="btn chico" data-aviso="${esc(a.id)}">Solicitar contacto</button></div>
+      </li>`).join("")}</ol>
+      <a class="mas no-print" href="/pyme">Ver más candidatos</a>
+    </aside>` : `<aside class="avisos no-print"><h3>¿Tiene un puesto para esta persona?</h3><p>Compare candidatos por aviso y pida contacto a través de PrimerPaso.</p><a class="btn chico" href="/pyme">Ver más candidatos</a></aside>`;
+  return `<section aria-labelledby="t-encaja">
+    <h2 id="t-encaja">Dónde encaja</h2>
+    <p class="pp-bajada">Calce: qué parte de lo que pide cada área ya demostró en la conversación.</p>
+    <div class="encaja"><div>${colAreas}</div>${colAvisos}</div>
+  </section>`;
+}
+function htmlChileValora(p) {
+  const cv = arr(p.chilevalora);
+  if (!cv.length) return "";
+  return `<section aria-labelledby="t-cv">
+    <h2 id="t-cv">Perfiles ChileValora más cercanos</h2>
+    <p class="pp-bajada">Perfiles ocupacionales oficiales del catálogo de ChileValora, el sistema nacional de certificación de competencias laborales.</p>
+    <ol class="cv-lista">${cv.map((x) => `<li class="cv">
+      <div class="cv-cerca num">${x.cercania ?? 0}%<small>de cercanía</small></div>
+      <div>
+        <h3>${esc(oracion(x.nombre))}</h3>
+        <p class="cv-meta">${esc(x.sector || "")}${x.codigo ? ` <code>${esc(x.codigo)}</code>` : ""}</p>
+        ${chips(x.tienes, "ok", "Ya tiene")}${chips(x.faltan, "no", "Le falta")}
+      </div>
+      ${x.url ? `<a class="fuera" href="${esc(x.url)}" target="_blank" rel="noopener">Ver en ChileValora ${ICO.ext}${EXTERNA}</a>` : ""}
+    </li>`).join("")}</ol>
+    <p class="pp-fuente">La cercanía la calcula PrimerPaso cruzando sus habilidades con cada perfil; no es una certificación de ChileValora.</p>
+  </section>`;
+}
+function htmlPlan(p) {
+  const cs = arr(p.cursos).filter((c) => arr(c.cursos).length);
+  if (!cs.length) return "";
+  return `<section aria-labelledby="t-plan">
+    <h2 id="t-plan">Su plan para crecer</h2>
+    <p class="pp-bajada">Cursos gratuitos para lo que le falta en las áreas donde más calza.</p>
+    <div class="plan">${cs.map((c) => `<div class="plan-item">
+      <h3>${esc(c.competencia)}</h3>
+      ${c.area ? `<p>Para ${esc(c.area)}</p>` : ""}
+      <ul>${c.cursos.slice(0, 2).map((k) => `<li><a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.titulo)}${EXTERNA}</a><span class="gratis">Gratis</span><span class="prov">${esc(k.proveedor || "")}${k.nota ? `. ${esc(k.nota)}` : ""}</span></li>`).join("")}</ul>
+    </div>`).join("")}</div>
+  </section>`;
+}
+
+function pintar(p) {
+  document.title = `${p.alias} | Pasaporte de habilidades | PrimerPaso`;
+  const comps = arr(p.competencias).slice();
+  const orden = (a, b) => (b.fuerza || 0) - (a.fuerza || 0);
+  const tec = comps.filter((c) => c.tipo === "Técnica").sort(orden), trans = comps.filter((c) => c.tipo !== "Técnica").sort(orden);
+  const todas = [...tec, ...trans];
+  const st = p.stats || {};
+  const nEvid = st.evidencias ?? comps.reduce((s, c) => s + (c.fuerza || arr(c.evidencias).length || 0), 0);
+  const max = Math.max(1, ...comps.map((c) => c.fuerza || 1));
+  const link = location.origin + "/p/" + encodeURIComponent(p.id);
+  const solicitudes = (p.interes && p.interes.solicitudes) || 0;
+  const exp = arr(p.experiencias);
+  const mejor = [...arr(p.areas_detalle), ...arr(p.areas)].sort((a, b) => b.calce - a.calce)[0];
+  const wa = "https://wa.me/?text=" + encodeURIComponent(`Mira este Pasaporte de habilidades de PrimerPaso, con evidencia de lo que sabe hacer: ${link}`);
+
+  $("#contenido").innerHTML = `
+  <article class="cred">
+    <header class="pp-cab" data-tema="noche">
+      <div class="pp-id">
+        <p class="pp-doc">${ICO.logo}Pasaporte de habilidades de PrimerPaso</p>
+        <h1>${esc(p.alias)}</h1>
+        <p class="pp-sub">Habilidades detectadas por Paso en una conversación, cada una respaldada por sus propias palabras.</p>
+        ${p.ficticio
+          ? `<span class="pp-sello demo">${ICO.selloDemo}Perfil de demostración (ficticio)</span>`
+          : `<span class="pp-sello real">${ICO.selloReal}Evidencia de conversación real</span>`}
+        <ul class="pp-cifras">
+          <li><b>${st.habilidades ?? comps.length}</b><span>habilidades</span></li>
+          <li><b>${nEvid}</b><span>${nEvid === 1 ? "frase como evidencia" : "frases como evidencia"}</span></li>
+          ${mejor ? `<li><b>${mejor.calce}%</b><span>calce con ${esc(mejor.area)}</span></li>` : ""}
+        </ul>
+        ${solicitudes > 0 ? `<p class="pp-interes">${solicitudes === 1 ? "1 pyme ya pidió contactar a esta persona" : `${solicitudes} pymes ya pidieron contactar a esta persona`}</p>` : ""}
+        <div class="pp-emision">
+          <img class="qr" src="/api/pasaporte/${encodeURIComponent(p.id)}/qr.svg" alt="Código QR que abre este pasaporte" width="96" height="96">
+          <p>Emitido el <b>${fecha(p.creado)}</b><br>N.º de documento <b>${esc(p.id)}</b><br>Escanee el código para abrirlo en el teléfono.</p>
+        </div>
+      </div>
+      ${constelacion(p, todas)}
+    </header>
+
+    <div class="pp-cuerpo">
+      ${p.resumen || exp.length ? `<section aria-label="Resumen">
+        ${p.resumen ? `<p class="pp-resumen">${esc(p.resumen)}</p>` : ""}
+        ${exp.length ? `<p class="pp-exp">Experiencia contada: <b>${exp.map(esc).join("</b>, <b>")}</b>.</p>` : ""}
+      </section>` : ""}
+
+      <section aria-labelledby="t-habs">
+        <h2 id="t-habs">Lo que sabe hacer, y cómo lo dijo</h2>
+        <p class="pp-bajada">Cada habilidad viene con las frases de la conversación donde apareció. Nada se completó con formularios.</p>
+        ${todas.length ? `<ol class="habs">${todas.map((c) => htmlHab(c, max)).join("")}</ol>` : `<p class="nota">Este pasaporte aún no tiene habilidades registradas.</p>`}
+      </section>
+
+      ${htmlEncaja(p)}
+      ${htmlChileValora(p)}
+      ${htmlPlan(p)}
+    </div>
+
+    <footer class="pp-pie">
+      <p class="privado">${ICO.lock}<span>Anónimo: sin nombre ni contacto. Si una pyme pide contacto, la persona decide si lo comparte.</span></p>
+      <div class="botones no-print">
+        <button class="btn sec chico" id="btn-copiar">${ICO.copy}Copiar link</button>
+        <a class="btn chico wa" href="${esc(wa)}" target="_blank" rel="noopener">${ICO.wa}Compartir por WhatsApp${EXTERNA}</a>
+        <button class="btn sec chico" id="btn-imprimir">${ICO.print}Imprimir</button>
+      </div>
+      <code class="codigo" aria-label="Link de este pasaporte">${esc(link)}</code>
+    </footer>
+    <div class="mrz" aria-hidden="true">${esc(mrz(p, comps.length)).replace("\n", "<br>")}</div>
+  </article>`;
+
+  requestAnimationFrame(() => requestAnimationFrame(() =>
+    document.querySelectorAll(".barra > div[data-w]").forEach((d) => (d.style.width = d.dataset.w + "%"))));
+  $("#btn-imprimir").onclick = () => window.print();
+  $("#btn-copiar").onclick = async () => {
+    try { await navigator.clipboard.writeText(link); } catch { prompt("Copie este link:", link); return; }
+    toast("Link copiado");
+  };
+  document.querySelectorAll("[data-aviso]").forEach((b) => (b.onclick = () => solicitar(b, p.id)));
+}
+
+async function solicitar(btn, pid) {
+  const caja = btn.parentElement;
+  caja.querySelector(".respuesta")?.remove();
+  btn.disabled = true; btn.classList.add("cargando");
+  const msg = document.createElement("p"); msg.className = "respuesta"; msg.setAttribute("role", "status");
+  try {
+    const r = await fetch("/api/pyme/contacto", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pasaporte: pid, aviso: Number(btn.dataset.aviso) }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.detail || `Error ${r.status}`);
+    btn.classList.remove("cargando"); btn.innerHTML = `${ICO.check}Contacto solicitado`;
+    msg.textContent = d.mensaje || "Solicitud enviada.";
+  } catch (e) {
+    btn.disabled = false; btn.classList.remove("cargando");
+    msg.classList.add("error"); msg.textContent = `No se pudo enviar la solicitud (${e.message}). Vuelva a intentar.`;
+  }
+  caja.appendChild(msg);
+}
+
+function error(msg) {
+  $("#contenido").innerHTML = `<div class="cred"><div class="vacio"><h2>Pasaporte no encontrado</h2><p>${esc(msg)}</p><a class="btn" href="/">Crear mi pasaporte en PrimerPaso</a></div></div>`;
+}
+window.addEventListener("beforeprint", () => document.querySelectorAll(".barra > div[data-w]").forEach((d) => (d.style.width = d.dataset.w + "%")));
+
+(async () => {
+  const deRuta = decodeURIComponent(location.pathname.split("/").filter(Boolean).pop() || "");
+  const id = new URLSearchParams(location.search).get("id") || (deRuta.endsWith(".html") ? "" : deRuta);
+  if (!id) return error("El link no trae un identificador de pasaporte.");
+  try {
+    const r = await fetch(`/api/pasaporte/${encodeURIComponent(id)}`);
+    if (!r.ok) return error(r.status === 404 ? "Este pasaporte no existe o expiró." : `Error ${r.status} al cargar el pasaporte.`);
+    pintar(await r.json());
+  } catch (e) { error("No se pudo conectar con el servidor. Revise su conexión y recargue la página."); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12214A">
+<title>Conversa con Paso · PrimerPaso</title>
+<meta name="description" content="Conversa con Paso, descubre tus habilidades y arma tu primer CV. Después practica tu entrevista y comparte tu Pasaporte de habilidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="onboarding.css">
+</head>
+<body data-pantalla="1">
+<header class="top" data-tema="noche">
+  <a class="marca" href="/" aria-label="PrimerPaso, inicio">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="14" rx="1.5"/><rect x="16" y="2" width="6" height="20" rx="1.5"/></svg>
+    PrimerPaso
+  </a>
+  <nav class="progreso" aria-label="Progreso">
+    <ol>
+      <li><button data-ir="1" aria-label="Paso 1 de 5: Conversa" title="Conversa" aria-current="step"></button></li>
+      <li><button data-ir="2" aria-label="Paso 2 de 5: Lo descubierto" title="Lo descubierto"></button></li>
+      <li><button data-ir="3" aria-label="Paso 3 de 5: Tu CV" title="Tu CV"></button></li>
+      <li><button data-ir="4" aria-label="Paso 4 de 5: Entrevista" title="Entrevista"></button></li>
+      <li><button data-ir="5" aria-label="Paso 5 de 5: Pasaporte" title="Pasaporte"></button></li>
+    </ol>
+    <span class="progreso-nombre" id="progreso-nombre" aria-hidden="true">Conversa</span>
+  </nav>
+  <div class="top-der">
+    <button class="aviso-contacto" id="aviso-contacto" type="button" hidden></button>
+    <a class="enlace-pyme" href="/mi">Mi panel</a>
+    <a class="enlace-pyme" href="/pyme">Soy pyme</a>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 1. Conversa con Paso (noche) ============ -->
+  <section id="s1" class="pantalla escenario activa" data-tema="noche" data-estado="inactivo" aria-labelledby="t-s1">
+    <h1 id="t-s1" class="sr-only" tabindex="-1">Conversa con Paso</h1>
+    <button class="contador-hab" id="contador-hab" data-ir="2" hidden></button>
+    <div class="escena-col" id="escenario-paso">
+      <div class="mascota-caja" id="avatar-paso"></div>
+      <p class="estado"><span class="punto" aria-hidden="true"></span><span id="estado-paso" role="status" aria-live="polite">Voz o texto, como prefieras</span></p>
+      <p class="saludo">Hola, soy Paso. Cuéntame qué has hecho, aunque creas que no cuenta.</p>
+      <div class="chat subtitulos" id="chat-paso" aria-live="polite" aria-label="Subtítulos de la conversación con Paso"></div>
+
+      <div class="controles">
+        <button class="btn mic" id="btn-llamar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span class="lbl">Hablar con Paso</span></button>
+        <button class="btn mic colgar" id="btn-colgar" style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Colgar</button>
+        <div class="sugerencias" id="sugerencias" aria-label="Ideas para empezar">
+          <button type="button">Ayudo en el negocio de mi familia</button>
+          <button type="button">Cuido a mis hermanos</button>
+          <button type="button">He hecho repartos</button>
+        </div>
+        <div class="fila">
+          <label for="txt-paso" class="sr-only">Escribe tu mensaje a Paso</label>
+          <input id="txt-paso" maxlength="4000" placeholder="Prefiero escribir" autocomplete="off">
+          <button class="btn sec" id="env-paso" aria-label="Enviar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+        </div>
+        <button class="enlace" id="btn-ver-conv" type="button" aria-haspopup="dialog">Ver toda la conversación</button>
+        <div class="listo" id="listo"><button class="btn ancho" data-ir="2">Listo, ver lo que descubrimos</button></div>
+        <p class="pie-priv"><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span id="privacidad" aria-live="polite">Sin nombre, sin RUT, sin teléfono. Solo guardamos la conversación anonimizada.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="panel-conv" id="dlg-conv" aria-labelledby="t-conv" data-tema="noche">
+    <header>
+      <h2 id="t-conv">Toda la conversación</h2>
+      <button class="btn sec chico" id="cerrar-conv" type="button">Cerrar</button>
+    </header>
+    <div class="transcripcion" id="transcripcion"></div>
+    <footer class="pie-conv">
+      <p>Tu avance queda guardado en este navegador. Si recargas, sigues donde quedaste.</p>
+      <button class="enlace" id="btn-reiniciar" type="button">Empezar de nuevo</button>
+    </footer>
+  </dialog>
+
+  <!-- ============ 2. Lo que Paso descubrió ============ -->
+  <section id="s2" class="pantalla dia vacia" aria-labelledby="t-s2">
+    <div class="contenido">
+      <header class="cab-pantalla">
+        <h1 id="t-s2" tabindex="-1">Esto es lo que Paso descubrió</h1>
+        <p id="bajada-s2">Aquí verás tus habilidades, sacadas de lo que contaste.</p>
+      </header>
+      <div class="vacio">
+        <p>Todavía no hay nada que mostrar. Conversa un rato con Paso y vuelve aquí.</p>
+        <button class="btn" data-ir="1">Conversar con Paso</button>
+      </div>
+      <div class="descubierto">
+        <section aria-labelledby="t-hab">
+          <h2 id="t-hab">Tus habilidades</h2>
+          <div id="hab-1" aria-live="polite"></div>
+          <section class="pasos-sig" id="pasos-sig" aria-labelledby="t-pasos" hidden>
+            <h2 id="t-pasos">Tus siguientes pasos</h2>
+            <div id="chilevalora"></div>
+            <div id="cursos"></div>
+          </section>
+        </section>
+        <aside>
+          <section aria-labelledby="t-areas">
+            <h2 id="t-areas">Hacia dónde apuntar</h2>
+            <div id="areas-1"></div>
+          </section>
+          <section aria-labelledby="t-borr">
+            <h2 id="t-borr">Tu CV en borrador</h2>
+            <div class="borrador" id="borrador"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+    <div class="barra-acciones">
+      <button class="btn sec" data-ir="1">Seguir conversando</button>
+      <button class="btn" data-ir="3">Armar mi CV</button>
+    </div>
+  </section>
+
+  <!-- ============ 3. Tu CV ============ -->
+  <section id="s3" class="pantalla dia" aria-labelledby="t-s3">
+    <div class="contenido">
+      <header class="cab-pantalla">
+        <h1 id="t-s3" tabindex="-1">Tu CV, listo para enviar</h1>
+      </header>
+      <div class="cv-grid">
+        <div class="cv-form">
+          <div>
+            <label for="area">¿A qué área postulas?</label>
+            <select id="area"></select>
+          </div>
+          <fieldset>
+            <legend>Tus datos de contacto</legend>
+            <div class="campos">
+              <div><label for="nombre">Nombre</label><input id="nombre" maxlength="120" autocomplete="name"></div>
+              <div><label for="comuna">Comuna</label><input id="comuna" maxlength="80" autocomplete="address-level2"></div>
+              <div><label for="telefono">Teléfono</label><input id="telefono" maxlength="20" autocomplete="tel" inputmode="tel"></div>
+              <div><label for="correo">Correo</label><input id="correo" maxlength="120" autocomplete="email" inputmode="email"></div>
+            </div>
+            <p class="nota-priv"><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Solo van en tu PDF. La IA nunca los ve.</p>
+          </fieldset>
+          <button class="btn ancho" id="btn-cv"><span class="lbl">Generar mi CV</span></button>
+          <div id="feedback-cv" class="md" aria-live="polite"></div>
+        </div>
+        <div>
+          <div class="hoja cv-previa" id="previa"><p class="hoja-vacia">Tu CV aparecerá aquí.</p></div>
+          <div class="acciones-hoja">
+            <button class="btn sec" id="btn-editar" aria-expanded="false" aria-controls="editor">Editar texto</button>
+            <button class="btn sec" id="btn-pdf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</button>
+          </div>
+          <div class="editor" id="editor" hidden>
+            <label for="cuerpo">Texto de tu CV</label>
+            <textarea id="cuerpo" maxlength="20000" rows="16" placeholder="El texto de tu CV aparecerá aquí para que lo ajustes."></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="barra-acciones">
+      <button class="btn sec" data-ir="2">Volver a lo descubierto</button>
+      <button class="btn" data-ir="4">Practicar entrevista</button>
+    </div>
+  </section>
+
+  <!-- ============ 4. Entrevista (noche verdosa) ============ -->
+  <section id="s4" class="pantalla" aria-labelledby="t-s4">
+    <div class="escenario ent" id="escenario-ent" data-tema="noche" data-estado="inactivo">
+      <h1 id="t-s4" class="sr-only" tabindex="-1">Practica tu entrevista</h1>
+      <div class="escena-col">
+        <div class="mascota-caja" id="avatar-ent"></div>
+        <p class="estado"><span class="punto" aria-hidden="true"></span><span id="estado-ent" role="status" aria-live="polite">Entrevista de práctica según tu CV</span></p>
+        <p class="saludo">Te haré preguntas como en una entrevista real, según tu CV. Tómate tu tiempo.</p>
+        <div class="chat subtitulos" id="chat-ent" aria-live="polite" aria-label="Subtítulos de la entrevista"></div>
+        <div class="controles">
+          <button class="btn mic" id="btn-entrevista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span class="lbl">Empezar entrevista</span></button>
+          <button class="btn mic colgar" id="btn-colgar-ent" style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Terminar</button>
+          <div class="fila">
+            <label for="txt-ent" class="sr-only">Escribe tu respuesta</label>
+            <input id="txt-ent" maxlength="4000" placeholder="Prefiero escribir mi respuesta" autocomplete="off">
+            <button class="btn sec" id="env-ent" aria-label="Enviar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></button>
+          </div>
+          <div class="acciones-ent">
+            <button class="btn sec" id="btn-feedback"><span class="lbl">Ver mi feedback</span></button>
+            <button class="enlace" data-ir="5">Saltar al pasaporte</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <section class="feedback-ent" id="bloque-feedback" aria-labelledby="t-fb" hidden>
+      <div class="contenido">
+        <h2 id="t-fb" tabindex="-1">Cómo te fue</h2>
+        <div id="feedback-ent" class="md" aria-live="polite"></div>
+        <div class="fin-ent">
+          <button class="btn verde" data-ir="5">Crear mi pasaporte</button>
+          <button class="btn sec" data-ir="3">Volver a mi CV</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============ 5. Pasaporte ============ -->
+  <section id="s5" class="pantalla dia" aria-labelledby="t-s5">
+    <div class="contenido estrecho">
+      <header class="cab-pantalla">
+        <h1 id="t-s5" tabindex="-1">Tu Pasaporte de habilidades</h1>
+        <p>Compártelo con una pyme. Verán lo que sabes hacer, no tu nombre.</p>
+      </header>
+      <button class="btn verde grande" id="btn-pasaporte"><span class="lbl">Crear mi pasaporte</span></button>
+      <div class="pasaporte-res" id="pasaporte-res" aria-live="polite">
+        <p class="cierre">Diste tu primer paso.</p>
+        <div class="credencial-idx" data-tema="noche">
+          <img class="qr" id="pasaporte-qr" alt="Código QR de tu Pasaporte de habilidades">
+          <div>
+            <label for="pasaporte-link">Tu link</label>
+            <div class="enlace-copiar">
+              <input id="pasaporte-link" readonly>
+              <button class="btn sec chico" id="btn-copiar"><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar</button>
+            </div>
+            <a class="btn chico" id="pasaporte-abrir" href="#" target="_blank" rel="noopener">Ver mi pasaporte<svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <section class="solicitudes" id="solicitudes" aria-labelledby="t-sol" hidden>
+        <h2 id="t-sol">Pymes que quieren contactarte</h2>
+        <p class="nota">Una pyme vio tu pasaporte y quiere conversar contigo. Tú decides.</p>
+        <ul id="lista-solicitudes"></ul>
+      </section>
+      <p class="nota-anon"><svg class="i chica" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Anónimo: sin nombre ni contacto.</p>
+    </div>
+    <div class="barra-acciones">
+      <button class="btn sec" data-ir="3">Volver a mi CV</button>
+      <button class="btn sec" id="btn-pdf-2"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Descargar PDF</button>
+    </div>
+  </section>
+</main>
+
+<script src="mascota.js"></script>
+<script src="mascota3d.js"></script>
+<script>
+// ================================================================ utilidades
+const $ = (s) => document.querySelector(s);
+let SESION = null, PANEL = null;
+
+function toast(msg, tipo) {
+  document.querySelectorAll(".toast").forEach((t) => t.remove());
+  const t = document.createElement("div"); t.className = "toast" + (tipo ? " " + tipo : ""); t.textContent = msg;
+  t.setAttribute("role", "status");
+  document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
+}
+async function api(ruta, cuerpo) {
+  const r = await fetch(ruta, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(cuerpo || {}) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.detail || `Error ${r.status}`);
+  return d;
+}
+const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const inl = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|\s)_(\S(?:.*?\S)?)_(?=$|[\s.,;:])/g, "$1<i>$2</i>");
+const componiendo = (e) => e.isComposing || e.keyCode === 229;
+const reducido = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+function md(s) {
+  const out = []; let lista = false;
+  for (const linea of String(s || "").split("\n")) {
+    const l = linea.trimEnd();
+    if (l.startsWith("- ")) { if (!lista) { out.push("<ul>"); lista = true; } out.push(`<li>${inl(l.slice(2))}</li>`); continue; }
+    if (lista) { out.push("</ul>"); lista = false; }
+    // Convención Harvard: "### Izquierda | Derecha" y "_Cursiva_ | Derecha" (parte derecha alineada al margen)
+    const fila = (t) => { const i = t.lastIndexOf(" | "); return i < 0 ? [t, ""] : [t.slice(0, i), t.slice(i + 3)]; };
+    const der = (d) => (d.trim() ? `<span class="der">${inl(d.trim())}</span>` : "");
+    const cursiva = /^(?:_(.+)_|\*([^*].*)\*)$/.exec(fila(l)[0].trim());
+    if (l.startsWith("### ")) { const [a, b] = fila(l.slice(4)); out.push(`<h4 class="fila"><span>${inl(a)}</span>${der(b)}</h4>`); }
+    else if (cursiva) out.push(`<p class="fila cargo"><i>${inl(cursiva[1] || cursiva[2])}</i>${der(fila(l)[1])}</p>`);
+    else if (l.startsWith("## ")) out.push(`<h3>${inl(l.slice(3))}</h3>`);
+    else if (l.startsWith("# ")) out.push(`<h2>${inl(l.slice(2))}</h2>`);
+    else if (l.startsWith("> ")) out.push(`<blockquote>${inl(l.slice(2))}</blockquote>`);
+    else if (l) out.push(`<p>${inl(l)}</p>`);
+  }
+  if (lista) out.push("</ul>");
+  return out.join("");
+}
+
+// ================================================================ personajes (mascota.js + respaldo CSS)
+class MascotaRespaldo {  // mismo API que Mascota, por si mascota.js no carga
+  constructor(contenedor, { variante = "paso", tamano = 200 } = {}) {
+    this.el = document.createElement("div");
+    this.el.className = `mascota-respaldo ${variante}`; this.el.style.setProperty("--t", tamano + "px");
+    this.el.innerHTML = `<div class="bola"></div>`; this.el.setAttribute("aria-hidden", "true");
+    contenedor.innerHTML = ""; contenedor.appendChild(this.el);
+    this.bola = this.el.firstChild; this.agente = 0; this.usuario = 0; this.simulado = false; this.vivo = true;
+    this._estado = "inactivo"; this.el.dataset.estado = "inactivo";
+    const loop = (t) => {
+      if (!this.vivo) return;
+      const n = this.simulado ? Math.max(0, 0.3 + 0.35 * Math.sin(t / 70) * Math.sin(t / 150)) : this.agente;
+      const u = Math.min(1, this.usuario * 1.5);
+      this.bola.style.transform = `scale(${(1 + n * 0.12).toFixed(3)})`;
+      this.bola.style.boxShadow = `0 0 ${40 + n * 40}px rgba(143,174,255,.5), 0 0 0 ${(u * 14).toFixed(1)}px rgba(95,217,168,${(u * 0.5).toFixed(2)})`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+  estado(e) {
+    if (e === "celebrando") {
+      const previo = this._estado; this.el.dataset.estado = "celebrando";
+      clearTimeout(this._t); this._t = setTimeout(() => (this.el.dataset.estado = previo), 1500);
+      return;
+    }
+    clearTimeout(this._t); this._estado = e; this.el.dataset.estado = e;
+  }
+  destruir() { this.vivo = false; this.el.remove(); }
+}
+function crearMascota(contenedor, variante) {
+  const tamano = window.innerWidth < 600 ? 170 : 260;
+  const escenario = contenedor.closest(".escenario");
+  const clasica = () => {
+    let r = null;
+    try { if (typeof window.Mascota === "function") r = new window.Mascota(contenedor, { variante, tamano }); }
+    catch (e) { console.warn("mascota.js falló, uso respaldo", e); contenedor.innerHTML = ""; r = null; }
+    if (!r || typeof r.estado !== "function") r = new MascotaRespaldo(contenedor, { variante, tamano });
+    return r;
+  };
+  let m = null;
+  try { if (typeof window.Mascota3D === "function") m = new window.Mascota3D(contenedor, { variante, tamano: tamano + 40, respaldo: clasica }); }
+  catch (e) { console.warn("Mascota3D falló", e); m = null; }
+  if (!m) m = clasica();
+  const original = m.estado.bind(m);
+  m.estado = (e) => {
+    try { original(e); } catch (err) { console.warn(err); }
+    if (escenario && e !== "celebrando") escenario.dataset.estado = e;
+  };
+  return m;
+}
+// Las mascotas se montan al mostrar su pantalla (el contenedor necesita tamaño real).
+// Mientras tanto, un sustituto con el mismo API.
+const sustituto = () => ({ agente: 0, usuario: 0, simulado: false, estado() {} });
+function medidor(stream, cb) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const an = ctx.createAnalyser(); an.fftSize = 512;
+  ctx.createMediaStreamSource(stream).connect(an);
+  const buf = new Uint8Array(an.fftSize);
+  const tick = () => {
+    if (ctx.state === "closed") return;
+    an.getByteTimeDomainData(buf);
+    let s = 0; for (const v of buf) { const x = (v - 128) / 128; s += x * x; }
+    cb(Math.min(1, Math.sqrt(s / buf.length) * 5));
+    requestAnimationFrame(tick);
+  };
+  tick();
+  return ctx;
+}
+function hablarTexto(texto, avatar) {  // respaldo sin tiempo real: voz del navegador
+  avatar.estado("inactivo");
+  if (!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(texto.replace(/[*_#>]/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""));
+  u.lang = "es-CL";
+  const v = speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+  if (v) u.voice = v;
+  u.onstart = () => { avatar.simulado = true; avatar.estado("hablando"); };
+  u.onend = u.onerror = () => { avatar.simulado = false; avatar.estado("inactivo"); };
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+
+// ================================================================ chat / subtítulos
+class Chat {
+  constructor(el) { this.el = el; this.por_id = {}; }
+  burbuja(rol, id, texto = "", pendiente = false) {
+    let b = id && this.por_id[id];
+    if (!b) {
+      b = document.createElement("div"); b.className = `burbuja ${rol}`;
+      this.el.appendChild(b); if (id) this.por_id[id] = b;
+    }
+    b.classList.toggle("pendiente", pendiente);
+    b.innerHTML = inl(texto);
+    b.dataset.texto = texto;
+    this.el.scrollTop = this.el.scrollHeight;
+    return b;
+  }
+  agregar(id, delta) { const b = this.por_id[id] || this.burbuja("assistant", id); this.burbuja("assistant", id, (b.dataset.texto || "") + delta); }
+  quitar(id) { this.por_id[id]?.remove(); delete this.por_id[id]; }
+  limpiar() { this.el.innerHTML = ""; this.por_id = {}; }
+}
+// Subtítulos largos (modo texto) se achican para que quepan en el escenario.
+function vigilarSubtitulos(el, alCambiar) {
+  new MutationObserver(() => {
+    el.querySelectorAll(".burbuja.assistant").forEach((b) => b.toggleAttribute("data-largo", (b.dataset.texto || "").length > 110));
+    alCambiar?.();
+  }).observe(el, { childList: true, subtree: true, characterData: true });
+}
+
+// ================================================================ llamada en tiempo real (OpenAI Realtime + WebRTC)
+class Llamada {
+  constructor({ modo, nombre, avatar, estado, chat, alFinal }) {
+    Object.assign(this, { modo, nombre, avatar, estado, chat, alFinal }); this.activa = false;
+  }
+  async iniciar(extra = {}) {
+    const tok = await api("/api/realtime/token", { sesion: SESION, modo: this.modo, ...extra });
+    this.pc = new RTCPeerConnection();
+    this.audio = document.createElement("audio"); this.audio.autoplay = true;
+    this.pc.ontrack = (ev) => { this.audio.srcObject = ev.streams[0]; this.ctxA = medidor(ev.streams[0], (n) => (this.avatar.agente = n)); };
+    this.mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    this.pc.addTrack(this.mic.getTracks()[0]);
+    this.ctxU = medidor(this.mic, (n) => (this.avatar.usuario = n));
+    this.dc = this.pc.createDataChannel("oai-events");
+    this.dc.onopen = () => this.dc.send(JSON.stringify({ type: "response.create" }));  // el personaje saluda primero
+    this.dc.onmessage = (ev) => this.evento(JSON.parse(ev.data));
+    const oferta = await this.pc.createOffer(); await this.pc.setLocalDescription(oferta);
+    const r = await fetch("https://api.openai.com/v1/realtime/calls", {
+      method: "POST", body: oferta.sdp, headers: { Authorization: `Bearer ${tok.value}`, "Content-Type": "application/sdp" },
+    });
+    if (!r.ok) throw new Error(`OpenAI rechazó la conexión de voz (${r.status})`);
+    await this.pc.setRemoteDescription({ type: "answer", sdp: await r.text() });
+    this.activa = true;
+    this.estado("Conectando…");
+    this.limite = setTimeout(() => { this.colgar(); toast("La llamada se cortó tras 12 minutos."); }, 12 * 60 * 1000);
+  }
+  evento(ev) {
+    switch (ev.type) {
+      case "input_audio_buffer.speech_started":
+        this.avatar.estado("escuchando");
+        this.estado("Te estoy escuchando"); this.chat.burbuja("user", ev.item_id, "…", true); break;
+      case "conversation.item.input_audio_transcription.completed":
+        if (ev.transcript?.trim()) { this.chat.burbuja("user", ev.item_id, ev.transcript.trim()); this.alFinal("user", ev.transcript.trim()); }
+        else this.chat.quitar(ev.item_id);
+        break;
+      case "response.output_audio_transcript.delta": case "response.audio_transcript.delta":
+        this.chat.agregar(ev.item_id, ev.delta); break;
+      case "response.output_audio_transcript.done": case "response.audio_transcript.done":
+        this.chat.burbuja("assistant", ev.item_id, ev.transcript); this.alFinal("assistant", ev.transcript); break;
+      case "output_audio_buffer.started": this.avatar.estado("hablando"); this.estado(`${this.nombre} está hablando`); break;
+      case "output_audio_buffer.stopped": this.avatar.estado("escuchando"); this.estado("Tu turno: habla cuando quieras"); break;
+      case "error": console.error(ev); toast(ev.error?.message || "Error en la llamada"); break;
+    }
+  }
+  enviarTexto(texto) {
+    this.dc.send(JSON.stringify({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: texto }] } }));
+    this.dc.send(JSON.stringify({ type: "response.create" }));
+  }
+  colgar() {
+    clearTimeout(this.limite);
+    try { this.dc?.close(); this.pc?.close(); } catch {}
+    this.mic?.getTracks().forEach((t) => t.stop());
+    this.ctxA?.close(); this.ctxU?.close();
+    this.avatar.agente = 0; this.avatar.usuario = 0; this.activa = false;
+    this.avatar.estado("inactivo");
+  }
+}
+
+// ================================================================ lo que Paso descubrió
+const CONOCIDAS = new Set();  // habilidades ya mostradas (para animar solo las nuevas)
+let HAB_PREVIAS = null;
+function htmlHabilidades(lista, nuevas) {
+  if (!lista?.length) return `<p class="nota">Tus habilidades aparecerán aquí mientras conversas con Paso.</p>`;
+  let n = 0;
+  const grupo = (tipo, titulo) => {
+    const xs = lista.filter((c) => c.tipo === tipo);
+    if (!xs.length) return "";
+    return `<div class="grupo"><p class="grupo-tit">${titulo}</p><div class="chips">` + xs.map((c) => {
+      const ev = (c.evidencias || []).slice(0, 3), f = Math.max(1, Math.min(c.fuerza || 1, 3));
+      const puntos = `<span class="fuerza" aria-label="Fuerza ${f} de 3">${"<i></i>".repeat(f)}</span>`;
+      const clase = `chip ${tipo === "Técnica" ? "Tecnica" : "Transversal"}${nuevas.has(c.nombre) ? " nuevo" : ""}`;
+      const orden = `--n:${Math.min(n++, 12)}`;
+      return ev.length
+        ? `<button type="button" class="${clase}" style="${orden}" aria-expanded="false" data-ev="${esc(JSON.stringify(ev))}">${esc(c.nombre)}${puntos}</button>`
+        : `<span class="${clase}" style="${orden}">${esc(c.nombre)}${puntos}</span>`;
+    }).join("") + `</div><blockquote class="evidencia" hidden></blockquote></div>`;
+  };
+  return grupo("Técnica", "Técnicas") + grupo("Transversal", "Transversales") +
+    `<p class="ayuda-chips">Toca una habilidad para ver la frase tuya que la respalda.</p>`;
+}
+// chip: despliega la evidencia del grupo
+$("#hab-1").addEventListener("click", (ev) => {
+  const chip = ev.target.closest("button.chip"); if (!chip) return;
+  const grupo = chip.closest(".grupo"), cita = grupo.querySelector(".evidencia");
+  const abrir = chip.getAttribute("aria-expanded") !== "true";
+  grupo.querySelectorAll("button.chip").forEach((c) => c.setAttribute("aria-expanded", "false"));
+  if (abrir) {
+    chip.setAttribute("aria-expanded", "true");
+    cita.innerHTML = JSON.parse(chip.dataset.ev).map((t) => `<p>“${esc(t)}”</p>`).join("");
+  }
+  cita.hidden = !abrir;
+});
+function htmlAreas(areas) {
+  if (!areas?.length || areas.every((a) => !a.calce)) return `<p class="nota">Cuando detectemos habilidades, te mostraremos hacia dónde apuntar.</p>`;
+  return `<p class="nota-areas">Cuánto de lo que piden los avisos del área ya cubres (avisos de ejemplo).</p>` + areas.map((a) => {
+    const nivel = a.calce >= 50 ? "alto" : a.calce >= 25 ? "medio" : "bajo";
+    return `<div class="area"><div class="tit"><b>${esc(a.area)}</b><span>${a.calce}%</span></div>
+      <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${a.calce}" aria-label="Calce con ${esc(a.area)}"><div class="${nivel}" data-w="${a.calce}"></div></div>
+      ${a.faltan?.length ? `<div class="nota">Te falta: ${esc(a.faltan.join(", "))}</div>` : ""}</div>`;
+  }).join("");
+}
+function animarBarras(raiz, previos) {  // anima desde el ancho anterior (o 0) al nuevo
+  raiz.querySelectorAll(".barra > div[data-w]").forEach((d, i) => {
+    d.style.width = (previos[i] ?? 0) + "%";
+    requestAnimationFrame(() => requestAnimationFrame(() => (d.style.width = d.dataset.w + "%")));
+  });
+}
+function pintarAreas(sel, areas) {
+  const el = $(sel); if (!el) return;
+  const previos = [...el.querySelectorAll(".barra > div[data-w]")].map((d) => d.dataset.w);
+  el.innerHTML = htmlAreas(areas); animarBarras(el, previos);
+}
+function mdBorrador(perfil) {
+  const p = [];
+  for (const e of perfil.experiencias || []) {
+    p.push(`### ${e.cargo_cv || e.situacion || "Experiencia"}${e.periodo ? ", " + e.periodo : ""}`);
+    for (const l of e.logros || []) p.push(`- ${l}`);
+  }
+  if (perfil.educacion?.length) {
+    p.push("## Educación");
+    for (const ed of perfil.educacion) p.push(`- ${[ed.titulo, ed.institucion].filter(Boolean).join(", ")}${ed.estado ? ` (${ed.estado})` : ""}`);
+  }
+  if (perfil.intereses?.length) p.push(`## Intereses`, `- ${perfil.intereses.join(", ")}`);
+  return p.length ? md(p.join("\n")) : `<p class="nota">Tu CV irá tomando forma a medida que conversas.</p>`;
+}
+// Perfiles ChileValora más cercanos + cursos gratuitos para lo que falta (datos verificados en data/*.json).
+function pintarPasos(panel) {
+  const perfiles = panel.chilevalora || [], cursos = panel.cursos || [];
+  $("#pasos-sig").hidden = !perfiles.length && !cursos.length;
+  const enlace = (url, txt) => url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>` : esc(txt);
+  $("#chilevalora").innerHTML = perfiles.length ? `<h3>Perfiles ChileValora más cercanos</h3>
+    <p class="nota">Perfiles oficiales del Catálogo de Competencias Laborales de ChileValora que más se parecen a lo que contaste.</p>
+    <ul class="lista-pasos">${perfiles.map((p) => `<li><div class="paso-tit">${enlace(p.url, p.nombre)} <span class="pct">${p.cercania}%</span></div>
+      <div class="nota">Ya contaste: ${esc(p.tienes.join(", "))}${p.faltan.length ? `. Te falta: ${esc(p.faltan.join(", "))}` : ""}</div></li>`).join("")}</ul>` : "";
+  $("#cursos").innerHTML = cursos.length ? `<h3>Cursos gratuitos para lo que te falta</h3>
+    <ul class="lista-pasos">${cursos.map((c) => `<li><div class="paso-tit">${esc(c.competencia)} <span class="nota">para ${esc(c.area)}</span></div>
+      ${c.cursos.map((k) => `<div>${enlace(k.url, k.titulo)} <span class="nota">(${esc(k.proveedor)})${k.nota ? ". " + esc(k.nota) : ""}</span></div>`).join("")}</li>`).join("")}</ul>` : "";
+}
+function pintarPanel(panel) {
+  try { pintarPasos(panel); } catch (e) { console.warn(e); }
+  PANEL = panel;
+  const habs = panel.habilidades || [];
+  const nuevas = new Set(habs.map((c) => c.nombre).filter((n) => !CONOCIDAS.has(n)));
+  nuevas.forEach((n) => CONOCIDAS.add(n));
+  const html = htmlHabilidades(habs, nuevas);
+  ["#hab-1", "#hab-2"].forEach((s) => { if ($(s)) $(s).innerHTML = html; });
+  pintarAreas("#areas-1", panel.areas); pintarAreas("#areas-2", panel.areas);
+  $("#borrador").innerHTML = mdBorrador(panel.perfil);
+  $("#privacidad").innerHTML = panel.ocultos
+    ? `Ocultamos <b>${panel.ocultos}</b> dato${panel.ocultos === 1 ? "" : "s"} personal${panel.ocultos === 1 ? "" : "es"} antes de procesarlos. Solo guardamos la conversación anonimizada.`
+    : `Sin nombre, sin RUT, sin teléfono. Solo guardamos la conversación anonimizada.`;
+  const sel = $("#area"), actual = sel.value;
+  sel.innerHTML = panel.areas.length
+    ? panel.areas.map((a) => `<option value="${esc(a.area)}">${esc(a.area)} (${a.calce}%)</option>`).join("")
+    : `<option value="">Primero conversa con Paso</option>`;
+  if (panel.areas.some((a) => a.area === actual)) sel.value = actual;
+  const experiencias = (panel.perfil.experiencias || []).length;
+  $("#listo").classList.toggle("ver", experiencias > 0);
+  $("#s2").classList.toggle("vacia", habs.length === 0 && experiencias === 0);
+  $("#bajada-s2").textContent = habs.length
+    ? `${habs.length} habilidad${habs.length === 1 ? "" : "es"}, sacada${habs.length === 1 ? "" : "s"} de lo que contaste.`
+    : "Lo que contaste, ordenado para tu CV.";
+  if (HAB_PREVIAS !== null && habs.length > HAB_PREVIAS) avatarPaso.estado("celebrando");  // ¡nuevas habilidades!
+  const contador = $("#contador-hab");  // resumen discreto dentro del escenario; abre la pantalla 2
+  contador.hidden = habs.length === 0;
+  contador.textContent = `${habs.length} habilidad${habs.length === 1 ? "" : "es"}`;
+  contador.setAttribute("aria-label", `${contador.textContent} descubiertas. Ver lo que Paso descubrió`);
+  if (HAB_PREVIAS !== null && habs.length > HAB_PREVIAS) {
+    contador.classList.remove("destello"); void contador.offsetWidth; contador.classList.add("destello");
+  }
+  HAB_PREVIAS = habs.length;
+  actualizarProgreso();
+}
+
+// ================================================================ navegación (5 pantallas)
+const NOMBRES = { 1: "Conversa", 2: "Lo descubierto", 3: "Tu CV", 4: "Entrevista", 5: "Pasaporte" };
+const TITULOS = { 1: "Conversa con Paso", 2: "Lo que Paso descubrió", 3: "Tu CV", 4: "Practica tu entrevista", 5: "Tu Pasaporte de habilidades" };
+const VISITADAS = new Set(["1"]);
+let ACTUAL = "1";
+function actualizarProgreso() {
+  const hayPanel = !!(PANEL && ((PANEL.habilidades || []).length || (PANEL.perfil?.experiencias || []).length));
+  document.querySelectorAll(".progreso [data-ir]").forEach((b) => {
+    const n = b.dataset.ir, on = n === ACTUAL;
+    b.classList.toggle("hecho", VISITADAS.has(n) && +n < +ACTUAL);
+    b.disabled = !on && !VISITADAS.has(n) && !hayPanel;
+    if (on) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+  });
+  $("#progreso-nombre").textContent = NOMBRES[ACTUAL];
+}
+function montarMascotas(n) {
+  if (n === "1" && !avatarPaso.montada) { avatarPaso = crearMascota($("#avatar-paso"), "paso"); avatarPaso.montada = true; llamadaPaso.avatar = avatarPaso; }
+  if (n === "4" && !avatarEnt.montada) { avatarEnt = crearMascota($("#avatar-ent"), "entrevista"); avatarEnt.montada = true; llamadaEnt.avatar = avatarEnt; }
+}
+function ir(n, { inicial = false } = {}) {
+  n = String(n);
+  if (!NOMBRES[n]) return;
+  if (n !== "1" && llamadaPaso.activa) colgarPaso();
+  if (n !== "4" && llamadaEnt.activa) colgarEntrevista();
+  const previa = ACTUAL, saliente = $("#s" + previa);
+  const telon = previa === "1" && n === "2" && !inicial && !reducido();
+  document.querySelectorAll(".pantalla").forEach((s) => s.classList.toggle("activa", s.id === "s" + n));
+  ACTUAL = n; VISITADAS.add(n);
+  const noche = n === "1" || n === "4";
+  document.body.dataset.pantalla = n;
+  $(".top").dataset.tema = noche ? "noche" : "dia";
+  $('meta[name="theme-color"]').content = n === "1" ? "#12214A" : n === "4" ? "#0E2A2C" : "#F4F6F9";
+  document.title = `${TITULOS[n]} · PrimerPaso`;
+  actualizarProgreso();
+  montarMascotas(n);
+  if (telon) {  // el telón: la noche sube y deja ver el papel
+    saliente.classList.add("telon-sale");
+    setTimeout(() => saliente.classList.remove("telon-sale"), 560);
+  }
+  if (n === "2" && previa !== "2" && !reducido()) {
+    const s2 = $("#s2"); s2.classList.remove("revelar"); void s2.offsetWidth; s2.classList.add("revelar");
+    const nChips = Math.min(s2.querySelectorAll(".chip").length, 12);
+    setTimeout(() => animarBarras($("#areas-1"), []), 320 + nChips * 60 + 200);
+    s2.querySelectorAll(".chip.nuevo").forEach((c) => c.classList.remove("nuevo"));  // ya se revelan con el telón
+    setTimeout(() => s2.classList.remove("revelar"), 320 + nChips * 60 + 700);
+  }
+  if (!inicial) {
+    history.replaceState(null, "", "#paso-" + n);
+    window.scrollTo(0, 0);
+    $("#t-s" + n)?.focus({ preventScroll: true });
+  }
+}
+document.addEventListener("click", (ev) => { const b = ev.target.closest("[data-ir]"); if (b && !b.disabled) ir(b.dataset.ir); });
+
+// ================================================================ 1. conversación con Paso
+let avatarPaso = sustituto();
+const chatPaso = new Chat($("#chat-paso"));
+const estadoPaso = (t) => ($("#estado-paso").textContent = t);
+let modoTextoPaso = false;
+const llamadaPaso = new Llamada({
+  modo: "orientador", nombre: "Paso", avatar: avatarPaso, estado: estadoPaso, chat: chatPaso,
+  alFinal: async (rol, texto) => {
+    try {
+      const r = await api("/api/transcripcion", { sesion: SESION, modo: "orientador", rol, texto });
+      if (r.panel) pintarPanel(r.panel);
+    } catch (e) { console.error(e); }
+  },
+});
+
+function colgarPaso() {
+  llamadaPaso.colgar();
+  $("#btn-colgar").style.display = "none"; $("#btn-llamar").style.display = ""; $("#btn-llamar .lbl").textContent = "Seguir conversando";
+  estadoPaso("Llamada terminada. Puedes seguir conversando o ver lo que descubrimos.");
+}
+$("#btn-llamar").onclick = async () => {
+  $("#btn-llamar").disabled = true; estadoPaso("Pidiendo permiso para usar el micrófono…"); avatarPaso.estado("pensando");
+  try {
+    await llamadaPaso.iniciar();
+    $("#btn-llamar").style.display = "none"; $("#btn-colgar").style.display = "";
+  } catch (e) {
+    console.error(e); llamadaPaso.colgar();
+    toast("No pudimos usar el micrófono. Revisa el permiso del navegador o escribe tu mensaje.");
+    estadoPaso("Modo texto: escribe abajo.");
+    if (!modoTextoPaso) { modoTextoPaso = true; enviarPasoTexto(""); }
+  } finally { $("#btn-llamar").disabled = false; }
+};
+$("#btn-colgar").onclick = colgarPaso;
+
+async function enviarPasoTexto(texto) {
+  if (texto) chatPaso.burbuja("user", null, texto);
+  const espera = chatPaso.burbuja("assistant", null, "Paso está pensando…", true);
+  avatarPaso.estado("pensando");
+  try {
+    const r = await api("/api/mensaje", { sesion: SESION, texto });
+    espera.remove(); chatPaso.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarPaso);
+    pintarPanel(r.panel);
+  } catch (e) { espera.remove(); avatarPaso.estado("inactivo"); toast(e.message); }
+}
+function enviarPaso() {
+  const t = $("#txt-paso").value.trim(); if (!t) return;
+  $("#txt-paso").value = "";
+  if (llamadaPaso.activa) { chatPaso.burbuja("user", null, t); llamadaPaso.enviarTexto(t); llamadaPaso.alFinal("user", t); }
+  else { modoTextoPaso = true; enviarPasoTexto(t); }
+}
+$("#env-paso").onclick = enviarPaso;
+$("#txt-paso").onkeydown = (e) => { if (e.key === "Enter" && !componiendo(e)) enviarPaso(); };
+$("#sugerencias").addEventListener("click", (ev) => {
+  const b = ev.target.closest("button"); if (!b) return;
+  $("#txt-paso").value = b.textContent; enviarPaso();
+});
+
+// transcripción completa
+const dlgConv = $("#dlg-conv");
+function copiarTranscripcion() {
+  $("#transcripcion").innerHTML = $("#chat-paso").innerHTML || `<p class="vacia">Todavía no hay mensajes. Habla o escribe para empezar.</p>`;
+  $("#transcripcion").scrollTop = $("#transcripcion").scrollHeight;
+}
+vigilarSubtitulos($("#chat-paso"), () => { if (dlgConv.open) copiarTranscripcion(); });
+vigilarSubtitulos($("#chat-ent"));
+$("#btn-ver-conv").onclick = () => { copiarTranscripcion(); dlgConv.showModal(); };
+$("#cerrar-conv").onclick = () => dlgConv.close();
+dlgConv.addEventListener("click", (ev) => { if (ev.target === dlgConv) dlgConv.close(); });
+
+// ================================================================ 3. CV
+const contacto = () => ({ nombre: $("#nombre").value, comuna: $("#comuna").value, telefono: $("#telefono").value, correo: $("#correo").value });
+function actualizarPrevia() {
+  const c = contacto(), cuerpo = $("#cuerpo").value;
+  if (!cuerpo.trim()) { $("#previa").innerHTML = `<p class="hoja-vacia">Tu CV aparecerá aquí.</p>`; return; }
+  const linea = [c.comuna, c.telefono, c.correo].map((x) => x.trim()).filter(Boolean).join(" | ");
+  $("#previa").innerHTML = md(`# ${c.nombre.trim() || "Tu nombre"}\n${linea || "Comuna | Teléfono | Correo"}\n\n${cuerpo}`);
+}
+["#nombre", "#comuna", "#telefono", "#correo", "#cuerpo"].forEach((s) => ($(s).oninput = actualizarPrevia));
+$("#btn-editar").onclick = () => {
+  const ed = $("#editor"), abrir = ed.hidden;
+  ed.hidden = !abrir; $("#btn-editar").setAttribute("aria-expanded", String(abrir));
+  if (abrir) $("#cuerpo").focus();
+};
+
+$("#btn-cv").onclick = async () => {
+  const area = $("#area").value;
+  if (!area) return toast("Primero conversa con Paso para descubrir tus habilidades.");
+  const b = $("#btn-cv"), lbl = b.querySelector(".lbl"); b.disabled = true; b.classList.add("cargando"); lbl.textContent = "Generando tu CV…";
+  let listo = false;
+  try {
+    const r = await api("/api/cv", { sesion: SESION, area });
+    $("#cuerpo").value = r.cuerpo; actualizarPrevia();
+    const a = r.area, partes = [`### Calce con ${a.area}: ${a.calce}%`];
+    if (a.tienes?.length) partes.push(`**Ya tienes:** ${a.tienes.join(", ")}`);
+    if (a.faltan?.length) partes.push(`**Para subir tu calce, trabaja en:** ${a.faltan.join(", ")}`);
+    if (r.feedback?.length) partes.push("### Consejos para tu CV", ...r.feedback.map((f) => `- ${f}`));
+    $("#feedback-cv").innerHTML = md(partes.join("\n"));
+    listo = true; toast("Tu CV está listo.", "ok");
+  } catch (e) { toast("No se pudo generar el CV. Revisa tu conexión y vuelve a intentar."); console.error(e); }
+  finally {
+    b.disabled = false; b.classList.remove("cargando");
+    lbl.textContent = listo || $("#cuerpo").value.trim() ? "Volver a generar" : "Generar mi CV";
+  }
+};
+$("#btn-pdf").onclick = async () => {
+  if (!$("#cuerpo").value.trim()) return toast("Primero genera tu CV.");
+  const r = await fetch("/api/pdf", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...contacto(), cuerpo: $("#cuerpo").value }) });
+  if (!r.ok) return toast("No pude generar el PDF.");
+  const url = URL.createObjectURL(await r.blob()), a = document.createElement("a");
+  a.href = url; a.download = `CV_${(contacto().nombre.trim() || "mi").replace(/ /g, "_")}.pdf`; a.click(); URL.revokeObjectURL(url);
+  toast("PDF descargado.", "ok");
+};
+$("#btn-pdf-2").onclick = () => $("#btn-pdf").click();
+
+// ---------------------------------------------------------------- 5. Pasaporte de habilidades
+$("#btn-pasaporte").onclick = async () => {
+  if (!SESION) return toast("Aún no hay conexión con el servidor.");
+  const b = $("#btn-pasaporte"); b.disabled = true; b.classList.add("cargando");
+  try {
+    const r = await api("/api/pasaporte", { sesion: SESION });
+    mostrarPasaporte(r.id);
+    revisarSolicitudes();
+    toast("Tu Pasaporte de habilidades está listo.", "ok");
+    avatarPaso.estado("celebrando");
+  } catch (e) {
+    toast(/competencia|400/i.test(e.message) ? "Primero conversa con Paso para descubrir tus habilidades." : e.message);
+  } finally { b.disabled = false; b.classList.remove("cargando"); }
+};
+function mostrarPasaporte(pid) {
+  const id = encodeURIComponent(pid), url = `/p/${id}`;
+  $("#pasaporte-qr").src = `/api/pasaporte/${id}/qr.svg`;
+  $("#pasaporte-link").value = location.origin + url;
+  $("#pasaporte-abrir").href = url;
+  $("#pasaporte-res").classList.add("ver");
+  const b = $("#btn-pasaporte");
+  b.querySelector(".lbl").textContent = "Actualizar mi pasaporte";
+  b.classList.remove("verde", "grande"); b.classList.add("sec");
+}
+$("#btn-copiar").onclick = async () => {
+  const inp = $("#pasaporte-link");
+  try { await navigator.clipboard.writeText(inp.value); }
+  catch { inp.select(); document.execCommand("copy"); }
+  toast("Copiaste el link.", "ok");
+};
+
+// ================================================================ 4. entrevista
+let avatarEnt = sustituto();
+const chatEnt = new Chat($("#chat-ent"));
+const estadoEnt = (t) => ($("#estado-ent").textContent = t);
+let modoTextoEnt = false;
+const llamadaEnt = new Llamada({
+  modo: "entrevista", nombre: "La entrevistadora", avatar: avatarEnt, estado: estadoEnt, chat: chatEnt,
+  alFinal: (rol, texto) => api("/api/transcripcion", { sesion: SESION, modo: "entrevista", rol, texto }).catch(console.error),
+});
+function colgarEntrevista() {
+  llamadaEnt.colgar();
+  $("#btn-colgar-ent").style.display = "none"; $("#btn-entrevista").style.display = ""; $("#btn-entrevista .lbl").textContent = "Repetir entrevista";
+  $("#s4").classList.add("terminada");
+  estadoEnt("Entrevista terminada. Pide tu feedback.");
+}
+$("#btn-entrevista").onclick = async () => {
+  const cuerpo = $("#cuerpo").value, area = $("#area").value;
+  if (!cuerpo.trim()) { toast("Primero genera tu CV."); return ir("3"); }
+  chatEnt.limpiar(); $("#feedback-ent").innerHTML = ""; $("#bloque-feedback").hidden = true; $("#s4").classList.remove("terminada"); modoTextoEnt = false;
+  $("#btn-entrevista").disabled = true; estadoEnt("Pidiendo permiso para usar el micrófono…"); avatarEnt.estado("pensando");
+  try {
+    await llamadaEnt.iniciar({ area, cuerpo });
+    $("#btn-entrevista").style.display = "none"; $("#btn-colgar-ent").style.display = "";
+  } catch (e) {
+    console.error(e); llamadaEnt.colgar(); modoTextoEnt = true;
+    toast("No pudimos usar el micrófono. Revisa el permiso del navegador o escribe tu respuesta.");
+    estadoEnt("Modo texto: escribe tus respuestas.");
+    avatarEnt.estado("pensando");
+    try { const r = await api("/api/entrevista/iniciar", { sesion: SESION, area, cuerpo }); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt); }
+    catch (e2) { avatarEnt.estado("inactivo"); toast(e2.message); }
+  } finally { $("#btn-entrevista").disabled = false; }
+};
+$("#btn-colgar-ent").onclick = colgarEntrevista;
+async function enviarEnt() {
+  const t = $("#txt-ent").value.trim(); if (!t) return;
+  $("#txt-ent").value = ""; chatEnt.burbuja("user", null, t);
+  if (llamadaEnt.activa) { llamadaEnt.enviarTexto(t); llamadaEnt.alFinal("user", t); return; }
+  if (!modoTextoEnt) return toast("Primero presiona «Empezar entrevista».");
+  const espera = chatEnt.burbuja("assistant", null, "…", true);
+  avatarEnt.estado("pensando");
+  try { const r = await api("/api/entrevista/responder", { sesion: SESION, texto: t }); espera.remove(); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt); }
+  catch (e) { espera.remove(); avatarEnt.estado("inactivo"); toast(e.message); }
+}
+$("#env-ent").onclick = enviarEnt;
+$("#txt-ent").onkeydown = (e) => { if (e.key === "Enter" && !componiendo(e)) enviarEnt(); };
+
+$("#btn-feedback").onclick = async () => {
+  if (llamadaEnt.activa) { colgarEntrevista(); await new Promise((r) => setTimeout(r, 1200)); }
+  const b = $("#btn-feedback"); b.disabled = true; b.classList.add("cargando");
+  try {
+    const ev = await api("/api/entrevista/feedback", { sesion: SESION });
+    pintarFeedback(ev);
+    $("#bloque-feedback").scrollIntoView({ behavior: reducido() ? "auto" : "smooth", block: "start" });
+    $("#t-fb").focus({ preventScroll: true });
+  } catch (e) { toast(e.message); }
+  finally { b.disabled = false; b.classList.remove("cargando"); }
+};
+function pintarFeedback(ev) {
+    const p = [`<div class="estrellas" aria-label="${ev.puntaje} de 5">${"★".repeat(ev.puntaje)}${"☆".repeat(5 - ev.puntaje)} <span class="nota">${ev.puntaje}/5</span></div>`, md(ev.resumen || "")];
+    if (ev.fortalezas?.length) p.push(md("### Lo que hiciste bien\n" + ev.fortalezas.map((x) => `- ${x}`).join("\n")));
+    if (ev.mejoras?.length) p.push(md("### Para la próxima\n" + ev.mejoras.map((x) => `- ${x}`).join("\n")));
+    (ev.preguntas || []).forEach((q, i) => p.push(`<h4>Pregunta ${i + 1}: ${esc(q.pregunta)}</h4><p>${esc(q.comentario)}</p><blockquote><b>Respuesta sugerida:</b> ${esc(q.respuesta_sugerida)}</blockquote>`));
+    $("#feedback-ent").innerHTML = p.join("");
+    $("#bloque-feedback").hidden = false;
+}
+
+// ================================================================ inicio
+{
+  const h = location.hash.match(/^#(?:s|paso-)([1-5])$/);
+  ir(h ? h[1] : "1", { inicial: true });
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  addEventListener("load", () => requestAnimationFrame(() => window.scrollTo(0, 0)));  // el hash #sN no debe desplazar la página
+}
+// ---------------------------------------------------------------- retomar sesión (localStorage)
+const CLAVE_SESION = "primerpaso.sesion";
+function restaurar(estado) {
+  const t = estado?.transcripcion || [];
+  t.forEach((m) => chatPaso.burbuja(m.role === "assistant" ? "assistant" : "user", null, m.content));
+  if (t.length) { modoTextoPaso = true; $("#btn-llamar .lbl").textContent = "Seguir conversando"; estadoPaso("Retomamos tu conversación. Sigue cuando quieras."); }
+  if (estado?.cv) {
+    $("#cuerpo").value = estado.cv;
+    if (estado.area && [...$("#area").options].some((o) => o.value === estado.area)) $("#area").value = estado.area;
+    $("#btn-cv .lbl").textContent = "Volver a generar";
+    actualizarPrevia(); VISITADAS.add("3");
+  }
+  if (estado?.feedback_entrevista) { pintarFeedback(estado.feedback_entrevista); $("#s4").classList.add("terminada"); VISITADAS.add("4"); }
+  if (estado?.pasaporte) { mostrarPasaporte(estado.pasaporte); VISITADAS.add("5"); }
+  actualizarProgreso();
+}
+async function iniciarSesion() {
+  const guardada = localStorage.getItem(CLAVE_SESION);
+  if (guardada) {
+    try {
+      const r = await fetch(`/api/sesion/${encodeURIComponent(guardada)}`);
+      if (r.ok) { const d = await r.json(); SESION = d.sesion; pintarPanel(d.panel); restaurar(d.estado); return; }
+      if (r.status !== 404) throw new Error(`Error ${r.status}`);
+    } catch (e) { console.warn("No pude retomar la sesión", e); }
+  }
+  const r = await api("/api/sesion"); SESION = r.sesion; pintarPanel(r.panel);
+  try { localStorage.setItem(CLAVE_SESION, SESION); } catch {}
+}
+$("#btn-reiniciar").onclick = () => {
+  if (!confirm("¿Empezar de nuevo? Se borrará tu avance en este navegador.")) return;
+  try { localStorage.removeItem(CLAVE_SESION); } catch {}
+  location.replace(location.pathname);
+};
+
+// ---------------------------------------------------------------- solicitudes de contacto de pymes
+const fechaCorta = (f) => { const d = new Date(f); return isNaN(d) ? "" : d.toLocaleDateString("es-CL", { day: "numeric", month: "long" }); };
+const ESTADOS = { aceptado: "Aceptaste. La pyme ya lo ve en su panel.", rechazado: "Dijiste que ahora no." };
+function pintarSolicitudes(d) {
+  const lista = d.solicitudes || [], n = d.pendientes || 0;
+  const badge = $("#aviso-contacto");
+  badge.hidden = n === 0;
+  badge.textContent = n === 1 ? "1 pyme quiere contactarte" : `${n} pymes quieren contactarte`;
+  $("#solicitudes").hidden = lista.length === 0;
+  $("#lista-solicitudes").innerHTML = lista.map((s) => { const a = s.aviso || {}, d = a.detalle || {};
+    const meta = [d.comuna, d.jornada, d.modalidad].filter(Boolean).map(esc).join(" · ");
+    return `<li class="solicitud ${esc(s.estado)}">
+      <div class="sol-info">
+        <b>${esc(a.empresa || "Una pyme")}</b>
+        <span>${esc(a.cargo)}${a.area ? `, ${esc(a.area)}` : ""}</span>
+        ${meta ? `<span class="sol-meta">${meta}</span>` : ""}
+        ${s.mensaje ? `<q class="sol-msg">${esc(s.mensaje)}</q>` : ""}
+        <span class="nota">${esc(fechaCorta(s.fecha))} · Aviso de ejemplo (ficticio)</span>
+      </div>
+      ${s.estado === "pendiente"
+        ? `<div class="sol-acciones"><button class="btn chico" data-responder="${esc(s.id)}" data-acepta="1">Aceptar</button><button class="btn sec chico" data-responder="${esc(s.id)}" data-acepta="0">Ahora no</button></div>`
+        : `<p class="sol-estado">${ESTADOS[s.estado] || ""}</p>`}
+    </li>`; }).join("");
+}
+async function revisarSolicitudes() {
+  if (!SESION || document.hidden) return;
+  try {
+    const r = await fetch(`/api/contactos?sesion=${encodeURIComponent(SESION)}`);
+    if (r.ok) pintarSolicitudes(await r.json());
+  } catch {}
+}
+$("#aviso-contacto").onclick = () => { location.href = "/mi"; };  // el panel del candidato reúne las solicitudes
+$("#lista-solicitudes").addEventListener("click", async (ev) => {
+  const b = ev.target.closest("[data-responder]"); if (!b) return;
+  const acepta = b.dataset.acepta === "1";
+  b.closest(".sol-acciones").querySelectorAll("button").forEach((x) => (x.disabled = true));
+  try {
+    await api(`/api/contactos/${encodeURIComponent(b.dataset.responder)}/responder`, { sesion: SESION, acepta });
+    toast(acepta
+      ? "Le avisaremos a la pyme que aceptaste. Tus datos de contacto se comparten solo cuando tú los envíes."
+      : "Listo. La pyme verá que por ahora no.", "ok");
+    await revisarSolicitudes();
+  } catch (e) { toast(e.message); b.closest(".sol-acciones")?.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
+});
+
+(async () => {
+  try { await iniciarSesion(); revisarSolicitudes(); setInterval(revisarSolicitudes, 10000); }
+  catch (e) { toast("No pude conectar con el servidor: " + e.message); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+/* PrimerPaso · pasaporte.html (después de tokens.css y estilos.css)
+ * Una credencial: cabecera de noche con la constelación de habilidades (el único elemento llamativo),
+ * y una hoja clara y sobria con la evidencia, el calce y el plan para crecer. */
+
+main.pp-main { max-width: 1040px; padding-top: var(--s-6); }
+
+.cred {
+  margin: 0 auto; overflow: hidden;
+  background: var(--c-superficie); border: 1px solid var(--c-linea); border-radius: var(--r-l); box-shadow: var(--sh-hoja);
+}
+.cred > .vacio { padding: var(--s-8) var(--s-7); }
+
+/* ================================================================ cabecera de noche */
+.pp-cab {
+  position: relative;
+  display: grid; grid-template-columns: minmax(330px, 0.8fr) minmax(0, 1fr); gap: var(--s-4);
+  padding: var(--s-6) var(--s-7) var(--s-6);
+  color: var(--c-en-noche); background-color: var(--c-noche);
+  background-image:
+    repeating-radial-gradient(circle at 104% -18%, rgba(238, 242, 250, .045) 0 1px, transparent 1px 9px),
+    repeating-radial-gradient(circle at -12% 118%, rgba(238, 242, 250, .03) 0 1px, transparent 1px 12px);
+}
+.pp-doc { display: flex; align-items: center; gap: var(--s-2); margin: 0 0 var(--s-6); font-size: var(--t-s); color: var(--c-en-noche-2); }
+.pp-doc .logo { width: 18px; height: 18px; fill: var(--c-cobalto-luz); }
+.pp-id { display: flex; flex-direction: column; min-width: 0; }
+.pp-cab h1 {
+  margin: 0; font-size: clamp(2.375rem, 1.6rem + 2.6vw, 3.5rem); font-weight: 800; line-height: 1;
+  letter-spacing: -0.035em; color: var(--c-en-noche); overflow-wrap: break-word;
+}
+.pp-sub { margin: var(--s-3) 0 0; max-width: 40ch; color: var(--c-en-noche-2); font-size: var(--t-m); }
+
+.pp-sello {
+  display: inline-flex; align-items: center; gap: var(--s-2); align-self: flex-start; margin-top: var(--s-5);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2); border-radius: var(--r-pill);
+  font: 600 var(--t-s)/1.2 var(--f-display); white-space: normal;
+}
+.pp-sello svg { width: 26px; height: 26px; flex: none; }
+.pp-sello.real { background: rgba(95, 217, 168, .14); color: var(--c-verde-luz); box-shadow: inset 0 0 0 1px rgba(95, 217, 168, .45); }
+.pp-sello.demo { color: var(--c-en-noche); box-shadow: inset 0 0 0 1px var(--c-en-noche-2); background: repeating-linear-gradient(-45deg, rgba(238,242,250,.06) 0 6px, transparent 6px 12px); }
+
+.pp-cifras { display: flex; flex-wrap: wrap; gap: var(--s-4) var(--s-5); margin: var(--s-6) 0 0; padding: 0; list-style: none; }
+.pp-cifras li { display: flex; flex-direction: column; }
+.pp-cifras b { font: 700 var(--t-2xl)/1 var(--f-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; color: var(--c-en-noche); }
+.pp-cifras span { max-width: 11ch; line-height: 1.35; margin-top: var(--s-1); font-size: var(--t-s); color: var(--c-en-noche-2); }
+
+.pp-emision { display: flex; align-items: center; gap: var(--s-4); margin-top: auto; padding-top: var(--s-6); }
+.pp-emision .qr { width: 96px; height: 96px; padding: 6px; background: #fff; border-radius: var(--r-s); flex: none; }
+.pp-emision p { margin: 0; font-size: var(--t-s); color: var(--c-en-noche-2); line-height: 1.5; }
+.pp-emision p b { color: var(--c-en-noche); font-weight: 700; }
+.pp-interes { display: inline-flex; align-items: center; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--t-s); color: var(--c-en-noche); }
+.pp-interes::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c-ambar); flex: none; }
+
+/* ---------------------------------------------------------------- constelación */
+.pp-const { position: relative; margin: 0; align-self: center; }
+.pp-const svg { width: 100%; height: auto; overflow: visible; }
+.pp-const figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-1) var(--s-4); margin-top: var(--s-2); font-size: var(--t-xs); color: var(--c-en-noche-2); }
+.pp-const figcaption span { display: inline-flex; align-items: center; gap: var(--s-2); }
+.ley { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.ley.tec { background: var(--c-cobalto-luz); }
+.ley.tra { background: var(--c-verde-luz); }
+
+.orbita { fill: none; stroke: var(--c-en-noche-linea); stroke-width: 1; stroke-dasharray: 2 5; }
+.rayo { stroke: rgba(174, 185, 211, .32); stroke-width: 1; }
+.nucleo { fill: var(--c-noche-2); stroke: var(--c-en-noche-2); stroke-width: 1; }
+.nucleo-txt { fill: var(--c-en-noche); font: 700 15px var(--f-display); text-anchor: middle; }
+.estrella { cursor: pointer; outline: none; }
+.estrella .halo { fill: none; stroke-width: 1; opacity: .55; }
+.estrella .punto { transition: r var(--m-rapido) ease; }
+.estrella.tec .punto { fill: var(--c-cobalto-luz); }
+.estrella.tec .halo { stroke: var(--c-cobalto-luz); }
+.estrella.tra .punto { fill: var(--c-verde-luz); }
+.estrella.tra .halo { stroke: var(--c-verde-luz); }
+.estrella text { fill: var(--c-en-noche); font: 500 15px/1 var(--f-texto); }
+.estrella text .n { fill: var(--c-en-noche-2); }
+.estrella:hover text, .estrella:focus-visible text { fill: #fff; text-decoration: underline; }
+.estrella:focus-visible .punto { stroke: var(--c-ambar); stroke-width: 3; }
+
+/* La única coreografía: al cargar, los rayos se trazan desde el centro y las estrellas se encienden. */
+@media (prefers-reduced-motion: no-preference) {
+  .rayo { stroke-dasharray: 220; stroke-dashoffset: 220; animation: trazar 700ms var(--e-salida) forwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
+  .estrella { opacity: 0; animation: encender 500ms var(--e-salida) forwards; animation-delay: calc(var(--i) * 70ms + 450ms); }
+}
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+@keyframes encender { from { opacity: 0; } to { opacity: 1; } }
+
+/* ================================================================ hoja clara */
+.pp-cuerpo { display: grid; gap: var(--s-8); padding: var(--s-7); }
+.pp-cuerpo h2 { margin: 0 0 var(--s-2); font-size: var(--t-xl); font-weight: 700; }
+.pp-bajada { margin: 0 0 var(--s-5); max-width: var(--medida); color: var(--c-tinta-2); }
+.pp-resumen { margin: 0; max-width: 60ch; font-size: var(--t-l); line-height: 1.5; }
+.pp-exp { margin: var(--s-3) 0 0; color: var(--c-tinta-2); }
+.pp-exp b { color: var(--c-tinta); }
+
+/* ---------------------------------------------------------------- habilidades con evidencia */
+.habs { list-style: none; margin: 0; padding: 0; }
+.hab {
+  display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--s-3) var(--s-7);
+  padding: var(--s-5) 0; border-top: 1px solid var(--c-linea); scroll-margin-top: 90px;
+}
+.hab:first-child { border-top: 0; padding-top: 0; }
+.hab:target { background: linear-gradient(90deg, var(--c-cobalto-suave), transparent 70%); }
+.hab h3 { margin: 0; font-size: var(--t-l); font-weight: 700; }
+.hab-tipo { display: inline-flex; align-items: center; gap: var(--s-2); margin-top: var(--s-2); font-size: var(--t-s); color: var(--c-tinta-2); }
+.hab-tipo .ley.tec { background: var(--c-cobalto); }
+.hab-tipo .ley.tra { background: var(--c-verde); }
+.medidor { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-3); font-size: var(--t-s); color: var(--c-tinta-2); }
+.medidor .seg { display: flex; gap: 3px; }
+.medidor .seg i { width: 18px; height: 6px; border-radius: var(--r-pill); background: var(--c-linea); }
+.medidor .seg i.on { background: var(--c-tinta); }
+.lodijo { margin: 0 0 var(--s-2); font-size: var(--t-s); color: var(--c-tinta-2); }
+.citas { display: grid; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.citas li {
+  margin: 0; padding: 0 0 0 var(--s-4); border-left: 3px solid var(--c-verde);
+  font-size: var(--t-m); line-height: 1.5; color: var(--c-tinta); max-width: 60ch;
+}
+
+/* ---------------------------------------------------------------- dónde encaja */
+.encaja { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s-7); align-items: start; }
+.area-d { padding: var(--s-4) 0; border-top: 1px solid var(--c-linea); }
+.area-d:first-child { border-top: 0; padding-top: 0; }
+.area-d .tit { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); margin-bottom: var(--s-2); }
+.area-d .tit b { font: 700 var(--t-m)/1.3 var(--f-display); }
+.area-d .tit span { font: 700 var(--t-l)/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.area-d .tit span.alto { color: var(--c-verde); }
+.area-d .tit span.medio { color: var(--c-cobalto); }
+.area-d .barra { height: 8px; margin-bottom: var(--s-3); }
+.chips-fila { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0; margin-top: var(--s-1); }
+.chips-fila > small { margin-right: var(--s-2); font-size: var(--t-xs); color: var(--c-tinta-2); min-width: 4.5em; }
+.chips-fila .chip { font-size: var(--t-xs); margin-bottom: var(--s-1); }
+
+.avisos { padding: var(--s-5); border-radius: var(--r-m); background: var(--c-papel); }
+.avisos h3 { margin: 0 0 var(--s-1); font-size: var(--t-l); }
+.avisos > p { margin: 0 0 var(--s-4); font-size: var(--t-s); color: var(--c-tinta-2); }
+.avisos ol { list-style: none; margin: 0; padding: 0; }
+.aviso { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--s-1) var(--s-3); padding: var(--s-4) 0; border-top: 1px solid var(--c-linea); }
+.aviso:first-child { border-top: 0; padding-top: 0; }
+.aviso .pct { grid-row: 1 / 4; font: 700 var(--t-l)/1.1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--c-tinta); }
+.aviso .pct.alto { color: var(--c-verde); }
+.aviso .pct.medio { color: var(--c-cobalto); }
+.aviso b { font: 700 var(--t-m)/1.3 var(--f-display); }
+.aviso .emp { font-size: var(--t-s); color: var(--c-tinta-2); }
+.aviso .meta { grid-column: 2; font-size: var(--t-xs); color: var(--c-tinta-2); }
+.aviso .accion { grid-column: 2; margin-top: var(--s-2); }
+.aviso .respuesta { margin: var(--s-2) 0 0; font-size: var(--t-s); color: var(--c-verde); font-weight: 700; }
+.aviso .respuesta.error { color: var(--c-error); }
+.avisos .mas { display: inline-flex; margin-top: var(--s-4); font: 600 var(--t-s)/1.3 var(--f-display); }
+
+/* ---------------------------------------------------------------- ChileValora */
+.cv-lista { list-style: none; margin: 0; padding: 0; }
+.cv { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: var(--s-2) var(--s-5); align-items: start; padding: var(--s-5) 0; border-top: 1px solid var(--c-linea); }
+.cv:first-child { border-top: 0; padding-top: 0; }
+.cv-cerca { font: 700 var(--t-2xl)/1 var(--f-display); letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; }
+.cv-cerca small { display: block; margin-top: var(--s-1); font: 400 var(--t-xs)/1.3 var(--f-texto); letter-spacing: 0; color: var(--c-tinta-2); }
+.cv h3 { margin: 0; font-size: var(--t-l); }
+.cv-meta { margin: var(--s-1) 0 var(--s-2); font-size: var(--t-s); color: var(--c-tinta-2); }
+.cv-meta code { font: 400 var(--t-xs)/1 var(--f-mono); color: var(--c-tinta-2); }
+.cv a.fuera { display: inline-flex; align-items: center; gap: var(--s-1); font: 600 var(--t-s)/1.3 var(--f-display); white-space: nowrap; }
+.pp-fuente { margin: var(--s-4) 0 0; font-size: var(--t-xs); color: var(--c-tinta-2); max-width: var(--medida); }
+
+/* ---------------------------------------------------------------- plan para crecer */
+.plan { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--s-6); }
+.plan-item h3 { margin: 0; font-size: var(--t-l); }
+.plan-item > p { margin: var(--s-1) 0 var(--s-3); font-size: var(--t-s); color: var(--c-tinta-2); }
+.plan-item ul { list-style: none; margin: 0; padding: 0; }
+.plan-item li { padding: var(--s-3) 0; border-top: 1px solid var(--c-linea); }
+.plan-item li a { font: 600 var(--t-m)/1.35 var(--f-display); }
+.plan-item li .prov { display: block; margin-top: var(--s-1); font-size: var(--t-s); color: var(--c-tinta-2); }
+.gratis { display: inline-block; margin-left: var(--s-2); padding: 0 var(--s-2); border-radius: var(--r-pill); background: var(--c-verde-suave); color: var(--c-verde); font: 700 var(--t-xs)/1.6 var(--f-texto); vertical-align: 2px; }
+
+/* ================================================================ pie de la credencial */
+.pp-pie {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-4) var(--s-6); align-items: center;
+  padding: var(--s-5) var(--s-7); border-top: 1px solid var(--c-linea);
+}
+.pp-pie .privado { margin: 0; align-items: flex-start; max-width: 54ch; }
+.pp-pie .privado .i { margin-top: 4px; }
+.botones { display: flex; gap: var(--s-2); flex-wrap: wrap; }
+.btn.wa { background: var(--c-verde); }
+.btn.wa:hover { background: var(--c-verde-hover); }
+.codigo { grid-column: 1 / -1; display: block; overflow-wrap: anywhere; font: 400 var(--t-s)/1.4 var(--f-mono); color: var(--c-tinta); }
+.mrz {
+  padding: var(--s-4) var(--s-7) var(--s-5); background: var(--c-papel); border-top: 1px solid var(--c-linea);
+  font: 400 clamp(9px, 1.4vw, 14px)/1.6 var(--f-mono); letter-spacing: .14em; color: var(--c-tinta-2);
+  overflow: hidden; white-space: nowrap;
+}
+
+/* ================================================================ móvil */
+@media (max-width: 900px) {
+  .pp-cab { grid-template-columns: 1fr; }
+  .pp-const { max-width: 560px; justify-self: center; width: 100%; }
+  .encaja { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  main.pp-main { padding: var(--s-3) var(--s-3) var(--s-8); }
+  .pp-cab { padding: var(--s-5); gap: var(--s-4); }
+  .pp-doc { margin-bottom: var(--s-4); }
+  .pp-cifras { gap: var(--s-4) var(--s-5); }
+  .pp-cifras b { font-size: var(--t-xl); }
+  .pp-cuerpo { padding: var(--s-5); gap: var(--s-7); }
+  .hab { grid-template-columns: 1fr; }
+  .cv { grid-template-columns: 72px minmax(0, 1fr); }
+  .cv-cerca { font-size: var(--t-xl); }
+  .cv a.fuera { grid-column: 2; }
+  .pp-pie { grid-template-columns: 1fr; padding: var(--s-5); }
+  .botones > .btn { flex: 1 1 140px; }
+  .mrz { padding: var(--s-3) var(--s-5) var(--s-4); }
+  .avisos { padding: var(--s-4); }
+  .pp-const { margin: 0 calc(-1 * var(--s-4)); width: auto; }
+  .estrella text { font-size: 18px; }
+}
+
+/* ================================================================ impresión: 1–2 páginas limpias */
+@media print {
+  @page { margin: 10mm; }
+  html { font-size: 11px; }
+  .pp-sub, .pp-bajada, .lodijo, .pp-fuente, .cv-meta code { display: none !important; }
+  .habs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .hab { grid-template-columns: 1fr; gap: 4px; }
+  .hab:first-child, .hab:nth-child(2) { border-top: 0; padding-top: 0; }
+  .medidor { margin-top: 4px; }
+  .encaja { grid-template-columns: 1.1fr 1fr; gap: 20px; }
+  .plan { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cv { padding: 8px 0; grid-template-columns: 70px 1fr; }
+  .cv a.fuera { display: none; }
+  .area-d { padding: 8px 0; }
+  .chip { padding: 1px 8px; margin: 0 4px 4px 0; }
+  .pp-cuerpo h2 { margin-bottom: 8px; }
+  main.pp-main { padding: 0; max-width: none; }
+  .cred { box-shadow: none !important; border: 1px solid #bbb; border-radius: 8px; }
+  .pp-cab { print-color-adjust: exact; -webkit-print-color-adjust: exact; padding: 18px 24px; grid-template-columns: 1fr 300px; gap: 16px; }
+  .pp-cab h1 { font-size: 34pt; }
+  .pp-doc { margin-bottom: 10px; }
+  .pp-cifras { margin-top: 14px; }
+  .pp-cifras b { font-size: 20pt; }
+  .pp-emision { padding-top: 14px; }
+  .estrella, .rayo { opacity: 1 !important; stroke-dashoffset: 0 !important; animation: none !important; }
+  .pp-cuerpo { padding: 18px 24px; gap: 22px; }
+  .pp-cuerpo h2 { font-size: 15pt; }
+  .pp-bajada { margin-bottom: 8px; }
+  .hab { padding: 10px 0; break-inside: avoid; }
+  .hab:target { background: none; }
+  .citas li, .pp-resumen { font-size: 9.5pt; }
+  .habs { align-items: start; }
+  .citas { gap: 4px; }
+  .pp-emision .qr { width: 76px; height: 76px; }
+  .pp-cuerpo h2 { break-after: avoid; }
+  .cv-cerca { font-size: 16pt; }
+  .cv h3, .plan-item h3 { font-size: 11pt; }
+  .plan-item li { padding: 4px 0; }
+  .plan-item li a { font-size: 10pt; }
+  .area-d, .aviso, .cv, .plan-item { break-inside: avoid; }
+  .avisos { background: #fff; border: 1px solid #ccc; }
+  .barra { background: #eee; } .barra > div { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .chip, .gratis { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .aviso .accion, .avisos .mas, .plan-item li .prov { display: none !important; }
+  .pp-pie { padding: 12px 24px; }
+  .mrz { background: #fff; color: #000; padding: 8px 24px; }
+}

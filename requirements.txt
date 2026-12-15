@@ -1,0 +1,11 @@
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+openai>=1.40
+sentence-transformers>=3.0
+fpdf2>=2.7
+python-dotenv>=1.0
+qrcode>=7.4
+# Solo para la versión de respaldo en Gradio (app.py)
+gradio>=5.0,<6.0

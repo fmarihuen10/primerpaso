@@ -1,0 +1,17 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.gradio/
+*.pdf
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Copias de trabajo y herramientas locales
+static_v3/
+static_anterior/
+redise/
+.claude/
+*.ipynb_checkpoints/

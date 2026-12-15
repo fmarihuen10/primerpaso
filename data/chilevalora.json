@@ -1,0 +1,325 @@
+{
+  "nota": "Perfiles ocupacionales reales del Catálogo de Competencias Laborales de ChileValora (Registro Público, https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesList.html?limpiarFiltros). Código, nombre, sector y estado Vigente verificados en la ficha oficial de cada perfil el 2026-12-15. El campo competencias es una relación orientativa hecha por PrimerPaso con sus propias competencias; ChileValora no la define.",
+  "perfiles": [
+    {
+      "codigo": "P-4719-5223-001-V01",
+      "nombre": "VENDEDOR(A)",
+      "sector": "Comercio / Grandes tiendas",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=741",
+      "areas": [
+        "Retail y ventas"
+      ],
+      "competencias": [
+        "C01",
+        "T01",
+        "C26",
+        "C02",
+        "T17"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-4719-5230-001-V01",
+      "nombre": "CAJERO(A) DE RETAIL",
+      "sector": "Comercio / Grandes tiendas",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=742",
+      "areas": [
+        "Retail y ventas"
+      ],
+      "competencias": [
+        "C02",
+        "T01",
+        "C26",
+        "T16"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-4719-9334-001-V01",
+      "nombre": "REPONEDOR(A) ORDENADOR(A)",
+      "sector": "Comercio / Grandes tiendas",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=745",
+      "areas": [
+        "Retail y ventas"
+      ],
+      "competencias": [
+        "C26",
+        "C03",
+        "C20",
+        "T19"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-5600-9412-002-V05",
+      "nombre": "AYUDANTE DE COCINA",
+      "sector": "Gastronomía, hotelería y turismo / Gastronomía",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2389",
+      "areas": [
+        "Gastronomía"
+      ],
+      "competencias": [
+        "C19",
+        "C20",
+        "T03",
+        "T14"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-5600-5131-001-V03",
+      "nombre": "GARZÓN(A)",
+      "sector": "Gastronomía, hotelería y turismo / Gastronomía",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2384",
+      "areas": [
+        "Gastronomía"
+      ],
+      "competencias": [
+        "T01",
+        "C02",
+        "T11",
+        "T14"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-5600-5230-001-V02",
+      "nombre": "CAJERO(A) DE LOCAL DE COMIDA RÁPIDA",
+      "sector": "Gastronomía, hotelería y turismo / Gastronomía",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=843",
+      "areas": [
+        "Gastronomía"
+      ],
+      "competencias": [
+        "C02",
+        "T01",
+        "C01",
+        "T16"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-5220-4321-001-V01",
+      "nombre": "OPERARIO(A) DE BODEGA",
+      "sector": "Transporte y logística / Logística",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=764",
+      "areas": [
+        "Logística y reparto"
+      ],
+      "competencias": [
+        "C11",
+        "C03",
+        "C20",
+        "T03"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-5220-4321-007-V03",
+      "nombre": "DESPACHADOR(A) DE PRODUCTOS",
+      "sector": "Transporte y logística / Logística",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=774",
+      "areas": [
+        "Logística y reparto"
+      ],
+      "competencias": [
+        "C11",
+        "C03",
+        "T19"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-5220-4321-006-V03",
+      "nombre": "ADMINISTRATIVO(A) LOGÍSTICO(A)",
+      "sector": "Transporte y logística / Logística",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=772",
+      "areas": [
+        "Logística y reparto",
+        "Administración"
+      ],
+      "competencias": [
+        "C23",
+        "C04",
+        "C05",
+        "T07"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-8810-5322-001-V01",
+      "nombre": "CUIDADOR/A DE PERSONAS MAYORES",
+      "sector": "Servicios de salud y asistencia social / Servicios de asistencia social",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2082",
+      "areas": [
+        "Cuidado de personas"
+      ],
+      "competencias": [
+        "C18",
+        "T11",
+        "C24",
+        "T16"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-8500-5312-001-V02",
+      "nombre": "ASISTENTE DE AULA",
+      "sector": "Educación / Educación preescolar y escolar",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2096",
+      "areas": [
+        "Cuidado de personas"
+      ],
+      "competencias": [
+        "C17",
+        "T18",
+        "T11",
+        "T03"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-8500-2359-001-V01",
+      "nombre": "MONITOR/A DE ACTIVIDADES EXTRAESCOLARES",
+      "sector": "Educación / Educación preescolar y escolar",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2086",
+      "areas": [
+        "Cuidado de personas"
+      ],
+      "competencias": [
+        "T09",
+        "T18",
+        "T15",
+        "C21"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-1102-4419-001-V01",
+      "nombre": "ADMINISTRATIVO(A) DE OPERACIONES",
+      "sector": "Elaboración de alimentos y bebidas / Vitivinícola",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=495",
+      "areas": [
+        "Administración"
+      ],
+      "competencias": [
+        "C23",
+        "C05",
+        "C04",
+        "T07"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-2500-4311-001-V01",
+      "nombre": "AUXILIAR ADMINISTRATIVO DE EMPRESAS INDUSTRIALES",
+      "sector": "Manufactura metálica / Metalúrgico metalmecánico",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=570",
+      "areas": [
+        "Administración"
+      ],
+      "competencias": [
+        "C23",
+        "C05",
+        "T07",
+        "T19"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-8690-4225-001-V01",
+      "nombre": "OPERADOR(A) MESA DE AYUDA DE SISTEMAS DE INFORMACIÓN EN SALUD",
+      "sector": "Servicios de salud y asistencia social / Servicios de salud",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=1944",
+      "areas": [
+        "Soporte TI y datos",
+        "Atención al cliente"
+      ],
+      "competencias": [
+        "C13",
+        "C22",
+        "T05",
+        "T02"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-6202-3512-003-V01",
+      "nombre": "OPERADOR(A) EN SOPORTE DE CIBERSEGURIDAD",
+      "sector": "Información y comunicaciones / Tecnologías de información",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2263",
+      "areas": [
+        "Soporte TI y datos"
+      ],
+      "competencias": [
+        "C13",
+        "T05",
+        "T13"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-6110-7422-001-V01",
+      "nombre": "ESPECIALISTA EN INSTALACIÓN Y REPARACIÓN DE SERVICIOS DE INTERNET A CLIENTES",
+      "sector": "Información y comunicaciones / Telecomunicaciones",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=2076",
+      "areas": [
+        "Soporte TI y datos"
+      ],
+      "competencias": [
+        "C13",
+        "C12",
+        "T01",
+        "T05"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-8220-4222-001-V01",
+      "nombre": "EJECUTIVO(A) DE CALL CENTER",
+      "sector": "Comercio / Grandes tiendas",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=1698",
+      "areas": [
+        "Atención al cliente"
+      ],
+      "competencias": [
+        "C22",
+        "T01",
+        "T02",
+        "T14"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-4711-4225-001-V01",
+      "nombre": "ATENCIÓN A CLIENTES",
+      "sector": "Comercio / Supermercados",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=716",
+      "areas": [
+        "Atención al cliente"
+      ],
+      "competencias": [
+        "T01",
+        "T05",
+        "T11"
+      ],
+      "verificado": "2026-12-15"
+    },
+    {
+      "codigo": "P-4719-4225-001-V01",
+      "nombre": "ASISTENTE SERVICIO ATENCIÓN A CLIENTES DEL RETAIL",
+      "sector": "Comercio / Grandes tiendas",
+      "url": "https://certificacion.chilevalora.gob.cl/ChileValora-publica/perfilesEdit.html?paramRequest=739",
+      "areas": [
+        "Atención al cliente",
+        "Retail y ventas"
+      ],
+      "competencias": [
+        "T01",
+        "T05",
+        "T02"
+      ],
+      "verificado": "2026-12-15"
+    }
+  ]
+}

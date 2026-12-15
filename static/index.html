@@ -350,16 +350,38 @@ function medidor(stream, cb) {
   tick();
   return ctx;
 }
-function hablarTexto(texto, avatar) {  // respaldo sin tiempo real: voz del navegador
-  avatar.estado("inactivo");
+// Modo texto: se lee con la MISMA voz de OpenAI que la llamada (si falla, voz del navegador).
+let AUDIO_TEXTO = null;
+function vozNavegador(texto, avatar, femenina) {
   if (!("speechSynthesis" in window)) return;
-  const u = new SpeechSynthesisUtterance(texto.replace(/[*_#>]/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""));
+  const u = new SpeechSynthesisUtterance(texto);
   u.lang = "es-CL";
-  const v = speechSynthesis.getVoices().find((v) => v.lang.startsWith("es"));
+  const voces = speechSynthesis.getVoices().filter((v) => v.lang.startsWith("es"));
+  const fem = /helena|laura|sabina|paulina|monica|mónica|elvira|dalia|camila|female|mujer/i;
+  const v = voces.find((v) => fem.test(v.name) === femenina) || voces[0];
   if (v) u.voice = v;
   u.onstart = () => { avatar.simulado = true; avatar.estado("hablando"); };
   u.onend = u.onerror = () => { avatar.simulado = false; avatar.estado("inactivo"); };
   speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+async function hablarTexto(texto, avatar, modo = "orientador") {
+  avatar.estado("inactivo");
+  const limpio = texto.replace(/[*_#>]/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").slice(0, 1500).trim();
+  if (!limpio) return;
+  AUDIO_TEXTO?.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel();
+  try {
+    const r = await fetch("/api/hablar", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sesion: SESION, modo, texto: limpio }) });
+    if (!r.ok) throw new Error(r.status);
+    const url = URL.createObjectURL(await r.blob());
+    const a = (AUDIO_TEXTO = new Audio(url));
+    a.onplay = () => { avatar.simulado = true; avatar.estado("hablando"); };
+    a.onended = a.onerror = a.onpause = () => { avatar.simulado = false; avatar.estado("inactivo"); URL.revokeObjectURL(url); };
+    await a.play();
+  } catch (e) {
+    console.warn("voz de respaldo del navegador", e);
+    vozNavegador(limpio, avatar, modo === "orientador");
+  }
 }
 
 // ================================================================ chat / subtítulos
@@ -395,6 +417,7 @@ class Llamada {
     Object.assign(this, { modo, nombre, avatar, estado, chat, alFinal }); this.activa = false;
   }
   async iniciar(extra = {}) {
+    AUDIO_TEXTO?.pause(); if ("speechSynthesis" in window) speechSynthesis.cancel();  // una sola voz a la vez
     const tok = await api("/api/realtime/token", { sesion: SESION, modo: this.modo, ...extra });
     this.alPersona?.(tok.persona);
     this.pc = new RTCPeerConnection();
@@ -834,7 +857,7 @@ $("#btn-entrevista").onclick = async () => {
     estadoEnt("Modo texto: escribe tus respuestas.");
     $("#btn-entrevista .lbl").textContent = "Terminar entrevista";
     avatarEnt.estado("pensando");
-    try { const r = await api("/api/entrevista/iniciar", { sesion: SESION, area, cuerpo, aviso }); ponerPersona(r.persona); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt); }
+    try { const r = await api("/api/entrevista/iniciar", { sesion: SESION, area, cuerpo, aviso }); ponerPersona(r.persona); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt, "entrevista"); }
     catch (e2) { avatarEnt.estado("inactivo"); toast(e2.message); }
   } finally { $("#btn-entrevista").disabled = false; }
 };
@@ -846,7 +869,7 @@ async function enviarEnt() {
   if (!modoTextoEnt) return toast("Primero presiona «Empezar entrevista».");
   const espera = chatEnt.burbuja("assistant", null, "…", true);
   avatarEnt.estado("pensando");
-  try { const r = await api("/api/entrevista/responder", { sesion: SESION, texto: t }); espera.remove(); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt); }
+  try { const r = await api("/api/entrevista/responder", { sesion: SESION, texto: t }); espera.remove(); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt, "entrevista"); }
   catch (e) { espera.remove(); avatarEnt.estado("inactivo"); toast(e.message); }
 }
 $("#env-ent").onclick = enviarEnt;

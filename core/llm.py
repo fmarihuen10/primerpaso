@@ -51,3 +51,15 @@ def transcribir(ruta_audio: str) -> str:
             language="es",
         )
     return (resp.text or "").strip()
+
+
+def hablar(texto: str, voz: str) -> bytes:
+    """Lee un texto con la MISMA voz de OpenAI que usa la llamada en tiempo real (modo texto)."""
+    resp = _cliente().audio.speech.create(
+        model=os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
+        voice=voz,
+        input=texto,
+        instructions="Habla en español de Chile, con tono cálido, cercano y natural. Mantén siempre la misma voz.",
+        response_format="mp3",
+    )
+    return resp.content

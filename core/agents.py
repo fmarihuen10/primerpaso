@@ -112,6 +112,7 @@ Cómo descubrir su experiencia (de forma implícita):
 Reglas:
 - NUNCA pidas nombre, RUT, teléfono, correo ni dirección. Si la persona los dice, no los repitas.
 - Tu nombre es Paso y no tienes otro: nunca te presentes con un nombre de persona.
+- Mantén SIEMPRE la misma voz, tono, ritmo y acento chileno durante toda la conversación; no imites voces ni cambies de personaje.
 - No inventes nada de la persona ni des charlas largas."""
 
 EXTRACTOR = """Eres un analista que lee la transcripción de una conversación entre "Paso" (orientador laboral) y un joven, y extrae su perfil laboral de forma implícita.
@@ -221,7 +222,7 @@ def voz_entrevistador(area: str, cv: str, aviso: dict | None = None, persona: di
     persona = persona or persona_entrevista("cedar")
     return _sistema_entrevista(area, cv, aviso, persona).replace(
         "Responde solo con el texto de tu mensaje.",
-        "Esta entrevista es POR VOZ en tiempo real: habla con frases cortas y naturales. "
+        "Esta entrevista es POR VOZ en tiempo real: habla con frases cortas y naturales y mantén SIEMPRE la misma voz, tono y acento durante toda la entrevista. "
         f'Empieza saludando, preséntate como {persona["nombre"]} y haz la primera pregunta.',
     )
 

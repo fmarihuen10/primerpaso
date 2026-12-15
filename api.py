@@ -235,6 +235,21 @@ def retomar_sesion(sid: str):
     return {"sesion": e["id"], "panel": _panel(e), "estado": _estado(e)}
 
 
+class Lectura(BaseModel):
+    sesion: str = Field(..., max_length=64)
+    modo: Literal["orientador", "entrevista"] = "orientador"
+    texto: str = Field(..., min_length=1, max_length=1500)
+
+
+@app.post("/api/hablar")
+def hablar(datos: Lectura):
+    """Voz para el modo texto: misma voz que la llamada, para que el personaje no cambie de voz."""
+    _sesion(datos.sesion)
+    voz = os.getenv("VOZ_ENTREVISTA", "cedar") if datos.modo == "entrevista" else os.getenv("VOZ_PASO", "marin")
+    from core.llm import hablar as tts
+    return Response(_ia(tts, datos.texto, voz), media_type="audio/mpeg")
+
+
 @app.post("/api/realtime/token")
 def token_realtime(datos: Token):
     e = _sesion(datos.sesion)

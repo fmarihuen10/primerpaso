@@ -33,7 +33,7 @@ from fastapi.staticfiles import StaticFiles  # noqa: E402
 from pydantic import BaseModel, Field, StrictBool, StrictInt  # noqa: E402
 from starlette.background import BackgroundTask  # noqa: E402
 
-from core import agents, cv, db, pasaporte, privacy, realtime, recursos, skills  # noqa: E402
+from core import agents, cv, db, demo, pasaporte, privacy, realtime, recursos, skills  # noqa: E402
 from core.llm import transcribir  # noqa: E402
 
 RAIZ = Path(__file__).parent
@@ -226,6 +226,44 @@ def _estado(e: dict) -> dict:
         "pasaporte": e.get("pasaporte"),
         "feedback_entrevista": e.get("feedback_entrevista"),
     }
+
+
+@app.post("/api/demo")
+def cargar_demo_completa():
+    """Botón Demo: sesión con datos fijos (ficticios) para recorrer todo el flujo sin micrófono ni IA."""
+    # Un solo caso demo a la vez: se borra el anterior (pasaporte y solicitudes) para no duplicar candidatos.
+    pasaporte.cargar_demo()
+    for pid in [k for k, v in pasaporte.PASAPORTES.items() if v.get("caso_demo")]:
+        pasaporte.PASAPORTES.pop(pid, None)
+        try:
+            db.borrar("pasaportes", pid)
+            for cid, c, _ in db.todos_con_id("contactos"):
+                if c.get("pasaporte") == pid:
+                    db.borrar("contactos", cid)
+        except Exception as ex:  # noqa: BLE001
+            print(f"[db] no pude limpiar la demo anterior: {ex}")
+    _, e = _nueva_sesion()
+    e["transcripcion"] = json.loads(json.dumps(demo.TRANSCRIPCION))
+    e["perfil"] = json.loads(json.dumps(demo.PERFIL))
+    todas = skills.mapear_evidencias(skills.evidencias_de_perfil(e["perfil"]))
+    e["competencias"] = {k: c for k, c in todas.items() if c["nombre"] in demo.COMPETENCIAS}
+    e["areas"] = skills.calce_areas(e["competencias"].keys())
+    e["ocultos"] = 2
+    e["area"], e["cv"] = demo.AREA, demo.cv_markdown()
+    e["aviso_entrevista"] = pasaporte.aviso_publico(pasaporte._aviso(demo.AVISO_DEMO))
+    e["entrevista"] = [{"role": "user", "content": agents.SEMILLA_ENTREVISTA}] + json.loads(json.dumps(demo.ENTREVISTA))
+    e["feedback_entrevista"] = json.loads(json.dumps(demo.FEEDBACK))
+    p = pasaporte.crear_desde_sesion(e)
+    p["caso_demo"] = True
+    db.guardar("pasaportes", p["id"], p)
+    e["pasaporte"], e["pasaportes"] = p["id"], [p["id"]]
+    try:  # una pyme ya pidió contacto, para mostrar el circuito completo en "Mi panel"
+        db.insertar("contactos", {"pasaporte": p["id"], "aviso": demo.AVISO_DEMO, "estado": "pendiente",
+                                  "mensaje": "Hola, nos gustó tu experiencia en caja. ¿Te interesa conversar esta semana?"})
+    except Exception as ex:  # noqa: BLE001
+        print(f"[db] no pude guardar el contacto de la demo: {ex}")
+    _guardar(e)
+    return {"sesion": e["id"], "pasaporte": p["id"]}
 
 
 @app.get("/api/sesion/{sid}")

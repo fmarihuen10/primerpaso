@@ -174,8 +174,11 @@ def evidencias_de_perfil(perfil: dict) -> list[str]:
     for exp in perfil.get("experiencias", []):
         textos += exp.get("habilidades", []) + exp.get("evidencias", [])
     for r in perfil.get("rasgos", []):
-        if isinstance(r, dict):
-            textos += [r.get("habilidad"), r.get("evidencia")]
+        # Rasgo implícito: la frase literal de la persona + la habilidad inferida, en un solo texto,
+        # para que la evidencia que se muestra sea lo que dijo (y no solo la etiqueta).
+        if isinstance(r, dict) and isinstance(r.get("habilidad"), str):
+            ev = r.get("evidencia") if isinstance(r.get("evidencia"), str) else ""
+            textos.append(f"{ev.strip()} ({r['habilidad'].strip()})" if ev.strip() else r["habilidad"])
     return [t for t in textos if isinstance(t, str)]
 
 

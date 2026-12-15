@@ -522,3 +522,21 @@ button.chip:hover, .chip[aria-expanded="true"] { border-color: currentColor; }
 .resumen-aviso .req-aviso li { margin: 2px 0; }
 .escenario:has(.puesto-ent) .saludo { font-size: var(--t-xl); }
 #s4.en-curso .saludo { font-size: var(--t-subtitulo); }
+
+/* ---------------------------------------------------------------- botón Demo (esquina inferior derecha) */
+.btn-demo {
+  position: fixed; right: 20px; bottom: 20px; z-index: 60;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(242, 193, 78, .55);
+  background: #14213D; color: #FFF7E0; cursor: pointer;
+  font: 600 15px/1 var(--f-display); letter-spacing: .02em;
+  box-shadow: 0 6px 20px rgba(9, 16, 38, .35);
+  transition: transform .15s ease, background .15s ease;
+}
+.btn-demo:hover { background: #1B2D5E; transform: translateY(-1px); }
+.btn-demo:focus-visible { outline: 3px solid var(--c-ambar); outline-offset: 3px; }
+.btn-demo:disabled { opacity: .7; cursor: progress; }
+.btn-demo-punto { width: 8px; height: 8px; border-radius: 50%; background: var(--c-ambar); box-shadow: 0 0 0 4px rgba(242, 193, 78, .22); }
+@media (max-width: 640px) { .btn-demo { right: 12px; bottom: 12px; padding: 8px 14px; font-size: 14px; } }
+@media print { .btn-demo { display: none; } }
+body[data-pantalla="2"] .btn-demo, body[data-pantalla="3"] .btn-demo, body[data-pantalla="5"] .btn-demo { bottom: 92px; }

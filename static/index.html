@@ -12,6 +12,9 @@
 <link rel="stylesheet" href="onboarding.css">
 </head>
 <body data-pantalla="1">
+<button type="button" class="btn-demo" id="btn-demo" title="Carga un caso de ejemplo (ficticio) para ver el flujo completo">
+  <span class="btn-demo-punto" aria-hidden="true"></span>Demo
+</button>
 <header class="top" data-tema="noche">
   <a class="marca" href="/" aria-label="PrimerPaso, inicio">
     <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="14" width="6" height="8" rx="1.5"/><rect x="9" y="8" width="6" height="14" rx="1.5"/><rect x="16" y="2" width="6" height="20" rx="1.5"/></svg>
@@ -930,6 +933,19 @@ async function iniciarSesion() {
   const r = await api("/api/sesion"); SESION = r.sesion; pintarPanel(r.panel);
   try { localStorage.setItem(CLAVE_SESION, SESION); } catch {}
 }
+// Botón Demo: carga un caso ficticio completo (conversación, CV, entrevista, pasaporte y una pyme interesada).
+$("#btn-demo").onclick = async () => {
+  if (llamadaPaso.activa) colgarPaso();
+  if (llamadaEnt.activa) colgarEntrevista();
+  const b = $("#btn-demo"); b.disabled = true; b.lastChild.textContent = "Cargando…";
+  try {
+    const r = await api("/api/demo");
+    try { localStorage.setItem(CLAVE_SESION, r.sesion); } catch {}
+    location.hash = "#paso-2"; location.reload();
+  } catch (e) {
+    console.error(e); toast("No pude cargar la demo."); b.disabled = false; b.lastChild.textContent = "Demo";
+  }
+};
 $("#btn-reiniciar").onclick = () => {
   if (!confirm("¿Empezar de nuevo? Se borrará tu avance en este navegador.")) return;
   try { localStorage.removeItem(CLAVE_SESION); } catch {}

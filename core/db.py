@@ -60,6 +60,13 @@ def guardar(coleccion: str, doc_id: str, doc: dict) -> None:
         con.commit()
 
 
+def borrar(coleccion: str, doc_id: str) -> None:
+    with _lock:
+        con = _conexion()
+        con.execute(f"DELETE FROM {_col(coleccion)} WHERE id = ?", (doc_id,))
+        con.commit()
+
+
 def insertar(coleccion: str, doc: dict) -> str:
     doc_id = uuid.uuid4().hex[:12]
     guardar(coleccion, doc_id, doc)

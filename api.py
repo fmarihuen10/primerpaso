@@ -132,6 +132,7 @@ class Token(BaseModel):
     modo: Literal["orientador", "entrevista"] = "orientador"
     area: str = Field("", max_length=CAMPO_MAX)
     cuerpo: str = Field("", max_length=CUERPO_MAX)
+    aviso: StrictInt | None = None
 
 
 class Frase(BaseModel):
@@ -163,6 +164,24 @@ class InicioEntrevista(BaseModel):
     sesion: str = Field(..., max_length=64)
     area: str = Field(..., max_length=CAMPO_MAX)
     cuerpo: str = Field(..., max_length=CUERPO_MAX)
+    aviso: StrictInt | None = None
+
+
+def _preparar_entrevista(e: dict, area: str, cuerpo: str, aviso_id: int | None) -> None:
+    """Fija área, CV anonimizado y (opcional) el aviso al que postula la entrevista."""
+    aviso = None
+    if aviso_id is not None:
+        crudo = pasaporte._aviso(aviso_id)
+        if not crudo:
+            raise HTTPException(404, "Ese aviso no existe.")
+        aviso = pasaporte.aviso_publico(crudo)
+        area = aviso["area"]
+    e["area"], e["cv"], e["aviso_entrevista"] = _area_valida(area), _cv_anonimo(e, cuerpo), aviso
+
+
+def _persona_entrevista() -> tuple[str, dict]:
+    voz = os.getenv("VOZ_ENTREVISTA", "cedar")
+    return voz, agents.persona_entrevista(voz)
 
 
 def _area_valida(area: str) -> str:
@@ -222,14 +241,16 @@ def token_realtime(datos: Token):
     if datos.modo == "entrevista":
         if not datos.cuerpo.strip():
             raise HTTPException(400, "Primero genera tu CV.")
-        e["area"], e["cv"], e["entrevista"] = _area_valida(datos.area), _cv_anonimo(e, datos.cuerpo), []
+        _preparar_entrevista(e, datos.area, datos.cuerpo, datos.aviso)
+        e["entrevista"] = []
         _guardar(e)
-        instrucciones = agents.voz_entrevistador(e["area"], e["cv"])
-        voz = os.getenv("VOZ_ENTREVISTA", "cedar")
+        voz, persona = _persona_entrevista()
+        instrucciones = agents.voz_entrevistador(e["area"], e["cv"], e["aviso_entrevista"], persona)
     else:
-        instrucciones = agents.VOZ_ORIENTADOR
+        instrucciones, persona = agents.VOZ_ORIENTADOR, agents.PASO
         voz = os.getenv("VOZ_PASO", "marin")
-    return _ia(realtime.crear_sesion, instrucciones, voz)
+    r = _ia(realtime.crear_sesion, instrucciones, voz)
+    return {**r, "persona": persona} if isinstance(r, dict) else r
 
 
 @app.post("/api/transcripcion")
@@ -334,12 +355,13 @@ def iniciar_entrevista(datos: InicioEntrevista):
     e = _sesion(datos.sesion)
     if not datos.cuerpo.strip():
         raise HTTPException(400, "Primero genera tu CV.")
-    e["area"], e["cv"] = _area_valida(datos.area), _cv_anonimo(e, datos.cuerpo)
+    _preparar_entrevista(e, datos.area, datos.cuerpo, datos.aviso)
+    _, persona = _persona_entrevista()
     historial = [{"role": "user", "content": agents.SEMILLA_ENTREVISTA}]
-    respuesta = _ia(agents.turno_entrevistador, e["area"], e["cv"], historial)
+    respuesta = _ia(agents.turno_entrevistador, e["area"], e["cv"], historial, e["aviso_entrevista"], persona)
     e["entrevista"] = historial + [{"role": "assistant", "content": respuesta}]
     _guardar(e)
-    return {"mensaje": respuesta}
+    return {"mensaje": respuesta, "persona": persona, "aviso": e["aviso_entrevista"]}
 
 
 @app.post("/api/entrevista/responder")
@@ -352,7 +374,8 @@ def responder_entrevista(datos: Mensaje):
         raise HTTPException(400, "Escribe tu respuesta.")
     e["ocultos"] += ocultos
     e["entrevista"].append({"role": "user", "content": texto})
-    respuesta = _ia(agents.turno_entrevistador, e["area"], e["cv"], e["entrevista"])
+    respuesta = _ia(agents.turno_entrevistador, e["area"], e["cv"], e["entrevista"],
+                    e.get("aviso_entrevista"), _persona_entrevista()[1])
     e["entrevista"].append({"role": "assistant", "content": respuesta})
     _guardar(e)
     return {"mensaje": respuesta}
@@ -364,7 +387,7 @@ def feedback_entrevista(datos: Sesion):
     respuestas = [m for m in e["entrevista"] if m["role"] == "user" and m["content"] != agents.SEMILLA_ENTREVISTA]
     if not respuestas:
         raise HTTPException(400, "Responde al menos una pregunta antes de pedir feedback.")
-    ev = _ia(agents.evaluar_entrevista, e["area"], e["cv"], e["entrevista"])
+    ev = _ia(agents.evaluar_entrevista, e["area"], e["cv"], e["entrevista"], e.get("aviso_entrevista"))
     try:
         ev["puntaje"] = max(1, min(5, int(ev.get("puntaje", 3))))
     except (TypeError, ValueError):

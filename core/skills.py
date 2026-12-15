@@ -173,6 +173,9 @@ def evidencias_de_perfil(perfil: dict) -> list[str]:
     textos = []
     for exp in perfil.get("experiencias", []):
         textos += exp.get("habilidades", []) + exp.get("evidencias", [])
+    for r in perfil.get("rasgos", []):
+        if isinstance(r, dict):
+            textos += [r.get("habilidad"), r.get("evidencia")]
     return [t for t in textos if isinstance(t, str)]
 
 

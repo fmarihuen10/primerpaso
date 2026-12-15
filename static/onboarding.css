@@ -495,3 +495,30 @@ button.chip:hover, .chip[aria-expanded="true"] { border-color: currentColor; }
 .lista-pasos .paso-tit { font-weight: 600; }
 .lista-pasos a { color: var(--c-cobalto, #2f5fe0); text-underline-offset: 3px; }
 .lista-pasos .pct { font-family: var(--f-display); color: var(--c-verde, #087a54); margin-left: 6px; }
+
+/* ================================================================ s4: puesto para practicar + persona */
+.quien-ent { margin: var(--s-2) 0 0; font-size: var(--t-s); font-weight: 600; color: var(--c-en-noche); }
+.puesto-ent { width: 100%; max-width: 560px; margin-top: var(--s-5); text-align: left; }
+.puesto-ent label { color: var(--c-en-noche); }
+#s4.en-curso .puesto-ent { display: none; }
+.escenario.ent select {
+  width: 100%; background-color: var(--c-noche-ent-2); border-color: var(--c-en-noche-linea); color: var(--c-en-noche);
+  background-image: linear-gradient(45deg, transparent 50%, var(--c-en-noche-2) 50%), linear-gradient(135deg, var(--c-en-noche-2) 50%, transparent 50%);
+}
+.escenario.ent select:focus { border-color: var(--c-verde-luz); box-shadow: 0 0 0 3px rgba(95, 217, 168, .25); }
+.escenario.ent select option, .escenario.ent select optgroup { background: var(--c-noche-ent-2); color: var(--c-en-noche); }
+.resumen-aviso {
+  margin-top: var(--s-3); padding: var(--s-3) var(--s-4);
+  border: 1px solid var(--c-en-noche-linea); border-radius: var(--r-m); background: rgba(255, 255, 255, .03);
+  font-size: var(--t-s); color: var(--c-en-noche-2);
+}
+.resumen-aviso p { margin: 0; }
+.resumen-aviso .etiqueta-aviso { font-size: var(--t-xs); color: var(--c-verde-luz); margin-bottom: 4px; }
+.resumen-aviso .cargo-aviso { font-weight: 700; color: var(--c-en-noche); }
+.resumen-aviso .cargo-aviso span { font-weight: 400; color: var(--c-en-noche-2); }
+.resumen-aviso .meta-aviso { margin-top: 2px; }
+.resumen-aviso .req-tit { margin-top: var(--s-2); font-size: var(--t-xs); font-weight: 700; color: var(--c-en-noche); }
+.resumen-aviso .req-aviso { margin: 4px 0 0; padding-left: 1.1em; }
+.resumen-aviso .req-aviso li { margin: 2px 0; }
+.escenario:has(.puesto-ent) .saludo { font-size: var(--t-xl); }
+#s4.en-curso .saludo { font-size: var(--t-subtitulo); }

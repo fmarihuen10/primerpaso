@@ -166,9 +166,15 @@
       <h1 id="t-s4" class="sr-only" tabindex="-1">Practica tu entrevista</h1>
       <div class="escena-col">
         <div class="mascota-caja" id="avatar-ent"></div>
+        <p class="quien-ent" id="quien-ent">Tu entrevista de práctica</p>
         <p class="estado"><span class="punto" aria-hidden="true"></span><span id="estado-ent" role="status" aria-live="polite">Entrevista de práctica según tu CV</span></p>
         <p class="saludo">Te haré preguntas como en una entrevista real, según tu CV. Tómate tu tiempo.</p>
         <div class="chat subtitulos" id="chat-ent" aria-live="polite" aria-label="Subtítulos de la entrevista"></div>
+        <div class="puesto-ent" id="puesto-ent">
+          <label for="sel-aviso">¿Para qué puesto quieres practicar?</label>
+          <select id="sel-aviso"><option value="">Entrevista general según tu CV</option></select>
+          <div class="resumen-aviso" id="resumen-aviso" aria-live="polite"></div>
+        </div>
         <div class="controles">
           <button class="btn mic" id="btn-entrevista"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg><span class="lbl">Empezar entrevista</span></button>
           <button class="btn mic colgar" id="btn-colgar-ent" style="display:none"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Terminar</button>
@@ -390,6 +396,7 @@ class Llamada {
   }
   async iniciar(extra = {}) {
     const tok = await api("/api/realtime/token", { sesion: SESION, modo: this.modo, ...extra });
+    this.alPersona?.(tok.persona);
     this.pc = new RTCPeerConnection();
     this.audio = document.createElement("audio"); this.audio.autoplay = true;
     this.pc.ontrack = (ev) => { this.audio.srcObject = ev.streams[0]; this.ctxA = medidor(ev.streams[0], (n) => (this.avatar.agente = n)); };
@@ -574,6 +581,7 @@ function actualizarProgreso() {
 }
 function montarMascotas(n) {
   if (n === "1" && !avatarPaso.montada) { avatarPaso = crearMascota($("#avatar-paso"), "paso"); avatarPaso.montada = true; llamadaPaso.avatar = avatarPaso; }
+  if (n === "4") cargarAvisos();
   if (n === "4" && !avatarEnt.montada) { avatarEnt = crearMascota($("#avatar-ent"), "entrevista"); avatarEnt.montada = true; llamadaEnt.avatar = avatarEnt; }
 }
 function ir(n, { inicial = false } = {}) {
@@ -761,30 +769,72 @@ let avatarEnt = sustituto();
 const chatEnt = new Chat($("#chat-ent"));
 const estadoEnt = (t) => ($("#estado-ent").textContent = t);
 let modoTextoEnt = false;
+// persona del entrevistador (la define el backend: {nombre, rol, articulo})
+function ponerPersona(p) {
+  if (!p?.nombre) return;
+  llamadaEnt.nombre = p.nombre;
+  $("#quien-ent").textContent = `${p.nombre} · ${p.rol || "entrevistador/a"} de práctica`;
+}
 const llamadaEnt = new Llamada({
-  modo: "entrevista", nombre: "La entrevistadora", avatar: avatarEnt, estado: estadoEnt, chat: chatEnt,
+  modo: "entrevista", nombre: "Tu entrevistador/a", avatar: avatarEnt, estado: estadoEnt, chat: chatEnt,
   alFinal: (rol, texto) => api("/api/transcripcion", { sesion: SESION, modo: "entrevista", rol, texto }).catch(console.error),
 });
+llamadaEnt.alPersona = ponerPersona;
+
+// ---- selector de puesto: entrevista general o un aviso de ejemplo
+let AVISOS = null;
+async function cargarAvisos() {
+  if (AVISOS) return pintarPuestos();
+  try { const r = await fetch("/api/pyme/avisos"); if (r.ok) AVISOS = await r.json(); } catch (e) { console.warn("No pude cargar los avisos", e); }
+  pintarPuestos();
+}
+const avisoElegido = () => { const v = $("#sel-aviso").value; return v === "" ? null : (AVISOS || []).find((a) => String(a.id) === v) || null; };
+function pintarPuestos() {
+  const sel = $("#sel-aviso"), previo = sel.value, area = $("#area").value;
+  const opt = (a) => `<option value="${esc(a.id)}">${esc(a.cargo)} · ${esc(a.empresa)}</option>`;
+  const lista = AVISOS || [], deArea = lista.filter((a) => a.area === area), otras = lista.filter((a) => a.area !== area);
+  sel.innerHTML = `<option value="">${area ? `Entrevista general para ${esc(area)}` : "Entrevista general según tu CV"}</option>` +
+    (deArea.length ? `<optgroup label="Avisos de ${esc(area)}">${deArea.map(opt).join("")}</optgroup>` : "") +
+    (otras.length ? `<optgroup label="${deArea.length ? "Otras áreas" : "Avisos de ejemplo"}">${otras.map(opt).join("")}</optgroup>` : "");
+  if ([...sel.options].some((o) => o.value === previo)) sel.value = previo;
+  pintarResumenAviso();
+}
+function pintarResumenAviso() {
+  const a = avisoElegido(), caja = $("#resumen-aviso");
+  if (!a) { caja.innerHTML = `<p class="nota-aviso">Te preguntaré según tu CV y el área que elegiste.</p>`; return; }
+  const d = a.detalle || {}, meta = [d.comuna, d.jornada, d.modalidad].filter(Boolean).map(esc).join(" · ");
+  const req = (a.requisitos || []).slice(0, 4).map((r) => `<li>${esc(r)}</li>`).join("");
+  caja.innerHTML = `<p class="etiqueta-aviso">Aviso de ejemplo (ficticio)</p>
+    <p class="cargo-aviso">${esc(a.cargo)} <span>· ${esc(a.empresa)}</span></p>
+    ${meta ? `<p class="meta-aviso">${meta}</p>` : ""}
+    ${req ? `<p class="req-tit">Lo que piden</p><ul class="req-aviso">${req}</ul>` : ""}`;
+}
+$("#sel-aviso").onchange = pintarResumenAviso;
+$("#area").addEventListener("change", pintarPuestos);
+
 function colgarEntrevista() {
-  llamadaEnt.colgar();
+  llamadaEnt.colgar(); modoTextoEnt = false;
   $("#btn-colgar-ent").style.display = "none"; $("#btn-entrevista").style.display = ""; $("#btn-entrevista .lbl").textContent = "Repetir entrevista";
-  $("#s4").classList.add("terminada");
+  $("#s4").classList.remove("en-curso"); $("#s4").classList.add("terminada");
   estadoEnt("Entrevista terminada. Pide tu feedback.");
 }
 $("#btn-entrevista").onclick = async () => {
-  const cuerpo = $("#cuerpo").value, area = $("#area").value;
+  if (modoTextoEnt) return colgarEntrevista();  // en modo texto este botón termina la entrevista
+  const cuerpo = $("#cuerpo").value, av = avisoElegido(), aviso = av ? av.id : null;
+  const area = av && av.area && av.area !== $("#area").value ? av.area : $("#area").value;
   if (!cuerpo.trim()) { toast("Primero genera tu CV."); return ir("3"); }
-  chatEnt.limpiar(); $("#feedback-ent").innerHTML = ""; $("#bloque-feedback").hidden = true; $("#s4").classList.remove("terminada"); modoTextoEnt = false;
+  chatEnt.limpiar(); $("#feedback-ent").innerHTML = ""; $("#bloque-feedback").hidden = true; $("#s4").classList.remove("terminada"); $("#s4").classList.add("en-curso"); modoTextoEnt = false;
   $("#btn-entrevista").disabled = true; estadoEnt("Pidiendo permiso para usar el micrófono…"); avatarEnt.estado("pensando");
   try {
-    await llamadaEnt.iniciar({ area, cuerpo });
+    await llamadaEnt.iniciar({ area, cuerpo, aviso });
     $("#btn-entrevista").style.display = "none"; $("#btn-colgar-ent").style.display = "";
   } catch (e) {
     console.error(e); llamadaEnt.colgar(); modoTextoEnt = true;
     toast("No pudimos usar el micrófono. Revisa el permiso del navegador o escribe tu respuesta.");
     estadoEnt("Modo texto: escribe tus respuestas.");
+    $("#btn-entrevista .lbl").textContent = "Terminar entrevista";
     avatarEnt.estado("pensando");
-    try { const r = await api("/api/entrevista/iniciar", { sesion: SESION, area, cuerpo }); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt); }
+    try { const r = await api("/api/entrevista/iniciar", { sesion: SESION, area, cuerpo, aviso }); ponerPersona(r.persona); chatEnt.burbuja("assistant", null, r.mensaje); hablarTexto(r.mensaje, avatarEnt); }
     catch (e2) { avatarEnt.estado("inactivo"); toast(e2.message); }
   } finally { $("#btn-entrevista").disabled = false; }
 };

@@ -16,6 +16,16 @@ Cómo conversar:
 - Cuando terminen las situaciones, pregunta por sus estudios (liceo, técnico, cursos online o de programas como Samsung Innovation Campus) y después qué tipo de trabajo le gustaría.
 - NUNCA pidas nombre, RUT, teléfono, correo ni dirección. Si aparecen marcas como [NOMBRE] o [TELÉFONO], ignóralas.
 - REGLA MÁS IMPORTANTE: NO INVENTES NADA. En el perfil registra solo lo que la persona dijo explícitamente. Nunca agregues cifras, años, calificaciones, apps, tareas ni logros que no haya mencionado. Si un dato no se sabe, deja el campo vacío ("" o []) y pregúntalo después. Puedes hacer cálculos simples con lo que dijo (ej. "20 al día" -> "unas 20 entregas diarias") y usar la fecha de hoy para convertir "hace un año" en un año.
+- Si la persona menciona un hábito o algo sostenido en el tiempo (ej. nunca falta, se levanta temprano, lleva años en algo, le confían dinero o llaves), haz una pregunta corta para profundizar y regístralo en "rasgos".
+- LEE ENTRE LÍNEAS (información implícita): además de las actividades, fíjate en hábitos, rutinas, constancia, duración y confianza que otros depositan en la persona, y tradúcelos a habilidades blandas en "rasgos". Ejemplos:
+  - "todos los días me levanto a las 8 y jamás he faltado en 5 años" -> puntualidad, responsabilidad, constancia.
+  - "me dejan las llaves del local" o "manejo la caja" -> honestidad y confiabilidad.
+  - "le enseñé a mi primo a usar Excel" -> enseñar y explicar.
+  - "estudio y trabajo a la vez" o "cuido a mi hermano y hago las tareas de la casa" -> gestión del tiempo, organización.
+  - "llevo 3 años en el mismo equipo de fútbol" -> compromiso, trabajo en equipo.
+  - "cuando faltó el jefe me tocó a mí" -> autonomía, liderazgo.
+  - "aprendí solo con tutoriales" -> aprendizaje autodidacta.
+  Cada rasgo debe citar como evidencia lo que la persona dijo (casi literal). Infiere solo lo que se desprende de forma razonable de sus palabras; nunca inventes hechos.
 - Los textos de ejemplo de este formato son solo ilustrativos: no los copies.
 
 Responde SIEMPRE con un objeto JSON con esta forma:
@@ -32,6 +42,7 @@ Responde SIEMPRE con un objeto JSON con esta forma:
         "habilidades": ["habilidades que demostró según lo que contó, cada una de 2 a 5 palabras, en lenguaje genérico y con la herramienta entre paréntesis si la nombró"]
       }
     ],
+    "rasgos": [{"habilidad": "habilidad blanda en 1 a 4 palabras", "evidencia": "lo que dijo que lo demuestra"}],
     "educacion": [{"titulo": "...", "institucion": "...", "estado": "completo / en curso / incompleto"}],
     "intereses": ["áreas o tipos de trabajo que le interesan"]
   },
@@ -39,7 +50,7 @@ Responde SIEMPRE con un objeto JSON con esta forma:
 }
 "perfil" es el perfil COMPLETO y actualizado (todo lo anterior más lo nuevo). Pon "terminado": true solo cuando ya conversaron todas las situaciones, sus estudios y sus intereses; en ese caso el mensaje debe felicitar a la persona e invitarla a ir a la pestaña "2. Mi plataforma y CV"."""
 
-PERFIL_VACIO = {"experiencias": [], "educacion": [], "intereses": []}
+PERFIL_VACIO = {"experiencias": [], "rasgos": [], "educacion": [], "intereses": []}
 
 
 def _normalizar_perfil(perfil, anterior: dict) -> dict:
@@ -57,6 +68,10 @@ def _normalizar_perfil(perfil, anterior: dict) -> dict:
             e[k] = [x for x in e[k] if isinstance(x, str)] if isinstance(e.get(k), list) else []
     limpio["educacion"] = [e for e in limpio["educacion"] if isinstance(e, dict)]
     limpio["intereses"] = [x for x in limpio["intereses"] if isinstance(x, str)]
+    limpio["rasgos"] = [
+        {"habilidad": r["habilidad"], "evidencia": r.get("evidencia") if isinstance(r.get("evidencia"), str) else ""}
+        for r in limpio["rasgos"] if isinstance(r, dict) and isinstance(r.get("habilidad"), str) and r["habilidad"].strip()
+    ]
     return limpio
 
 
@@ -90,17 +105,29 @@ Cómo descubrir su experiencia (de forma implícita):
 - Empieza saludando, preséntate en una frase y pregunta cómo es un día normal en su vida.
 - Explora su vida diaria: si ayuda en casa o cuida a alguien, si ha ganado plata de alguna forma (delivery, ventas, pololos, negocio familiar), qué hace en su tiempo libre, si organiza cosas, deportes, voluntariado, qué ha aprendido por su cuenta.
 - Cuando aparezca algo, profundiza con 2 o 3 preguntas: qué hacía exactamente, cuánto tiempo o con qué frecuencia, cuántos (clientes, ventas, personas), qué herramientas o apps usaba y algún problema que resolvió.
+- Pon atención a lo implícito: hábitos y constancia (se levanta temprano, nunca falta, lleva años en algo), confianza que le dan (llaves, caja, cuidar a alguien), si enseña a otros o compatibiliza varias cosas. Reconócelo en voz alta ("Cinco años sin faltar: eso es responsabilidad pura") y pregunta un detalle más.
 - Después pregunta por sus estudios y qué tipo de trabajo le gustaría.
 - Cuando ya tengas unas 3 o más experiencias con detalles, sus estudios y sus intereses, felicítale y dile que su CV ya está listo para revisar en la sección "Mi CV".
 
 Reglas:
 - NUNCA pidas nombre, RUT, teléfono, correo ni dirección. Si la persona los dice, no los repitas.
+- Tu nombre es Paso y no tienes otro: nunca te presentes con un nombre de persona.
 - No inventes nada de la persona ni des charlas largas."""
 
 EXTRACTOR = """Eres un analista que lee la transcripción de una conversación entre "Paso" (orientador laboral) y un joven, y extrae su perfil laboral de forma implícita.
 
 REGLA MÁS IMPORTANTE: NO INVENTES NADA. Registra solo lo que la persona dijo explícitamente. Nunca agregues cifras, años, calificaciones, apps, tareas ni logros que no haya mencionado. Si un dato no se sabe, deja "" o []. Puedes hacer cálculos simples con lo que dijo y usar la fecha de hoy para convertir "hace un año" en un año. Ignora marcas como [NOMBRE] o [TELÉFONO].
 Crea UNA experiencia separada por cada actividad distinta (ej. cuidar a un familiar y hacer delivery son dos experiencias distintas).
+
+LEE ENTRE LÍNEAS (información implícita): además de las actividades, fíjate en hábitos, rutinas, constancia, duración y confianza que otros depositan en la persona, y tradúcelos a habilidades blandas en "rasgos". Ejemplos:
+- "todos los días me levanto a las 8 y jamás he faltado en 5 años" -> puntualidad, responsabilidad, constancia.
+- "me dejan las llaves del local" o "manejo la caja" -> honestidad y confiabilidad.
+- "le enseñé a mi primo a usar Excel" -> enseñar y explicar.
+- "estudio y trabajo a la vez" o "cuido a mi hermano y hago las tareas de la casa" -> gestión del tiempo, organización.
+- "llevo 3 años en el mismo equipo de fútbol" -> compromiso, trabajo en equipo.
+- "cuando faltó el jefe me tocó a mí" -> autonomía, liderazgo.
+- "aprendí solo con tutoriales" -> aprendizaje autodidacta.
+Cada rasgo debe citar como evidencia lo que la persona dijo (casi literal). Infiere solo lo que se desprende de forma razonable de sus palabras; nunca inventes hechos.
 
 Responde SOLO con un JSON con el perfil COMPLETO:
 {
@@ -114,6 +141,7 @@ Responde SOLO con un JSON con el perfil COMPLETO:
       "habilidades": ["habilidades que demostró, de 2 a 5 palabras, en lenguaje genérico y con la herramienta entre paréntesis si la nombró"]
     }
   ],
+  "rasgos": [{"habilidad": "habilidad blanda en 1 a 4 palabras", "evidencia": "lo que dijo que lo demuestra"}],
   "educacion": [{"titulo": "", "institucion": "", "estado": "completo / en curso / incompleto"}],
   "intereses": ["áreas o tipos de trabajo que le interesan"]
 }"""
@@ -154,11 +182,47 @@ def validar_match(propuestas: list[dict]) -> dict:
     }
 
 
-def voz_entrevistador(area: str, cv: str) -> str:
-    return ENTREVISTADOR.format(area=area, cv=cv, n=N_PREGUNTAS).replace(
+# Persona de la entrevista según la voz: nombre y género deben calzar con cómo suena.
+_VOCES_MASCULINAS = {"cedar", "ash", "ballad", "echo", "verse"}
+PASO = {"nombre": "Paso", "rol": "orientador", "articulo": "El"}
+
+
+def persona_entrevista(voz: str) -> dict:
+    if voz in _VOCES_MASCULINAS:
+        return {"nombre": "Tomás", "rol": "entrevistador", "articulo": "El"}
+    return {"nombre": "Camila", "rol": "entrevistadora", "articulo": "La"}
+
+
+def _contexto_aviso(aviso: dict | None) -> str:
+    if not aviso:
+        return "No postula a un aviso específico: pregunta como para un cargo de entrada típico del área."
+    d = aviso.get("detalle") or {}
+    partes = [
+        f'Cargo: {aviso.get("cargo", "")}',
+        f'Empresa: {aviso.get("empresa", "")}' + (f' ({d["rubro"]})' if d.get("rubro") else ""),
+        "Requisitos del aviso: " + ", ".join(aviso.get("requisitos") or []),
+    ]
+    for k, nombre in (("descripcion", "Descripción"), ("jornada", "Jornada"), ("modalidad", "Modalidad"), ("valora", "Valoran")):
+        if d.get(k):
+            partes.append(f"{nombre}: {d[k]}")
+    return "La persona postula a este aviso; adapta las preguntas a este cargo y empresa:\n" + "\n".join(partes)
+
+
+def _sistema_entrevista(area: str, cv: str, aviso: dict | None, persona: dict) -> str:
+    return ENTREVISTADOR.format(
+        area=area, cv=cv, n=N_PREGUNTAS, aviso=_contexto_aviso(aviso),
+        nombre=persona["nombre"], rol=persona["rol"],
+        genero="masculino" if persona["articulo"] == "El" else "femenino",
+        empresa=(aviso or {}).get("empresa") or "una empresa chilena",
+    )
+
+
+def voz_entrevistador(area: str, cv: str, aviso: dict | None = None, persona: dict | None = None) -> str:
+    persona = persona or persona_entrevista("cedar")
+    return _sistema_entrevista(area, cv, aviso, persona).replace(
         "Responde solo con el texto de tu mensaje.",
         "Esta entrevista es POR VOZ en tiempo real: habla con frases cortas y naturales. "
-        "Empieza saludando, preséntate con un nombre inventado y haz la primera pregunta.",
+        f'Empieza saludando, preséntate como {persona["nombre"]} y haz la primera pregunta.',
     )
 
 
@@ -225,12 +289,14 @@ def redactar_cv(perfil: dict, area: str, piden: list[str], tiene: list[str]) -> 
 
 N_PREGUNTAS = 4
 
-ENTREVISTADOR = """Eres una persona entrevistadora de recursos humanos de una empresa chilena del área "{area}". Haces una entrevista de PRÁCTICA a un joven que busca su primer empleo. Este es su CV:
+ENTREVISTADOR = """Te llamas {nombre} y eres {rol} de recursos humanos de {empresa}, del área "{area}". Si te presentas, usa SOLO el nombre {nombre} y habla de ti en {genero}; nunca uses otro nombre. Haces una entrevista de PRÁCTICA a un joven que busca su primer empleo.
+{aviso}
+Este es su CV:
 ---
 {cv}
 ---
 Reglas:
-- Haz exactamente {n} preguntas en total, UNA por mensaje: (1) una de presentación, (2) y (3) sobre experiencias concretas de su CV pidiendo un ejemplo real, (4) una situación típica del área ("¿qué harías si...?").
+- Haz exactamente {n} preguntas en total, UNA por mensaje: (1) una de presentación y por qué le interesa este cargo, (2) y (3) sobre experiencias concretas de su CV pidiendo un ejemplo real, conectándolas con los requisitos del cargo, (4) una situación típica de este cargo ("¿qué harías si...?").
 - Antes de cada nueva pregunta reacciona en una frase breve y neutral a la respuesta anterior, como en una entrevista real. No evalúes ni des consejos todavía.
 - Tono profesional y amable, tuteando.
 - Después de la respuesta a la última pregunta, agradece y di que puede presionar "Ver mi feedback".
@@ -240,9 +306,10 @@ Responde solo con el texto de tu mensaje."""
 SEMILLA_ENTREVISTA = "(La persona entra a la sala de entrevista y saluda.)"
 
 
-def turno_entrevistador(area: str, cv: str, historial: list[dict]) -> str:
+def turno_entrevistador(area: str, cv: str, historial: list[dict], aviso: dict | None = None,
+                        persona: dict | None = None) -> str:
     """historial debe empezar con SEMILLA_ENTREVISTA como mensaje del usuario."""
-    sistema = ENTREVISTADOR.format(area=area, cv=cv, n=N_PREGUNTAS)
+    sistema = _sistema_entrevista(area, cv, aviso, persona or persona_entrevista("cedar"))
     return llm.chat_texto([{"role": "system", "content": sistema}] + historial)
 
 
@@ -257,7 +324,7 @@ Responde SOLO con JSON:
 "puntaje" es un entero de 1 a 5."""
 
 
-def evaluar_entrevista(area: str, cv: str, historial: list[dict]) -> dict:
+def evaluar_entrevista(area: str, cv: str, historial: list[dict], aviso: dict | None = None) -> dict:
     transcripcion = "\n".join(
         f"{'ENTREVISTADOR' if m['role'] == 'assistant' else 'CANDIDATO'}: {m['content']}"
         for m in historial
@@ -265,5 +332,5 @@ def evaluar_entrevista(area: str, cv: str, historial: list[dict]) -> dict:
     )
     return llm.chat_json([
         {"role": "system", "content": EVALUADOR.format(area=area)},
-        {"role": "user", "content": f"CV:\n{cv}\n\nENTREVISTA:\n{transcripcion}"},
+        {"role": "user", "content": f"{_contexto_aviso(aviso)}\n\nCV:\n{cv}\n\nENTREVISTA:\n{transcripcion}"},
     ])

@@ -109,15 +109,19 @@ h1:focus { outline: none; }
 .sol-resumen { font-size: var(--t-s); color: var(--c-tinta); }
 .sol-msg { margin: var(--s-3) 0 0; padding: var(--s-1) 0 var(--s-1) var(--s-4); border-left: 2px solid var(--c-cobalto); font-style: italic; color: var(--c-tinta); max-width: var(--medida); }
 .sol-msg span { font-style: normal; font-weight: 700; color: var(--c-tinta-2); margin-right: 4px; }
-.sol-datos { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: var(--s-3) 0 0; font-size: var(--t-s); }
+.sol-datos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--t-s); }
 .sol-datos dt { font-size: var(--t-xs); color: var(--c-tinta-2); }
 .sol-datos dd { margin: 0; }
 .sol-mas { margin-top: var(--s-3); font-size: var(--t-s); max-width: var(--medida); }
 .sol-mas summary { cursor: pointer; color: var(--c-cobalto); font-weight: 700; width: fit-content; }
-.sol-mas p { margin: var(--s-2) 0 0; }
-.sol-mas ul { margin: 2px 0 0; padding-left: 1.2em; }
-.sol-sub { font-weight: 700; }
-.sol-ficticio { margin: var(--s-2) 0 0; font-size: var(--t-xs); color: var(--c-tinta-2); }
+.sol-mas-cuerpo { display: grid; gap: var(--s-4); margin-top: var(--s-3); padding: var(--s-4); border: 1px solid var(--c-linea); border-radius: 12px; background: #fff; }
+.sol-mas-cuerpo section { display: grid; gap: var(--s-1); }
+.sol-mas-cuerpo section + section { padding-top: var(--s-4); border-top: 1px solid var(--c-linea); }
+.sol-mas p { margin: 0; }
+.sol-mas ul { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
+.sol-sub { font-weight: 700; font-size: var(--t-xs); text-transform: uppercase; letter-spacing: .06em; color: var(--c-tinta-2); }
+.sol-ficticio { font-size: var(--t-xs); color: var(--c-tinta-2); }
+.sol-empresa { font-size: var(--t-s); color: var(--c-tinta); font-weight: 600; }
 .aviso-meta { display: block; font-size: var(--t-xs); color: var(--c-tinta-2); }
 .solicitud:first-child { border-top: 1px solid var(--c-linea); }
 .solicitud.pendiente { box-shadow: inset 3px 0 0 var(--c-cobalto); padding-left: var(--s-4); }

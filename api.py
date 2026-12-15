@@ -231,9 +231,11 @@ def _estado(e: dict) -> dict:
 @app.post("/api/demo")
 def cargar_demo_completa():
     """Botón Demo: sesión con datos fijos (ficticios) para recorrer todo el flujo sin micrófono ni IA."""
-    # Un solo caso demo a la vez: se borra el anterior (pasaporte y solicitudes) para no duplicar candidatos.
+    # Un solo caso demo, ESTABLE: todas las sesiones demo comparten el mismo pasaporte, para que su QR
+    # (en presentaciones o en el celular del jurado) siga funcionando aunque alguien vuelva a presionar Demo.
     pasaporte.cargar_demo()
-    for pid in [k for k, v in pasaporte.PASAPORTES.items() if v.get("caso_demo")]:
+    demos = [k for k, v in pasaporte.PASAPORTES.items() if v.get("caso_demo")]
+    for pid in demos[1:]:  # limpia duplicados de versiones anteriores
         pasaporte.PASAPORTES.pop(pid, None)
         try:
             db.borrar("pasaportes", pid)
@@ -253,15 +255,24 @@ def cargar_demo_completa():
     e["aviso_entrevista"] = pasaporte.aviso_publico(pasaporte._aviso(demo.AVISO_DEMO))
     e["entrevista"] = [{"role": "user", "content": agents.SEMILLA_ENTREVISTA}] + json.loads(json.dumps(demo.ENTREVISTA))
     e["feedback_entrevista"] = json.loads(json.dumps(demo.FEEDBACK))
-    p = pasaporte.crear_desde_sesion(e)
-    p["caso_demo"] = True
-    db.guardar("pasaportes", p["id"], p)
+    if demos:
+        p = pasaporte.PASAPORTES[demos[0]]
+    else:
+        p = pasaporte.crear_desde_sesion(e)
+        p["caso_demo"] = True
+        db.guardar("pasaportes", p["id"], p)
     e["pasaporte"], e["pasaportes"] = p["id"], [p["id"]]
-    try:  # una pyme ya pidió contacto, para mostrar el circuito completo en "Mi panel"
-        db.insertar("contactos", {"pasaporte": p["id"], "aviso": demo.AVISO_DEMO, "estado": "pendiente",
-                                  "mensaje": "Hola, nos gustó tu experiencia en caja. ¿Te interesa conversar esta semana?"})
+    try:  # una pyme ya pidió contacto (vuelve a "pendiente" en cada demo), para mostrar el circuito completo
+        mensaje = "Hola, nos gustó tu experiencia en caja. ¿Te interesa conversar esta semana?"
+        previos = [(cid, c) for cid, c, _ in db.todos_con_id("contactos")
+                   if c.get("pasaporte") == p["id"] and c.get("aviso") == demo.AVISO_DEMO]
+        if previos:
+            for cid, c in previos:
+                db.guardar("contactos", cid, {**c, "estado": "pendiente"})
+        else:
+            db.insertar("contactos", {"pasaporte": p["id"], "aviso": demo.AVISO_DEMO, "estado": "pendiente", "mensaje": mensaje})
     except Exception as ex:  # noqa: BLE001
-        print(f"[db] no pude guardar el contacto de la demo: {ex}")
+        print(f"[db] no pude preparar el contacto de la demo: {ex}")
     _guardar(e)
     return {"sesion": e["id"], "pasaporte": p["id"]}
 

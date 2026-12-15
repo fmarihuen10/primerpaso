@@ -8,8 +8,8 @@
 <meta name="description" content="Tu avance en PrimerPaso: habilidades, pasaporte, CV, entrevista y las pymes interesadas en ti.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/tokens.css">
-<link rel="stylesheet" href="/mi.css">
+<link rel="stylesheet" href="/tokens.css?v=20261215b">
+<link rel="stylesheet" href="/mi.css?v=20261215b">
 </head>
 <body>
 <header class="top" data-tema="noche">
@@ -335,28 +335,30 @@ function pintarSolicitudes(d) {
     const a = s.aviso || {}, d = a.detalle || {};
     const datos = [
       d.rubro && ["Rubro", d.rubro], d.tamano && ["Tamaño", d.tamano], d.comuna && ["Comuna", d.comuna],
-      (d.jornada || d.horario) && ["Jornada", [d.jornada, d.horario].filter(Boolean).join(", ")],
-      d.modalidad && ["Modalidad", d.modalidad],
+      d.jornada && ["Jornada", d.jornada], d.modalidad && ["Modalidad", d.modalidad],
+      d.horario && ["Horario", d.horario],
     ].filter(Boolean);
     const resumen = [d.comuna, d.jornada, d.modalidad].filter(Boolean).map(esc).join(" · ");
     const quien = [d.rubro, d.tamano].filter(Boolean).map(esc).join(" · ");
     const mas = (datos.length || d.descripcion || (d.ofrece || []).length || d.valora || (a.requisitos || []).length)
       ? `<details class="sol-mas"><summary>Ver más de la pyme</summary>
-          ${datos.length ? `<dl class="sol-datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}
-          ${d.descripcion ? `<p>${esc(d.descripcion)}</p>` : ""}
-          ${(d.ofrece || []).length ? `<p class="sol-sub">Ofrece</p><ul>${d.ofrece.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-          ${d.valora ? `<p>${esc(d.valora)}</p>` : ""}
-          ${(a.requisitos || []).length ? `<p><b>Pide:</b> ${esc(a.requisitos.join(", "))}</p>` : ""}
-          ${d.sin_experiencia ? `<p class="nota">No pide experiencia previa.</p>` : ""}
+          <div class="sol-mas-cuerpo">
+          ${d.descripcion ? `<section><p class="sol-sub">Sobre la empresa</p><p>${esc(d.descripcion)}</p></section>` : ""}
+          ${datos.length ? `<section><p class="sol-sub">El puesto</p><dl class="sol-datos">${datos.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>` : ""}
+          ${(d.ofrece || []).length ? `<section><p class="sol-sub">Qué ofrece</p><ul>${d.ofrece.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></section>` : ""}
+          ${(a.requisitos || []).length || d.sin_experiencia ? `<section><p class="sol-sub">Qué pide</p>
+            ${(a.requisitos || []).length ? `<ul>${a.requisitos.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+            ${d.sin_experiencia ? `<p class="nota">No pide experiencia previa.</p>` : ""}</section>` : ""}
+          ${d.valora ? `<section><p class="sol-sub">Qué valora</p><p>${esc(d.valora)}</p></section>` : ""}
+          </div>
         </details>` : "";
     return `<li class="solicitud ${esc(s.estado)}">
       <div class="sol-cab">
         <div class="sol-info">
-          <b>${esc(a.empresa || "Una pyme")}</b>
-          ${quien ? `<span class="nota">${quien}</span>` : ""}
-          <span>${esc(a.cargo)}${a.area ? `, ${esc(a.area)}` : ""}</span>
+          <b>${esc(a.cargo || "Un puesto")}</b>
+          <span class="sol-empresa">${esc(a.empresa || "Una pyme")}${quien ? ` · ${quien}` : ""}</span>
           ${resumen ? `<span class="sol-resumen">${resumen}</span>` : ""}
-          <span class="nota">${esc(fechaCorta(s.fecha))}</span>
+          <span class="nota">Te pidió contacto el ${esc(fechaCorta(s.fecha))} · <span class="sol-ficticio">Aviso de ejemplo (ficticio)</span></span>
         </div>
         ${s.estado === "pendiente"
           ? `<div class="sol-acciones"><button class="btn chico" data-responder="${esc(s.id)}" data-acepta="1">Aceptar</button><button class="btn sec chico" data-responder="${esc(s.id)}" data-acepta="0">Ahora no</button></div>`
@@ -364,7 +366,6 @@ function pintarSolicitudes(d) {
       </div>
       ${s.mensaje ? `<blockquote class="sol-msg"><span>Te escribió:</span> “${esc(s.mensaje)}”</blockquote>` : ""}
       ${mas}
-      <p class="sol-ficticio">Aviso de ejemplo (ficticio)</p>
     </li>`;
   }).join("");
 }
